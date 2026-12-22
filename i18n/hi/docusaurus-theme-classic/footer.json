@@ -1,0 +1,22 @@
+{
+  "link.title.LearnEasy": {
+    "message": "LearnEasy",
+    "description": "The title of the footer links column with title=LearnEasy in the footer"
+  },
+  "link.item.label.Home": {
+    "message": "होम",
+    "description": "The label of footer link with label=Home linking to /"
+  },
+  "link.item.label.Roadmap": {
+    "message": "रोडमैप",
+    "description": "The label of footer link with label=Roadmap linking to /roadmap"
+  },
+  "link.item.label.GitHub": {
+    "message": "GitHub",
+    "description": "The label of footer link with label=GitHub linking to https://github.com/omsenjalia/learneasy"
+  },
+  "copyright": {
+    "message": "LearnEasy — BVM IT, सेमेस्टर 2, डिवीज़न 10 के लिए मुफ़्त स्टडी नोट्स।",
+    "description": "The footer copyright"
+  }
+}

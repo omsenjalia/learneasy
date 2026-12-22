@@ -1,0 +1,21 @@
+.frame {
+  margin: 1rem 0;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 7rem;
+  border: 1px dashed var(--le-border);
+  border-radius: 10px;
+  background: var(--le-surface-soft);
+}
+
+.placeholder span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--ifm-color-emphasis-400);
+}

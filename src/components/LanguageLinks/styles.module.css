@@ -1,0 +1,53 @@
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.6rem;
+  margin-top: 2rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  background: var(--ifm-color-emphasis-100);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.prompt {
+  font-weight: 600;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.list {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sep {
+  color: var(--ifm-color-emphasis-400);
+}
+
+.coming {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.2rem;
+  color: var(--ifm-color-emphasis-500);
+  cursor: not-allowed;
+}
+
+.comingNote {
+  font-size: 0.8rem;
+  font-weight: 400;
+}

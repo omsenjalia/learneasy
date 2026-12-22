@@ -1,0 +1,246 @@
+#!/usr/bin/env node
+/**
+ * LearnEasy content checker.
+ *
+ * Runs before every build (and in CI). Fails with a clear list of problems if:
+ *  - a published/checked topic is missing required front matter
+ *  - a published/checked topic is missing a required section
+ *  - a formula does not parse in KaTeX
+ *  - an image is missing alt text
+ *  - a translated topic is missing translation_status
+ *
+ * Draft topics are only checked for valid YAML front matter.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import process from 'node:process';
+import yaml from 'js-yaml';
+import katex from 'katex';
+
+const ROOT = process.cwd();
+const DOCS_DIR = path.join(ROOT, 'docs');
+const I18N_DOCS_DIR = path.join(ROOT, 'i18n');
+
+const REQUIRED_FRONT_MATTER = ['title', 'subject_code', 'unit', 'status', 'last_checked', 'sources'];
+const VALID_STATUS = new Set(['draft', 'checked', 'published']);
+const VALID_TRANSLATION_STATUS = new Set(['ai-draft', 'checked']);
+
+const REQUIRED_SECTIONS = {
+  en: [
+    "What you'll learn",
+    'Why it matters',
+    'Before you start',
+    'The core idea',
+    'Step by step',
+    'Worked examples',
+    'See it',
+    'Common mistakes',
+    'Exam alert',
+    'Quick recap',
+    'Practice questions',
+    'Sources',
+  ],
+  hi: [
+    'आप क्या सीखेंगे',
+    'यह क्यों ज़रूरी है',
+    'शुरू करने से पहले',
+    'मुख्य विचार',
+    'कदम दर कदम',
+    'हल किए गए उदाहरण',
+    'इसे देखें',
+    'आम गलतियाँ',
+    'परीक्षा अलर्ट',
+    'झटपट दोहराव',
+    'अभ्यास प्रश्न',
+    'स्रोत',
+  ],
+  gu: [
+    'તમે શું શીખશો',
+    'આ કેમ મહત્વનું છે',
+    'શરૂ કરતાં પહેલાં',
+    'મુખ્ય વિચાર',
+    'પગલું પગલું',
+    'ઉકેલેલા ઉદાહરણો',
+    'તેને જુઓ',
+    'સામાન્ય ભૂલો',
+    'પરીક્ષા ચેતવણી',
+    'ઝડપી પુનરાવર્તન',
+    'અભ્યાસ પ્રશ્નો',
+    'સ્રોત',
+  ],
+};
+
+const errors = [];
+const warnings = [];
+let checkedFiles = 0;
+let liveTopics = 0;
+
+function rel(file) {
+  return path.relative(ROOT, file).split(path.sep).join('/');
+}
+
+function walk(dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+    if (entry.name.startsWith('_')) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full, out);
+    else if (entry.isFile()) out.push(full);
+  }
+  return out;
+}
+
+function parseFrontMatter(raw, file) {
+  const text = raw.replace(/^\uFEFF/, '');
+  if (!text.startsWith('---')) {
+    errors.push(`${rel(file)}: missing YAML front matter (file must start with ---)`);
+    return {data: null, body: text};
+  }
+  const end = text.indexOf('\n---', 3);
+  if (end === -1) {
+    errors.push(`${rel(file)}: front matter is not closed with ---`);
+    return {data: null, body: text};
+  }
+  try {
+    const data = yaml.load(text.slice(3, end)) || {};
+    return {data, body: text.slice(end + 4)};
+  } catch (err) {
+    errors.push(`${rel(file)}: invalid YAML front matter: ${err.message}`);
+    return {data: null, body: text.slice(end + 4)};
+  }
+}
+
+function normalise(value) {
+  return String(value).trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function stripCode(body) {
+  return body
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/~~~[\s\S]*?~~~/g, '')
+    .replace(/`[^`\n]*`/g, '');
+}
+
+function checkFormulas(body, file) {
+  const text = stripCode(body);
+  const display = [];
+  const withoutDisplay = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+    display.push(expr);
+    return ' ';
+  });
+  const inline = [];
+  for (const match of withoutDisplay.matchAll(/\$([^$\n]+?)\$/g)) {
+    inline.push(match[1]);
+  }
+
+  const check = (expr, displayMode) => {
+    try {
+      katex.renderToString(expr, {throwOnError: true, strict: 'ignore', displayMode});
+    } catch (err) {
+      errors.push(
+        `${rel(file)}: broken formula (${displayMode ? 'display' : 'inline'}): ${JSON.stringify(
+          expr.trim().slice(0, 80),
+        )} -> ${err.message}`,
+      );
+    }
+  };
+
+  display.forEach((expr) => check(expr, true));
+  inline.forEach((expr) => check(expr, false));
+}
+
+function checkImages(body, file) {
+  const text = stripCode(body);
+  for (const match of text.matchAll(/!\[([^\]]*)\]\([^)]+\)/g)) {
+    if (!match[1].trim()) {
+      errors.push(`${rel(file)}: image is missing alt text: ${match[0]}`);
+    }
+  }
+  for (const match of text.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\balt\s*=\s*["'][^"']+["']/i.test(match[0])) {
+      errors.push(`${rel(file)}: <img> is missing alt text: ${match[0].slice(0, 80)}`);
+    }
+  }
+}
+
+function checkTopic(file, locale, isTranslation) {
+  const raw = fs.readFileSync(file, 'utf8');
+  const {data, body} = parseFrontMatter(raw, file);
+  if (!data) return;
+  checkedFiles += 1;
+
+  const status = data.status;
+  if (status !== undefined && !VALID_STATUS.has(status)) {
+    errors.push(`${rel(file)}: status must be draft, checked or published (got "${status}")`);
+  }
+
+  const isDraft = data.draft === true || status === 'draft' || status === undefined;
+  if (isDraft) return;
+  liveTopics += 1;
+
+  for (const field of REQUIRED_FRONT_MATTER) {
+    const value = data[field];
+    const missing =
+      value === undefined ||
+      value === null ||
+      value === '' ||
+      (Array.isArray(value) && value.length === 0);
+    if (missing) {
+      errors.push(`${rel(file)}: published topic is missing front matter field "${field}"`);
+    }
+  }
+
+  if (data.last_checked !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(String(data.last_checked))) {
+    errors.push(`${rel(file)}: last_checked must be a quoted date like "2026-12-22"`);
+  }
+
+  if (isTranslation) {
+    if (!VALID_TRANSLATION_STATUS.has(data.translation_status)) {
+      errors.push(
+        `${rel(file)}: translated topic must have translation_status: ai-draft or checked`,
+      );
+    }
+  }
+
+  const headings = new Set();
+  for (const match of body.matchAll(/^##\s+(.+?)\s*$/gm)) {
+    headings.add(normalise(match[1].replace(/\s*\{#[^}]+\}\s*$/, '')));
+  }
+  const expected = REQUIRED_SECTIONS[locale] || REQUIRED_SECTIONS.en;
+  for (const section of expected) {
+    if (!headings.has(normalise(section))) {
+      errors.push(`${rel(file)}: published topic is missing required section "## ${section}"`);
+    }
+  }
+
+  checkFormulas(body, file);
+  checkImages(body, file);
+}
+
+function main() {
+  const docFiles = walk(DOCS_DIR).filter((f) => /\.(md|mdx)$/i.test(f));
+  for (const file of docFiles) {
+    checkTopic(file, 'en', false);
+  }
+
+  for (const locale of ['hi', 'gu']) {
+    const localeDir = path.join(I18N_DOCS_DIR, locale, 'docusaurus-plugin-content-docs', 'current');
+    const files = walk(localeDir).filter((f) => /\.(md|mdx)$/i.test(f));
+    for (const file of files) {
+      checkTopic(file, locale, true);
+    }
+  }
+
+  console.log(`Content checker: scanned ${checkedFiles} file(s), ${liveTopics} live topic(s).`);
+  for (const warning of warnings) console.warn(`  warning: ${warning}`);
+
+  if (errors.length > 0) {
+    console.error(`\nContent checker FAILED with ${errors.length} problem(s):`);
+    for (const error of errors) console.error(`  - ${error}`);
+    process.exit(1);
+  }
+
+  console.log('Content checker passed.');
+}
+
+main();

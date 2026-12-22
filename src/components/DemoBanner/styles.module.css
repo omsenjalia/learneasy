@@ -1,0 +1,10 @@
+.banner {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  border: 2px dashed var(--ifm-color-warning-dark);
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

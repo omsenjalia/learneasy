@@ -1,1 +1,235 @@
-LearnEasy: a study website for my class. Work in progress.
+# LearnEasy
+
+LearnEasy is a free study website for one class: BVM Engineering College (Birla Vishvakarma
+Mahavidyalaya), B.Tech IT, Semester 2, Division 10.
+
+It works like a textbook that lives on a phone. No sign-up, no login, no tracking, no ads, no
+database. It is a static site, built with Docusaurus 3, and hosted for free on Cloudflare.
+
+- **English** is the main version. **Hindi** and **Gujarati** versions are added topic by topic.
+- The site starts almost empty. Topics appear only when they are ready.
+- Empty pages are never shown. Unfinished topics use `draft: true` and stay out of the live site.
+
+---
+
+## What is in this repository
+
+| Path | What it is |
+| --- | --- |
+| `docs/` | All study topics, one `.mdx` file per topic. Folders become the sidebar. |
+| `i18n/hi/`, `i18n/gu/` | Hindi and Gujarati translations, plus translated menu/button text. |
+| `src/` | Site code: home page, roadmap page, theme, reusable components, CSS. |
+| `plugins/topics/` | Reads topic front matter at build time for the home page and roadmap. |
+| `scripts/check-content.mjs` | Content checker. Fails if a published topic is incomplete. |
+| `static/` | Images, logo, favicon. |
+| `docusaurus.config.ts` | Main site settings. |
+| `sidebars.ts` | Sidebar is generated from the `docs/` folders. |
+| `CONTENT_STATUS.md` | List of every syllabus topic and its status. |
+| `prompt.md` | The master plan for the project. |
+| `handoff.md` | Notes for the next AI agent continuing the work. |
+
+---
+
+## How to run the site locally
+
+You need Node.js 20 or newer.
+
+```bash
+npm install
+npm start
+```
+
+Then open the local address shown in the terminal (usually `http://localhost:3000`).
+
+To check exactly what production will look like:
+
+```bash
+npm run check:content
+npm run build
+npm run serve
+```
+
+`npm run check:content` runs the content checker. `npm run build` builds all three languages
+(English, Hindi, Gujarati).
+
+---
+
+## How to add a topic
+
+A topic arrives as a finished `.mdx` file. The site maintainer places and validates it; the
+wording, maths and explanations are never rewritten.
+
+### 1. Put the file in the right folder
+
+```
+docs/<subject-slug>/<NN-chapter-slug>/<NN-topic-slug>.mdx
+```
+
+For example:
+
+```
+docs/mathematics-ii/01-matrices/01-types-of-matrices.mdx
+```
+
+- The number prefix (`01-`, `02-`) sets the order in the sidebar.
+- The number prefix is removed from the public URL.
+- Each folder has a `_category_.json` that sets the chapter name.
+- Practicals go in `docs/<subject-slug>/practicals/...`.
+- Hindi and Gujarati versions go in `i18n/hi/docusaurus-plugin-content-docs/current/...` and
+  `i18n/gu/docusaurus-plugin-content-docs/current/...` with the same relative path and file name.
+
+### 2. Front matter (the block at the top of the file)
+
+```yaml
+---
+title: "Types of matrices"
+subject_code: 105BS
+unit: 1
+status: published        # draft | checked | published
+last_checked: "2026-12-22"
+sources:
+  - "Syllabus Unit 1"
+  - "Reference book name, chapter 1"
+---
+```
+
+Translated files also need:
+
+```yaml
+translation_status: ai-draft   # ai-draft | checked
+```
+
+- `status: draft` or `draft: true` keeps the topic out of the live site.
+- `status: published` makes it live.
+- `translation_status: ai-draft` shows the label "AI-translated, not yet proofread".
+
+### 3. Required sections, in this order
+
+1. `## What you'll learn` (2-3 bullets) + syllabus reference
+2. `## Why it matters`
+3. `## Before you start` (links to prerequisite topics)
+4. `## The core idea`
+5. `## Step by step`
+6. `## Worked examples` (at least 3, every step shown)
+7. `## See it` (diagram, graph, animation)
+8. `## Common mistakes`
+9. `## Exam alert`
+10. `## Quick recap`
+11. `## Practice questions` (answers inside `<details>` blocks)
+12. `## Video` (optional)
+13. `## Sources`
+
+The content checker fails the build if a published topic misses any required section or front
+matter field, has a formula that does not parse, or has an image without alt text.
+
+### 4. Writing features available in every `.mdx` file
+
+**Callout boxes** — use the bracket-title syntax. One meaning per colour:
+
+| Type | Colour | Title | Meaning |
+| --- | --- | --- | --- |
+| `:::info[Definition]` | blue | Definition | A term or rule to remember |
+| `:::tip[Shortcut]` | green | Shortcut | A trick or easier method |
+| `:::warning[Common mistake]` | yellow | Common mistake | Where students lose marks |
+| `:::danger[Exam alert]` | red | Exam alert | What the exam asks |
+| `:::note[Extra]` | grey | Extra | Optional extra reading |
+
+**Maths** — write inline maths as `$...$`. For display maths, put `$$` alone on its own line,
+then the formula, then `$$` alone on the next line:
+
+```mdx
+$$
+x = \frac{8}{2} = 4
+$$
+```
+
+A broken formula fails the build. KaTeX fonts are self-hosted.
+
+**Diagrams** — use a fenced block with `mermaid`.
+
+**Code blocks** — use fenced blocks with a language name, for example ```` ```js ````. They get
+syntax highlighting and a copy button.
+
+**Tabs** — `<Tabs>` and `<TabItem>` work without an import:
+
+```mdx
+<Tabs>
+  <TabItem value="one" label="Method 1" default>
+    First method.
+  </TabItem>
+  <TabItem value="two" label="Method 2">
+    Second method.
+  </TabItem>
+</Tabs>
+```
+
+**Video** — `<YouTube id="VIDEO_ID" title="What the video shows" />` works without an import.
+The video loads only after the student taps Play, from `youtube-nocookie.com`.
+
+**Practice answers** — wrap the answer in a native `<details>` block:
+
+```mdx
+<details>
+<summary>Question 1: Solve 2x + 3 = 11.</summary>
+
+Subtract 3, then divide by 2. Answer: x = 4.
+
+</details>
+```
+
+**Images** — put files in `static/img/<subject-slug>/<topic-slug>/` and always write alt text:
+`![What the picture shows](/img/.../figure.svg)`.
+
+### 5. Run the checker and build
+
+```bash
+npm run check:content
+npm run build
+```
+
+Then update `CONTENT_STATUS.md` and commit.
+
+---
+
+## Languages
+
+- English is the default locale. The site builds `/` (English), `/hi/` (Hindi) and `/gu/` (Gujarati).
+- The language switcher is in the top menu and in the phone menu.
+- At the bottom of every topic there is a "Read this topic in:" link. A language without a
+  translation is greyed out with "coming soon".
+- If a Hindi or Gujarati page is not translated yet, the English content is shown with a small
+  banner. Students never see a 404.
+- Maths, formulas, code and diagrams stay the same in every language. Technical terms stay in
+  English.
+- Menus and buttons are translated in `i18n/<locale>/code.json`,
+  `i18n/<locale>/docusaurus-theme-classic/` and
+  `i18n/<locale>/docusaurus-plugin-content-docs/current.json`.
+
+---
+
+## Deployment
+
+Hosting is Cloudflare Workers with static assets. Cloudflare's current Docusaurus guide uses
+Workers for new static sites, so that is what this project uses. No server code runs.
+
+- `wrangler.jsonc` sets the Worker name (`learneasy`) and serves the `build` folder.
+- The site is built and deployed by Cloudflare Workers Builds, connected to this GitHub
+  repository.
+- Workers Builds settings: production branch `main`, build command `npm run build`, deploy
+  command `npm run deploy` (which runs `wrangler deploy`). Preview builds use the default
+  `npx wrangler preview` command.
+- Every push to `main` updates the live site. Every push to any other branch creates a Preview
+  link in the Cloudflare dashboard (and a pull request comment) that can be opened on a phone.
+- To deploy by hand: run `npm run build`, then `npm run deploy` (after `npx wrangler login`).
+
+GitHub Actions runs the content checker, the TypeScript check and the production build on every
+push and pull request. A failing build never goes live.
+
+No custom domain is connected yet. The free `*.workers.dev` address is used.
+
+---
+
+## For AI agents
+
+Read `prompt.md` first. It is the master plan and the single source of truth.
+Read `handoff.md` next. It records the current state and the next step.

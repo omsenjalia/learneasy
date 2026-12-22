@@ -1,0 +1,10 @@
+{
+  "version.label": {
+    "message": "આગળનું",
+    "description": "The label for version current"
+  },
+  "sidebar.subjectsSidebar.category.Demo (temporary)": {
+    "message": "ડેમો (કામચલાઉ)",
+    "description": "The label for category 'Demo (temporary)' in sidebar 'subjectsSidebar'"
+  }
+}

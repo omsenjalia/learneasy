@@ -1,0 +1,540 @@
+/* ==========================================================================
+   LearnEasy theme
+   Mobile first. Calm, high-contrast, built for reading on a phone.
+   ========================================================================== */
+
+/* ---------- Light tokens ---------- */
+:root {
+  --ifm-color-primary: #0d6e5c;
+  --ifm-color-primary-dark: #0a5a4b;
+  --ifm-color-primary-darker: #084a3e;
+  --ifm-color-primary-darkest: #063a31;
+  --ifm-color-primary-light: #1f8a75;
+  --ifm-color-primary-lighter: #4aa895;
+  --ifm-color-primary-lightest: #8fd0c2;
+
+  --ifm-font-family-base:
+    'Google Sans Flex', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --ifm-font-family-monospace:
+    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ifm-font-size-base: 17px;
+  --ifm-line-height-base: 1.65;
+  --ifm-heading-font-weight: 700;
+  --ifm-heading-line-height: 1.25;
+  --ifm-code-font-size: 0.9em;
+  --ifm-global-radius: 10px;
+
+  --ifm-navbar-height: 3.6rem;
+  --ifm-container-width: 1140px;
+  --ifm-container-width-xl: 1240px;
+
+  --ifm-background-color: #ffffff;
+  --ifm-background-surface-color: #ffffff;
+  --ifm-font-color-base: #1b2430;
+  --ifm-color-content: #1b2430;
+  --ifm-color-content-secondary: #4a5568;
+
+  --ifm-link-color: #0a5a4b;
+  --ifm-link-hover-color: #063a31;
+
+  /* Callout colours: one meaning per colour, light mode */
+  --ifm-color-info: #1d6fd6;
+  --ifm-color-info-dark: #1558a8;
+  --ifm-color-info-contrast-background: #eaf3fd;
+  --ifm-color-info-contrast-foreground: #123a66;
+
+  --ifm-color-success: #1a7f4b;
+  --ifm-color-success-dark: #14663c;
+  --ifm-color-success-contrast-background: #e8f6ee;
+  --ifm-color-success-contrast-foreground: #0f3f26;
+
+  --ifm-color-warning: #a86a00;
+  --ifm-color-warning-dark: #855300;
+  --ifm-color-warning-contrast-background: #fff5e0;
+  --ifm-color-warning-contrast-foreground: #5c3a00;
+
+  --ifm-color-danger: #c0392b;
+  --ifm-color-danger-dark: #9c2d22;
+  --ifm-color-danger-contrast-background: #fdecea;
+  --ifm-color-danger-contrast-foreground: #6e1c14;
+
+  --ifm-color-secondary-contrast-background: #f1f3f5;
+  --ifm-color-secondary-contrast-foreground: #333d49;
+
+  --le-surface-soft: #f5f7f7;
+  --le-border: #d8dee3;
+  --le-code-bg: #f4f6f8;
+
+  --docusaurus-highlighted-code-line-bg: rgba(13, 110, 92, 0.1);
+}
+
+/* ---------- Dark tokens ---------- */
+[data-theme='dark'] {
+  --ifm-color-primary: #5ad1b8;
+  --ifm-color-primary-dark: #3fc2a6;
+  --ifm-color-primary-darker: #34b398;
+  --ifm-color-primary-darkest: #2a947d;
+  --ifm-color-primary-light: #78dcc7;
+  --ifm-color-primary-lighter: #97e5d5;
+  --ifm-color-primary-lightest: #c2f1e7;
+
+  --ifm-background-color: #0e1418;
+  --ifm-background-surface-color: #141c22;
+  --ifm-font-color-base: #e7edf2;
+  --ifm-color-content: #e7edf2;
+  --ifm-color-content-secondary: #b3c0cc;
+
+  --ifm-link-color: #78dcc7;
+  --ifm-link-hover-color: #c2f1e7;
+
+  --ifm-color-info: #7db8ff;
+  --ifm-color-info-dark: #4f95e6;
+  --ifm-color-info-contrast-background: #10243a;
+  --ifm-color-info-contrast-foreground: #d6e8ff;
+
+  --ifm-color-success: #6fd89b;
+  --ifm-color-success-dark: #3fb873;
+  --ifm-color-success-contrast-background: #0f2a1c;
+  --ifm-color-success-contrast-foreground: #d4f5e0;
+
+  --ifm-color-warning: #f2c14e;
+  --ifm-color-warning-dark: #d9a52e;
+  --ifm-color-warning-contrast-background: #2e2410;
+  --ifm-color-warning-contrast-foreground: #ffe9b3;
+
+  --ifm-color-danger: #ff8a7a;
+  --ifm-color-danger-dark: #e56a5a;
+  --ifm-color-danger-contrast-background: #331512;
+  --ifm-color-danger-contrast-foreground: #ffd9d3;
+
+  --ifm-color-secondary-contrast-background: #1b242c;
+  --ifm-color-secondary-contrast-foreground: #d6e0e8;
+
+  --le-surface-soft: #141c22;
+  --le-border: #2a3742;
+  --le-code-bg: #111920;
+
+  --docusaurus-highlighted-code-line-bg: rgba(90, 209, 184, 0.16);
+}
+
+/* ---------- Script-specific fallbacks ---------- */
+html[lang='hi'] {
+  --ifm-font-family-base:
+    'Google Sans Flex', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+}
+
+html[lang='gu'] {
+  --ifm-font-family-base:
+    'Google Sans Flex', 'Noto Sans Gujarati', system-ui, -apple-system, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  box-shadow: 0 1px 0 var(--le-border);
+}
+
+.navbar__title {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.navbar__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+.navbar__logo {
+  height: 1.9rem;
+  width: 1.9rem;
+}
+
+/* Comfortable 44px tap targets in the top bar and slide-out menu */
+.navbar__toggle,
+.navbar__brand,
+.navbar-sidebar__close,
+.navbar-sidebar__back,
+[class*='toggleButton'] {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.navbar__toggle,
+.navbar-sidebar__close,
+[class*='toggleButton'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-sidebar__close {
+  border-radius: 8px;
+}
+
+.navbar-sidebar__back {
+  display: flex;
+  align-items: center;
+}
+
+/* On phones and tablets, text links live in the slide-out menu.
+   The top bar keeps only: menu button, logo + name, search, theme switch. */
+@media (max-width: 996px) {
+  .navbar__items--right > a.navbar__item.navbar__link {
+    display: none;
+  }
+
+  .navbar__title {
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Mobile drawer and sidebar ---------- */
+.menu__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.97rem;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  background: var(--ifm-color-primary-contrast-background);
+  color: var(--ifm-color-primary-darkest);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .menu__link--active:not(.menu__link--sublist) {
+  background: rgba(90, 209, 184, 0.14);
+  color: var(--ifm-color-primary-light);
+}
+
+.menu__list .menu__list {
+  margin-left: 0.5rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--le-border);
+}
+
+/* ---------- Doc reading column ---------- */
+.theme-doc-markdown,
+.theme-doc-toc-desktop {
+  --ifm-h1-font-size: clamp(1.65rem, 5.5vw, 2.1rem);
+  --ifm-h2-font-size: clamp(1.3rem, 4.4vw, 1.6rem);
+  --ifm-h3-font-size: 1.15rem;
+}
+
+.markdown {
+  max-width: 72ch;
+  line-height: 1.7;
+}
+
+.markdown > h2 {
+  margin-top: 2.25rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--le-border);
+}
+
+.markdown > h3 {
+  margin-top: 1.6rem;
+}
+
+.markdown p,
+.markdown li {
+  overflow-wrap: break-word;
+}
+
+/* Inline links in content: underline, so colour is not the only cue */
+.markdown a:not(.hash-link) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Code comments: enough contrast in light and dark themes */
+.markdown code .token.comment,
+.markdown code .token.prolog,
+.markdown code .token.doctype,
+.markdown code .token.cdata {
+  color: #57606a !important;
+}
+
+[data-theme='dark'] .markdown code .token.comment,
+[data-theme='dark'] .markdown code .token.prolog,
+[data-theme='dark'] .markdown code .token.doctype,
+[data-theme='dark'] .markdown code .token.cdata {
+  color: #9aa5ce !important;
+}
+
+/* Wide content scrolls inside its own box, never the page */
+.markdown table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  -webkit-overflow-scrolling: touch;
+}
+
+.markdown table thead tr {
+  background: var(--le-surface-soft);
+}
+
+.markdown th,
+.markdown td {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--le-border);
+  text-align: left;
+  vertical-align: top;
+  min-width: 6rem;
+}
+
+.markdown pre {
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--le-border);
+}
+
+.markdown img,
+.markdown svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown iframe {
+  max-width: 100%;
+}
+
+/* Math: display equations scroll sideways inside their own box */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0 0.55rem;
+  margin: 0.9rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.katex {
+  font-size: 1.06em;
+}
+
+/* ---------- Mermaid: keep diagram text readable, scroll sideways if wide ---------- */
+.docusaurus-mermaid-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 0;
+}
+
+.docusaurus-mermaid-container svg {
+  max-width: none !important;
+  height: auto;
+}
+
+/* Collapsible answers (practice questions) */
+.markdown details {
+  margin: 0.75rem 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--le-border);
+  border-radius: 10px;
+  background: var(--le-surface-soft);
+}
+
+.markdown details summary {
+  min-height: 44px;
+  padding: 0.55rem 0;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.markdown details[open] {
+  padding-bottom: 0.85rem;
+}
+
+/* ---------- Callout boxes ---------- */
+.theme-admonition {
+  border-radius: 10px;
+  border-width: 1px;
+  border-inline-start-width: 4px;
+  box-shadow: none;
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+}
+
+.theme-admonition .admonitionHeading_node_modules-\@docusaurus-theme-classic-lib-theme-Admonition-Layout-styles-module,
+.theme-admonition [class*='admonitionHeading'] {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.theme-admonition p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Previous / Next topic buttons ---------- */
+.pagination-nav {
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.pagination-nav__link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 72px;
+  padding: 0.9rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--le-border);
+  background: var(--ifm-background-surface-color);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 4px 14px rgba(13, 110, 92, 0.12);
+  text-decoration: none;
+}
+
+.pagination-nav__sublabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+  margin-bottom: 0.15rem;
+}
+
+.pagination-nav__label {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+/* ---------- Table of contents ---------- */
+.table-of-contents__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.15rem 0;
+}
+
+.table-of-contents__link--active {
+  font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding-top: 2rem;
+  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--le-border);
+  background: var(--le-surface-soft);
+  color: var(--ifm-color-content);
+}
+
+.footer__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.footer__link-item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ifm-color-emphasis-800);
+}
+
+.footer__copyright {
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+  text-align: left;
+}
+
+/* ---------- Search ---------- */
+.navbar__search-input {
+  min-height: 40px;
+  border-radius: 999px;
+}
+
+/* ---------- Tabs ---------- */
+.tabs-container {
+  margin: 1rem 0;
+}
+
+.tabs__item {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 576px) {
+  :root {
+    --ifm-font-size-base: 16.5px;
+  }
+
+  .markdown {
+    line-height: 1.68;
+  }
+
+  .pagination-nav {
+    flex-direction: column;
+  }
+
+  .pagination-nav__link {
+    width: 100%;
+  }
+
+  .theme-doc-footer .row .col {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

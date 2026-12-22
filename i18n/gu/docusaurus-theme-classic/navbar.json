@@ -1,0 +1,22 @@
+{
+  "title": {
+    "message": "LearnEasy",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "LearnEasy logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Home": {
+    "message": "હોમ",
+    "description": "Navbar item with label Home"
+  },
+  "item.label.Roadmap": {
+    "message": "રોડમેપ",
+    "description": "Navbar item with label Roadmap"
+  },
+  "item.label.Subjects": {
+    "message": "વિષયો",
+    "description": "Navbar item with label Subjects"
+  }
+}

@@ -1,0 +1,160 @@
+import {themes as prismThemes} from 'prism-react-renderer';
+import type {Config} from '@docusaurus/types';
+import type * as Preset from '@docusaurus/preset-classic';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import katexStrict from './plugins/katex-strict';
+
+// This file runs in Node.js. Do not use browser APIs here.
+
+const config: Config = {
+  title: 'LearnEasy',
+  tagline: 'Free study notes for BVM IT, Semester 2, Division 10.',
+  favicon: 'img/favicon.svg',
+
+  future: {
+    v4: true,
+  },
+
+  // Update this after the Cloudflare project is created.
+  url: 'https://learneasy.pages.dev',
+  baseUrl: '/',
+
+  organizationName: 'omsenjalia',
+  projectName: 'learneasy',
+
+  onBrokenLinks: 'throw',
+
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'hi', 'gu'],
+  },
+
+  presets: [
+    [
+      'classic',
+      {
+        docs: {
+          sidebarPath: './sidebars.ts',
+          remarkPlugins: [[remarkMath, {}], katexStrict],
+          rehypePlugins: [[rehypeKatex, {throwOnError: true, strict: 'warn'}]],
+          breadcrumbs: true,
+          showLastUpdateTime: false,
+          showLastUpdateAuthor: false,
+        },
+        blog: false,
+        theme: {
+          customCss: './src/css/custom.css',
+        },
+      } satisfies Preset.Options,
+    ],
+  ],
+
+  themes: ['@docusaurus/theme-mermaid'],
+
+  markdown: {
+    mermaid: true,
+  },
+
+  clientModules: ['./src/clientModules/fonts.ts'],
+
+  plugins: [
+    './plugins/topics',
+    './plugins/mermaid-chunk',
+    [
+      '@easyops-cn/docusaurus-search-local',
+      {
+        hashed: true,
+        language: ['en'],
+        indexDocs: true,
+        indexBlog: false,
+        indexPages: true,
+        docsRouteBasePath: '/docs',
+        highlightSearchTermsOnTargetPage: true,
+        searchResultLimits: 8,
+        searchResultContextMaxLength: 60,
+      },
+    ],
+  ],
+
+  themeConfig: {
+    colorMode: {
+      defaultMode: 'light',
+      disableSwitch: false,
+      respectPrefersColorScheme: true,
+    },
+    navbar: {
+      title: 'LearnEasy',
+      logo: {
+        alt: 'LearnEasy logo',
+        src: 'img/logo.svg',
+      },
+      items: [
+        {
+          to: '/',
+          label: 'Home',
+          position: 'right',
+          activeBaseRegex: '^/$',
+        },
+        {
+          to: '/roadmap',
+          label: 'Roadmap',
+          position: 'right',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'subjectsSidebar',
+          label: 'Subjects',
+          position: 'right',
+        },
+        {
+          type: 'localeDropdown',
+          position: 'right',
+        },
+      ],
+    },
+    footer: {
+      style: 'light',
+      links: [
+        {
+          title: 'LearnEasy',
+          items: [
+            {label: 'Home', to: '/'},
+            {label: 'Roadmap', to: '/roadmap'},
+            {
+              label: 'GitHub',
+              href: 'https://github.com/omsenjalia/learneasy',
+            },
+          ],
+        },
+      ],
+      copyright: 'LearnEasy — free study notes for BVM IT, Semester 2, Division 10.',
+    },
+    prism: {
+      theme: prismThemes.github,
+      darkTheme: prismThemes.dracula,
+    },
+    tableOfContents: {
+      minHeadingLevel: 2,
+      maxHeadingLevel: 3,
+    },
+    docs: {
+      sidebar: {
+        hideable: true,
+        autoCollapseCategories: false,
+      },
+    },
+    mermaid: {
+      options: {
+        flowchart: {
+          useMaxWidth: false,
+        },
+        sequence: {
+          useMaxWidth: false,
+        },
+      },
+    },
+  } satisfies Preset.ThemeConfig,
+};
+
+export default config;

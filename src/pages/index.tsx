@@ -1,0 +1,115 @@
+import React from 'react';
+import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
+import Translate from '@docusaurus/Translate';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import {subjects} from '../data/subjects';
+import {useTopics} from '../types/topics';
+import styles from './index.module.css';
+
+export default function Home(): React.JSX.Element {
+  const {topics} = useTopics();
+  const base = useBaseUrl('/').replace(/\/+$/, '');
+  const live = topics.filter((t) => t.live);
+
+  const liveForSubject = (code: string) =>
+    live.filter((t) => !t.isDemo && t.subjectCode === code);
+
+  const recent = [...live]
+    .sort((a, b) => (b.lastChecked || '').localeCompare(a.lastChecked || ''))
+    .slice(0, 5);
+
+  return (
+    <Layout
+      title="LearnEasy"
+      description="Free study notes for BVM IT, Semester 2, Division 10.">
+      <main className={styles.page}>
+        <section className={styles.hero}>
+          <h1 className={styles.title}>LearnEasy</h1>
+          <p className={styles.promise}>
+            <Translate id="home.promise">
+              Free, plain-language study notes for BVM IT Semester 2, Division 10. Made for your
+              phone.
+            </Translate>
+          </p>
+        </section>
+
+        <section aria-labelledby="subjects-heading">
+          <h2 id="subjects-heading" className={styles.sectionTitle}>
+            <Translate id="home.subjects">Subjects</Translate>
+          </h2>
+          <div className={styles.grid}>
+            {subjects.map((subject) => {
+              const liveTopics = liveForSubject(subject.code);
+              const count = liveTopics.length;
+              const first = liveTopics[0];
+              const inner = (
+                <>
+                  <div className={styles.cardTop}>
+                    <span className={styles.code}>{subject.code}</span>
+                    <span className={count > 0 ? styles.badgeLive : styles.badgeSoon}>
+                      {count > 0 ? (
+                        <Translate
+                          id="home.count.other"
+                          values={{count}}
+                          description="Number of live topics on a subject card">
+                          {'{count} topics live'}
+                        </Translate>
+                      ) : (
+                        <Translate id="home.comingSoon">Coming soon</Translate>
+                      )}
+                    </span>
+                  </div>
+                  <h3 className={styles.cardTitle}>{subject.name}</h3>
+                  <p className={styles.cardBlurb}>{subject.blurb}</p>
+                  <span className={styles.cardMeta}>
+                    {subject.units.length}{' '}
+                    <Translate id="home.units">units</Translate>
+                  </span>
+                </>
+              );
+
+              return first ? (
+                <Link key={subject.code} to={`${base}${first.permalink}`} className={styles.card}>
+                  {inner}
+                </Link>
+              ) : (
+                <div key={subject.code} className={`${styles.card} ${styles.cardDisabled}`}>
+                  {inner}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {recent.length > 0 && (
+          <section aria-labelledby="recent-heading" className={styles.recent}>
+            <h2 id="recent-heading" className={styles.sectionTitle}>
+              <Translate id="home.recent">Recently added</Translate>
+            </h2>
+            <ul className={styles.recentList}>
+              {recent.map((topic) => (
+                <li key={topic.id} className={styles.recentItem}>
+                  <Link to={`${base}${topic.permalink}`} className={styles.recentLink}>
+                    {topic.title}
+                  </Link>
+                  {topic.isDemo && (
+                    <span className={styles.demoTag}>
+                      <Translate id="home.demoTag">Demo</Translate>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p className={styles.roadmapLink}>
+          <Link to="/roadmap">
+            <Translate id="home.roadmapLink">See the full roadmap</Translate> →
+          </Link>
+        </p>
+      </main>
+    </Layout>
+  );
+}
