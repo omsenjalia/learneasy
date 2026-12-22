@@ -18,6 +18,12 @@ Last updated: 2026-12-22
 | Item | Status | Notes |
 | --- | --- | --- |
 | Demo topic (English, Hindi, Gujarati) | published | Temporary test page. Not syllabus content. Remove before launch. |
+| Component demo 1: Graph | published | Phase 2 component test page. Not syllabus content. |
+| Component demo 2: Projections | published | Phase 2 component test page. Not syllabus content. |
+| Component demo 3: Curve animation | published | Phase 2 component test page. Not syllabus content. |
+| Component demo 4: Live code | published | Phase 2 component test page. Not syllabus content. |
+| Component demo 5: Model 3D | published | Phase 2 component test page. Not syllabus content. |
+| Component demo 6: Circuit | published | Phase 2 component test page. Not syllabus content. |
 
 ---
 

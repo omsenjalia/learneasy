@@ -1,0 +1,111 @@
+.projections {
+  margin: 1.25rem 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--ifm-color-content-secondary);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--le-border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.segment,
+.segmentActive {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 0;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.segmentActive {
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.canvas {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--le-border);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+}
+
+.object {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.firstLayout,
+.thirdLayout {
+  display: grid;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--le-border);
+  border-radius: 12px;
+  justify-items: center;
+}
+
+/* First angle: top view under the front view, side view on the left. */
+.firstLayout {
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    'side front'
+    'side top';
+}
+
+/* Third angle: top view above the front view, side view on the right. */
+.thirdLayout {
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    'top side'
+    'front side';
+}
+
+.areaFront {
+  grid-area: front;
+}
+.areaTop {
+  grid-area: top;
+}
+.areaSide {
+  grid-area: side;
+}
+
+.viewBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--ifm-font-color-base);
+}
+
+.view {
+  width: 110px;
+  height: 110px;
+  color: inherit;
+}
+
+.viewLabel {
+  font-size: 0.78rem;
+  color: var(--ifm-color-content-secondary);
+  text-align: center;
+}

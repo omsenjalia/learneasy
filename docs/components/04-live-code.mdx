@@ -1,0 +1,82 @@
+---
+title: "Live code: edit HTML, CSS and JavaScript"
+subject_code: DEMO
+unit: 1
+status: published
+last_checked: "2026-12-22"
+sources:
+  - "Written for LearnEasy component testing only. Not study content."
+demo: true
+---
+
+<DemoBanner />
+
+## What you'll learn
+
+- How to edit and run a small web page on a phone.
+- Where the preview appears.
+
+**Syllabus reference:** Demo only.
+
+## Why it matters
+
+Web Technology topics need code you can change and see working.
+
+## Before you start
+
+- Nothing.
+
+## The core idea
+
+The code runs in a sealed box. Nothing you type can break the rest of the site.
+
+## Step by step
+
+Edit the code, then tap Run. The preview is below the editor, so it stays on screen on a phone.
+
+## Worked examples
+
+### Example 1 — A styled heading
+
+<LiveCode />
+
+### Example 2 — A button with JavaScript
+
+<LiveCode
+  html={'<button id="b">Tap me</button>\n<p id="out">0 taps</p>'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\nbutton { padding: 10px 16px; font-size: 16px; }'}
+  js={'let n = 0;\ndocument.getElementById("b").addEventListener("click", () => {\n  n += 1;\n  document.getElementById("out").textContent = n + " taps";\n});'}
+/>
+
+## See it
+
+Examples 1 and 2 above are editable.
+
+## Common mistakes
+
+:::warning[Common mistake]
+Forgetting to tap Run after changing the code.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Demo page. Not exam content.
+:::
+
+## Quick recap
+
+- HTML gives the content, CSS the style, JavaScript the behaviour.
+- The preview runs in a sandbox.
+
+## Practice questions
+
+<details>
+<summary>Which language makes the page react to a click?</summary>
+
+JavaScript.
+</details>
+
+## Sources
+
+Component demo only.

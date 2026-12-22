@@ -30,7 +30,7 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 | Repo created (private) | DONE |
 | Initial commit + push | DONE |
 | Phase 1: Foundation | IN PROGRESS (Step 4 checks DONE; only Cloudflare deploy + owner phone test pending) |
-| Phase 2: Components | NOT STARTED |
+| Phase 2: Components | WRITTEN + VERIFIED locally (6 of 6), awaiting owner phone test |
 | Phase 3: Content intake | NOT STARTED |
 | Phase 4: Offline / installable | NOT STARTED |
 
@@ -144,13 +144,54 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 
 ---
 
+### Phase 2 — Components (WRITTEN, VERIFIED IN HEADLESS CHROME, pending owner phone test)
+- Six components built, registered globally in `src/theme/MDXComponents.tsx`:
+  `Graph`, `Projections`, `CurveAnim`, `LiveCode`, `Model3D`, `Circuit`.
+- Demo pages in `docs/components/01-graph.mdx` … `06-circuit.mdx` (all `demo: true`,
+  listed under "Demo (temporary)" on roadmap).
+- Shared helpers in `src/components/common/`: `expression.ts` (safe formula parser,
+  complex numbers), `labels.ts` (en/hi/gu button labels), `LazyMount.tsx`
+  (mounts heavy components only when they scroll into view).
+- `three` + `@types/three` added for Model3D (dynamic import, only on pages that use it).
+- Fixes made in this pass:
+  - All heavy components (Graph, CurveAnim, LiveCode, Model3D viewer) now actually use
+    `LazyMount` (it existed but was unused). Placeholder text reserves the height.
+  - LiveCode no longer runs code on every keystroke: preview updates only on Run/Reset,
+    "Code changed. Tap Run…" shows while edited; unique textarea id per instance.
+  - Model3D: missing/unreadable `.glb` falls back to the built-in L-shaped example with
+    a clear note instead of an empty box; camera pulled back so the part fits on phones;
+    badge text contrast raised.
+  - Circuit `src` mode now fetches and inlines the SVG (scripts/event handlers stripped)
+    so the drawing uses `currentColor` and adapts to dark mode; missing file shows a
+    message. Example SVG updated to `currentColor`.
+  - CurveAnim geometry fixed: cycloid and involute were drawn outside the box; hyperbola
+    branches were interleaved (stray line across the middle). All six curves now fit
+    inside 0–340 px with margins.
+  - Graph: tick labels clamped so edge labels are never half cut off.
+- Verified: `npm run typecheck` clean; `npm run check:content` passes (9 files);
+  `npm run build` passes en/hi/gu. Headless Chrome (CDP) at 360/390/412/768/1280:
+  no horizontal overflow on home, roadmap and component demos; no console errors.
+  Interaction checks: Graph zoom changes canvas; Projections drag rotates and angle toggle
+  moves views; CurveAnim step + play advance and reset; LiveCode edit → dirty message →
+  Run updates preview; Model3D renders example shape (both instances) with three.js;
+  Circuit draws 3 inline SVGs and switches colour in dark mode.
+  hi/gu component pages render (English fallback content, translated component labels).
+- Known 404 (intentional, demo only): `/models/example.glb` does not exist; used to show
+  the example fallback.
+- Not re-run: Lighthouse for component demo pages (home/demo numbers above stand).
+- Note: an old preview server may still be running on port 3000 from an earlier build —
+  restart it (`npm run serve`) to see the component demos locally.
+
+---
+
 ## What the next agent should do
 
 1. Read `prompt.md` fully (master plan).
 2. Read "Current status" + "Step log" above.
-3. Continue from first NEXT/PENDING item.
+3. Continue from first NEXT/PENDING item (Phase 2 owner phone test, then Phase 1 Cloudflare
+   deploy, then wait for "go" before Phase 3 content intake).
 4. Update this file after each step.
-5. Stop and report after Phase 1. Never start Phase 2 without owner's "go".
+5. Never start a new phase without the owner's "go".
 
 ## Known gotchas
 

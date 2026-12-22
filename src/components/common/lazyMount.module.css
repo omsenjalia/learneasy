@@ -1,0 +1,18 @@
+.frame {
+  width: 100%;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: inherit;
+  height: 100%;
+  border: 1px dashed var(--le-border);
+  border-radius: 10px;
+  background: var(--le-surface-soft);
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}

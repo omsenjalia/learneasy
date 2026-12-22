@@ -1,0 +1,84 @@
+---
+title: "Graph: plot functions and complex points"
+subject_code: DEMO
+unit: 1
+status: published
+last_checked: "2026-12-22"
+sources:
+  - "Written for LearnEasy component testing only. Not study content."
+demo: true
+---
+
+<DemoBanner />
+
+## What you'll learn
+
+- How an interactive graph behaves on a phone.
+- How to write a formula for the graph.
+- How complex points are plotted.
+
+**Syllabus reference:** Demo only.
+
+## Why it matters
+
+Graphs make functions visible. Every plot on this site uses the same component.
+
+## Before you start
+
+- Nothing.
+
+## The core idea
+
+You give the graph a formula written as plain text. The graph draws it.
+
+## Step by step
+
+Drag to move the view. Pinch (or scroll) to zoom. The `+`, `−` and Reset buttons do the same with a keyboard.
+
+## Worked examples
+
+### Example 1 — A parabola
+
+<Graph expr="x^2 - 2" xMin={-4} xMax={4} yMin={-4} yMax={6} />
+
+### Example 2 — Two curves together
+
+<Graph expr={["sin(x)", "x/2"]} xMin={-6} xMax={6} yMin={-3} yMax={3} />
+
+### Example 3 — Complex points
+
+<Graph expr="x" points={["1+2i", "3-1i", "-2+0i"]} xMin={-5} xMax={5} yMin={-5} yMax={5} />
+
+## See it
+
+The last example above plots points of the form $a + bi$ on the complex plane.
+
+## Common mistakes
+
+:::warning[Common mistake]
+Writing `x2` when you mean `x^2`. The graph needs the caret for a power.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Nothing here is exam content. This page tests the component.
+:::
+
+## Quick recap
+
+- Formulas are plain text.
+- `^` is a power, `pi` and `e` are constants, `i` is the imaginary unit.
+- Functions: `sin cos tan asin acos atan sinh cosh tanh exp ln log sqrt abs arg re im floor ceil round`.
+
+## Practice questions
+
+<details>
+<summary>Which formula draws a straight line through the origin?</summary>
+
+`x`, or any `m*x` with a fixed `m`.
+</details>
+
+## Sources
+
+Component demo only.

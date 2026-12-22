@@ -1,0 +1,57 @@
+.model {
+  margin: 1.25rem 0;
+}
+
+.poster {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.viewer {
+  position: relative;
+}
+
+.host {
+  width: 100%;
+  border: 1px solid var(--le-border);
+  border-radius: 12px;
+  background: var(--le-surface-soft);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.host canvas {
+  display: block;
+  touch-action: none;
+}
+
+.badge {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--le-border);
+  font-size: 0.75rem;
+  color: var(--ifm-font-color-base);
+}
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.9rem;
+}
+
+.note {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--ifm-color-content-secondary);
+}

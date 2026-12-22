@@ -1,0 +1,89 @@
+/* Shared look for the LearnEasy study components. */
+
+.graph {
+  margin: 1.25rem 0;
+}
+
+.graphToolbar {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.iconButton,
+.textButton {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--le-border);
+  border-radius: 10px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.textButton {
+  padding: 0 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.iconButton:hover,
+.textButton:hover {
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-primary);
+}
+
+.canvas {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--le-border);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  touch-action: none;
+  user-select: none;
+}
+
+.canvas:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.caption {
+  margin-top: 0.6rem;
+}
+
+.warning {
+  margin: 0 0 0.5rem;
+  color: var(--ifm-color-danger);
+  font-size: 0.92rem;
+}
+
+.legend {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.swatch {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 3px;
+  flex: none;
+}
+
+.formula {
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.9rem;
+}

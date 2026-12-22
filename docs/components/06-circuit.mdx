@@ -1,0 +1,91 @@
+---
+title: "Circuit diagrams: one style, dark mode ready"
+subject_code: DEMO
+unit: 1
+status: published
+last_checked: "2026-12-22"
+sources:
+  - "Written for LearnEasy component testing only. Not study content."
+demo: true
+---
+
+<DemoBanner />
+
+## What you'll learn
+
+- How the two ways of drawing a circuit look.
+- That the drawing follows light and dark mode.
+
+**Syllabus reference:** Demo only.
+
+## Why it matters
+
+Basic Electronics topics need clear circuit diagrams that stay readable in both themes.
+
+## Before you start
+
+- Nothing.
+
+## The core idea
+
+A simple series loop is drawn from its parts. Any other circuit is an SVG file placed in `static/img/`.
+
+## Step by step
+
+Switch the site to dark mode with the toggle in the top bar and look at both diagrams.
+
+## Worked examples
+
+### Example 1 — A series loop drawn from parts
+
+<Circuit
+  parts={['cell', 'switch', 'lamp']}
+  labels={['Cell', 'Switch', 'Lamp']}
+  alt="A cell, a switch and a lamp in one series loop."
+/>
+
+### Example 2 — A larger loop
+
+<Circuit
+  parts={['battery', 'resistor', 'diode', 'capacitor']}
+  labels={['Battery', 'Resistor', 'Diode', 'Capacitor']}
+  alt="A battery, a resistor, a diode and a capacitor in one loop."
+/>
+
+### Example 3 — An SVG file
+
+<Circuit src="/img/demo/circuit-file-example.svg" alt="A circuit drawn as an SVG file." />
+
+## See it
+
+Switch between light and dark mode. The lines change colour to stay readable.
+
+## Common mistakes
+
+:::warning[Common mistake]
+Putting the current arrow backwards. Current leaves the positive terminal.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Demo page. Not exam content.
+:::
+
+## Quick recap
+
+- Use `parts` for a simple loop.
+- Use `src` for any other circuit.
+- Always give `alt` text.
+
+## Practice questions
+
+<details>
+<summary>Which way does conventional current flow?</summary>
+
+From the positive terminal, through the circuit, back to the negative terminal.
+</details>
+
+## Sources
+
+Component demo only.
