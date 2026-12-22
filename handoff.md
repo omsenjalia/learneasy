@@ -10,6 +10,9 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
+**Latest work:** content drafted from `ref/` (see Phase 3 section below). At the time this
+handoff was updated the repo was pushed but the new content had not yet been deployed.
+
 ---
 
 ## Ground rules (from prompt.md — do not re-litigate)
@@ -33,7 +36,7 @@ not used for this work.
 | Repo created (private), initial commit | DONE |
 | Phase 1: Foundation | DONE and deployed (owner phone check still pending) |
 | Phase 2: Components | DONE and deployed (6 of 6; owner phone check pending) |
-| Phase 3: Content intake | NOT STARTED — waiting for the owner's finished topic files |
+| Phase 3: Content intake | IN PROGRESS — 13 checked topics live; 21 drafted placeholders hidden |
 | Phase 4: Offline / installable | DONE and deployed (owner phone check pending) |
 | Cloudflare hosting | LIVE at https://learneasy.omsenjalia.workers.dev |
 | Automatic deploy on git push | NOT connected (owner can do this in Cloudflare dashboard) |
@@ -88,6 +91,7 @@ Commits on `main`: `5860256` (start), `eabd293` (Phase 1), `95ce5b8` (Phase 2),
 
 | Path | Purpose |
 |---|---|
+| `ref/` | Owner's source materials: syllabus PDFs, lecture note, textbooks, lab manual (not for the live site) |
 | `docs/<subject>/<NN-chapter>/<NN-topic>.mdx` | Finished English topic files go here |
 | `i18n/hi\|gu/docusaurus-plugin-content-docs/current/<same-path>` | Matching translations |
 | `static/img/<subject-slug>/<topic-slug>/` | Images and SVG figures for a topic, with alt text |
@@ -152,10 +156,46 @@ Commits on `main`: `5860256` (start), `eabd293` (Phase 1), `95ce5b8` (Phase 2),
 
 ---
 
+### Phase 3 progress (this session)
+
+The owner supplied materials in `ref/` and asked for topics to be drafted. For this batch only,
+the agent wrote original learning content from those sources. The Easy Check still applies.
+
+Sources used:
+- `ref/syllabus/*.PDF` — all six BVM syllabuses (read with `pdftotext -layout`).
+- `ref/maths/matrix/note-day1.txt` — Lecture 1 matrix notes.
+- `ref/EGD/ENGINEERING DRAWING BY N.D BHATT.pdf` — construction rules checked against the
+  extracted text; not copied word for word.
+- `ref/EGD/practical/102ES_Laboratory Manual.pdf` — index/structure only, not copied.
+- `ref/B.E/N.N. Bhargava- Basic Electronics and linear circuits.pdf` — Units 1, 2 and 4.
+- `ref/english/…Indeed.com Canada.pdf` was damaged; the Indeed article was read from the URL
+  the owner supplied (updated 19 November 2025).
+
+13 checked topics are live in the build: Maths matrices (Lecture 1 only); English business
+letters; six EGD theory units; Basic Electronics units 1–4 (midsemester); Seminar guide.
+21 drafted placeholders are hidden: eight Web Technology units and thirteen EGD practicals.
+They list syllabus subtopics and mark where figures, screenshots and viva answers must go.
+
+Checks run: content checker (43 files, 22 live), typecheck, three-locale build, and headless
+Chrome at 360/390/412/768/1280 on new topics and the roadmap — no overflow or console errors.
+
+**Still to do:**
+- Maths: rest of Unit 1 (rank, inverse, determinants, eigenvalues, orthogonal matrices,
+  diagonalisation, Cayley-Hamilton) and Units 2–4, when notes arrive. Do not guess.
+- English Units 1–5.
+- Web Technology: write all eight units when lectures arrive; use `<LiveCode>` in each.
+- EGD practicals: generate geometrically exact SVG step figures by script from real dimensions,
+  check them against N.D. Bhatt, then write original explanations and viva answers.
+- Basic Electronics Units 5–7 (BJT, op-amps, electronic communication).
+- Hindi/Gujarati translations are not done for new topics; language links say "coming soon".
+  Do not machine-translate without the owner's go-ahead.
+- Remove the temporary demo topic and six component demo pages only when the owner says so.
+
 ## Phase 3: Content intake — what the next agent does
 
-The owner will send finished topic files for some subjects soon. **Do not write or rewrite
-learning content.** Only place files, validate, deploy, and report.
+For future files the owner hands over as finished content, **do not write or rewrite learning
+content**. Only place files, validate, deploy, and report. The batch drafted from `ref/` in this
+session was an explicit exception granted by the owner.
 
 For each file received:
 
@@ -207,6 +247,12 @@ For each file received:
 
 ## Known gotchas
 
+- Display maths must put `$$` alone on its own line before and after the formula. A closing
+  `$$` on the same line as the formula breaks the strict KaTeX build plugin.
+- `plugins/topics/index.js` reproduces Docusaurus's number-prefix parser, including the
+  exception for names like `05-3d-geometric-modelling` (kept as-is). Change both together or
+  home/roadmap links break.
+- Checker treats `status: checked` as live and `status: draft` as hidden.
 - `useDocusaurusContext` is a **default** import from `@docusaurus/useDocusaurusContext`.
 - `topic.permalink` is locale-neutral (`/docs/...`). On pages use `useBaseUrl()`; for
   cross-locale links build `baseUrl + /hi|/gu + /docs/...` manually (do not use `useBaseUrl`

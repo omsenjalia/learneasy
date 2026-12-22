@@ -4,7 +4,7 @@ Status values: **not started** → **drafted** → **checked** → **published**
 
 - **not started**: no file yet.
 - **drafted**: file exists, `status: draft` (not shown on the live site).
-- **checked**: content checked against the Easy Check, `status: checked`.
+- **checked**: content checked against the Easy Check, `status: checked` (live on the site).
 - **published**: live on the site, `status: published`.
 
 This file lists syllabus units. Individual topic rows are added as topic files arrive.
@@ -31,64 +31,78 @@ Last updated: 2026-12-22
 
 | Unit | Topic | Status |
 | --- | --- | --- |
-| 1 | Matrices | not started |
+| 1 | Matrices: definitions, types and row operations | checked |
+| 1 | Matrices: rank, inverse, determinants, eigenvalues, diagonalisation, Cayley-Hamilton | not started |
 | 2 | Ordinary differential equations of higher order | not started |
 | 3 | Complex variable: differentiation | not started |
 | 4 | Complex variable: integration | not started |
+
+The checked matrix topic covers **Lecture 1 only** (definitions, types, symmetric/skew-symmetric,
+row operations, REF/RREF). More lecture notes are needed for the rest of Unit 1.
 
 ## Basic Electronics (113ES)
 
 | Unit | Topic | Status |
 | --- | --- | --- |
-| 1 | Introduction to electronics | not started |
-| 2 | Current and voltage sources | not started |
-| 3 | Semiconductor diodes | not started |
-| 4 | Regulated power supply | not started |
+| 1 | Electronics and passive components | checked |
+| 2 | Current and voltage sources, internal impedance and AC circuits | checked |
+| 3 | P-N junction and diode types | checked |
+| 4 | Rectifiers, filters and voltage regulation | checked |
 | 5 | BJT | not started |
 | 6 | Operational amplifiers | not started |
 | 7 | Electronic communication | not started |
+
+Units 1–4 cover the midsemester portion from the Bhargava textbook and the 113ES syllabus.
 
 ## Engineering Graphics and Design (102ES)
 
 | Unit | Topic | Status |
 | --- | --- | --- |
-| 1 | Introduction | not started |
-| 2 | Engineering curves | not started |
-| 3 | Projections of points, lines and planes | not started |
-| 4 | Orthographic projections | not started |
-| 5 | 3D geometric modelling | not started |
-| 6 | Assembly and animation | not started |
+| 1 | Drawing tools, lettering and basic construction | checked |
+| 2 | Conics, cycloids, involutes and spirals | checked |
+| 3 | Projections of points, lines and planes | checked |
+| 4 | First angle, third angle and sections | checked |
+| 5 | 3D geometric modelling: from sketch to solid | checked |
+| 6 | Assembly modelling and simple animation | checked |
 
 ### EGD Practicals
 
+All thirteen practical pages are **drafted** placeholders (hidden from the live site).
+The lab manual was used for the structure only; its text and figures were not copied.
+Sketchbook step figures must still be generated from real dimensions by script and checked
+against N.D. Bhatt before any practical goes live.
+
 | Part | Item | Status |
 | --- | --- | --- |
-| Part A: Sketchbook | 1. Introduction: geometric constructions, dimensioning, projections | not started |
-| Part A: Sketchbook | 2. Orthographic views | not started |
-| Part A: Sketchbook | 3. Engineering curves | not started |
-| Part A: Sketchbook | 4. Projections of points and lines | not started |
-| Part A: Sketchbook | 5. Projections of planes | not started |
-| Part A: Sketchbook | 6. Isometric views and projections | not started |
-| Part B: Fusion 360 | 1. Sketch module | not started |
-| Part B: Fusion 360 | 2. 2D sections with constraints | not started |
-| Part B: Fusion 360 | 3. Extrude | not started |
-| Part B: Fusion 360 | 4. Revolve | not started |
-| Part B: Fusion 360 | 5. Holes, ribs, draft, shell | not started |
-| Part B: Fusion 360 | 6. Pattern and mirror | not started |
-| Part B: Fusion 360 | 7. Assembly modelling (bottom-up) | not started |
+| Part A: Sketchbook | 1. Introduction: geometric constructions, dimensioning, projections | drafted |
+| Part A: Sketchbook | 2. Orthographic views | drafted |
+| Part A: Sketchbook | 3. Engineering curves | drafted |
+| Part A: Sketchbook | 4. Projections of points and lines | drafted |
+| Part A: Sketchbook | 5. Projections of planes | drafted |
+| Part A: Sketchbook | 6. Isometric views and projections | drafted |
+| Part B: Fusion 360 | 1. Sketch module | drafted |
+| Part B: Fusion 360 | 2. 2D sections with constraints | drafted |
+| Part B: Fusion 360 | 3. Extrude | drafted |
+| Part B: Fusion 360 | 4. Revolve | drafted |
+| Part B: Fusion 360 | 5. Holes, ribs, draft, shell | drafted |
+| Part B: Fusion 360 | 6. Pattern and mirror | drafted |
+| Part B: Fusion 360 | 7. Assembly modelling (bottom-up) | drafted |
 
 ## Web Technology (112SB)
 
+All eight units are **drafted** placeholders (hidden). No lecture material has arrived yet.
+Each placeholder lists the syllabus subtopics for that unit.
+
 | Unit | Topic | Status |
 | --- | --- | --- |
-| 1 | Web server and HTTP | not started |
-| 2 | Web design | not started |
-| 3 | HTML | not started |
-| 4 | HTML5 | not started |
-| 5 | Style sheets (CSS, Bootstrap) | not started |
-| 6 | JavaScript and DHTML | not started |
-| 7 | XML | not started |
-| 8 | HTML/CSS editors | not started |
+| 1 | Web server and HTTP | drafted |
+| 2 | Web design | drafted |
+| 3 | HTML | drafted |
+| 4 | HTML5 | drafted |
+| 5 | Style sheets (CSS, Bootstrap) | drafted |
+| 6 | JavaScript and DHTML | drafted |
+| 7 | XML | drafted |
+| 8 | HTML/CSS editors | drafted |
 
 ## English for Technical Communication (101HS)
 
@@ -99,8 +113,11 @@ Last updated: 2026-12-22
 | 3 | Identifying common errors | not started |
 | 4 | Nature and style of sensible writing | not started |
 | 5 | Writing practices | not started |
-| 6 | Language skills | not started |
+| 6 | Language skills — business letter formats | checked |
+| 6 | Language skills — other letter types, listening and speaking labs | not started |
 
 ## Seminar (116ES)
 
-Skipped for now.
+| Unit | Topic | Status |
+| --- | --- | --- |
+| 1 | How to run your seminar (topic, weekly report, presentation, submission) | checked |

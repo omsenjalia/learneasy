@@ -1,0 +1,191 @@
+---
+title: "Electronics and passive components"
+subject_code: 113ES
+unit: 1
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "113ES syllabus, Unit 1 (Introduction to Electronics)"
+  - "N.N. Bhargava, D.C. Kulshreshtha and S.C. Gupta, Basic Electronics and Linear Circuits, 5th edition, McGraw Hill — Unit 1 and Unit 2"
+---
+
+## What you'll learn
+
+- The difference between electrical and electronic circuits.
+- What resistors, capacitors, inductors and transformers do.
+- How to read SI prefixes and a resistor colour code.
+
+**Syllabus reference:** 113ES, Unit 1 — Introduction to Electronics.
+
+## Why it matters
+
+Every later unit uses these parts. A diode, a transistor or an op-amp cannot be understood
+until you know what happens when a resistor, capacitor or inductor meets direct or alternating
+current.
+
+## Before you start
+
+- You know that current is a flow of charge and voltage is a potential difference.
+- You can use a calculator with powers of ten.
+
+## The core idea
+
+An **electrical** circuit moves power. An **electronic** circuit also controls that power: it
+can amplify a weak signal, switch a current on or off, or store information. The four passive
+components below cannot amplify, but they shape every signal that passes through them.
+
+:::info[Definition]
+A **passive component** cannot add energy to a circuit. It can only store, release or dissipate
+energy that the circuit already has.
+:::
+
+| Component | Symbol idea | What it does | Key relation |
+| --- | --- | --- | --- |
+| Resistor | Two ends, no arrow | Opposes current; turns energy into heat. | $V=IR$ |
+| Capacitor | Two parallel plates | Stores charge; blocks DC after charging. | $Q=CV$ |
+| Inductor | Coil | Opposes changes in current. | $v=L\,\dfrac{di}{dt}$ |
+| Transformer | Two coils on one core | Steps AC voltage up or down. | $\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}$ |
+
+For a capacitor used with a resistor, the time constant is $\tau=RC$. After one time constant
+the voltage has changed by about 63% of its final change.
+
+## Step by step
+
+### 1. Read SI prefixes
+
+| Prefix | Meaning | Example |
+| --- | --- | --- |
+| m (milli) | $10^{-3}$ | 10 mA = 0.010 A |
+| µ (micro) | $10^{-6}$ | 100 µF = $100\times10^{-6}$ F |
+| n (nano) | $10^{-9}$ | 10 nF = $10\times10^{-9}$ F |
+| k (kilo) | $10^{3}$ | 4.7 kΩ = 4700 Ω |
+| M (mega) | $10^{6}$ | 2 MΩ = 2 000 000 Ω |
+
+### 2. Read a resistor colour code
+
+Bands are read from the end with the band closest to the edge.
+
+1. First band = first digit.
+2. Second band = second digit.
+3. Third band = multiplier (number of zeros).
+4. Fourth band = tolerance. Gold means ±5%, silver means ±10%.
+
+Digit colours: black 0, brown 1, red 2, orange 3, yellow 4, green 5, blue 6, violet 7, grey 8,
+white 9.
+
+### 3. Spot where each component is used
+
+- A resistor limits current to an LED or sets the bias of a transistor.
+- A capacitor smooths a rectified supply or couples one stage to the next.
+- An inductor or choke blocks ripple in a power supply.
+- A transformer changes voltage and gives isolation from the mains.
+
+:::tip[Shortcut]
+At DC, a capacitor behaves like an open circuit after charging, and an inductor behaves like a
+short circuit once the current settles. This one rule solves many circuit questions.
+:::
+
+## Worked examples
+
+### Example 1 — Find the value of a resistor
+
+A resistor has bands yellow, violet, orange and gold.
+
+**Step 1.** Yellow is 4; violet is 7. The first two digits make 47.
+
+**Step 2.** Orange is 3, so multiply by $10^3$.
+
+$$47\times10^3=47\,000\ \Omega=47\ \text{k}\Omega$$
+
+**Step 3.** Gold means ±5%.
+
+$$5\%\text{ of }47\,000=0.05\times47\,000=2350\ \Omega=2.35\ \text{k}\Omega$$
+
+**Answer:** $47\ \text{k}\Omega\pm2.35\ \text{k}\Omega$, so the actual value lies between
+44.65 kΩ and 49.35 kΩ.
+
+### Example 2 — Current through a resistor
+
+A 2.2 kΩ resistor is connected across a 9 V supply. Find the current.
+
+**Step 1.** Change kilo-ohms to ohms: $2.2\ \text{k}\Omega=2200\ \Omega$.
+
+**Step 2.** Use Ohm's law.
+
+$$I=\frac{V}{R}=\frac{9}{2200}=0.00409\ \text{A}$$
+
+**Step 3.** Convert to milliamps.
+
+$$0.00409\ \text{A}=4.09\ \text{mA}$$
+
+**Check:** $4.09\ \text{mA}\times2.2\ \text{k}\Omega\approx9.0\ \text{V}$.
+
+### Example 3 — Transformer turns ratio
+
+A transformer has 200 primary turns and 50 secondary turns. The primary is supplied with
+230 V AC. Find the secondary voltage.
+
+**Step 1.** Write the ratio.
+
+$$\frac{V_s}{V_p}=\frac{N_s}{N_p}=\frac{50}{200}=0.25$$
+
+**Step 2.** Multiply by the primary voltage.
+
+$$V_s=0.25\times230=57.5\ \text{V}$$
+
+**Step 3.** Fewer secondary turns means a step-down transformer. The answer is reasonable.
+
+## See it
+
+<Circuit parts={['cell', 'switch', 'lamp']} labels={['Cell', 'Switch', 'Lamp']} alt="A cell, switch and lamp in a simple series loop." />
+
+## Common mistakes
+
+:::warning[Common mistake]
+Reading the multiplier band as a digit. In 47 kΩ, orange is the multiplier $10^3$, not a third
+digit.
+:::
+
+:::warning[Common mistake]
+Forgetting to change mA to A before using a formula. All formulas use amperes, volts and ohms.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Exams ask for component identification from symbols, SI conversions and resistor colour codes.
+Write the unit with every answer. A bare "4.09" loses marks because it is not a current.
+:::
+
+## Quick recap
+
+- Passive components cannot amplify; they store, release or dissipate energy.
+- $V=IR$, $Q=CV$, and an inductor opposes changes in current.
+- $1\ \text{k}\Omega=1000\ \Omega$; $1\ \text{mA}=0.001\ \text{A}$.
+- Read resistor bands: digit, digit, multiplier, tolerance.
+- A transformer's voltage ratio equals its turns ratio.
+
+## Practice questions
+
+<details>
+<summary>1. What does a 100 nF capacitor equal in microfarads?</summary>
+
+$100\times10^{-9}\ \text{F}=0.1\times10^{-6}\ \text{F}=0.1\ \mu\text{F}$.
+</details>
+
+<details>
+<summary>2. A capacitor is connected to DC and given enough time. How does it behave?</summary>
+
+Like an open circuit. It charges to the supply voltage, then DC current stops.
+</details>
+
+<details>
+<summary>3. A transformer has 100 primary turns and 400 secondary turns with 12 V on the primary. Find the secondary voltage.</summary>
+
+$V_s/V_p=400/100=4$, so $V_s=4\times12=48\ \text{V}$. It is a step-up transformer.
+</details>
+
+## Sources
+
+- BVM syllabus 113ES, Unit 1.
+- Bhargava et al., Basic Electronics and Linear Circuits, Units 1–2.

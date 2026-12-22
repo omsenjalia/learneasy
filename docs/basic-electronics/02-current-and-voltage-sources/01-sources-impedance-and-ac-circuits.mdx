@@ -1,0 +1,208 @@
+---
+title: "Voltage and current sources, internal impedance and AC circuits"
+subject_code: 113ES
+unit: 2
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "113ES syllabus, Unit 2 (Current and Voltage Sources)"
+  - "N.N. Bhargava, D.C. Kulshreshtha and S.C. Gupta, Basic Electronics and Linear Circuits, 5th edition, McGraw Hill — Unit 2"
+---
+
+## What you'll learn
+
+- Why a real source's voltage falls when a load draws current.
+- The difference between a voltage source and a current source, and how to convert one to the
+  other.
+- RMS values, impedance and the resonant frequency of a series RLC circuit.
+
+**Syllabus reference:** 113ES, Unit 2 — Current and Voltage Sources.
+
+## Why it matters
+
+A battery labelled 1.5 V does not stay at 1.5 V when it lights a bulb. A transistor amplifier is
+often easier to design if you replace a complicated network by one simple source. Both ideas
+start here.
+
+## Before you start
+
+- Ohm's law: $V=IR$.
+- Unit 1: resistors, capacitors, inductors and SI prefixes.
+
+## The core idea
+
+A real source is an ideal source plus an **internal impedance** $Z_s$. When current flows, a
+voltage drops across $Z_s$, so the voltage at the terminals becomes smaller. A good voltage
+source has small $Z_s$. A good current source has large $Z_s$.
+
+:::info[Definition]
+**RMS** (root mean square) is the value of an AC wave that gives the same heating effect as a
+DC value. For a sine wave, $V_{\text{rms}}=V_m/\sqrt{2}$, where $V_m$ is the peak value.
+:::
+
+| Quantity | Resistance $R$ | Inductor $L$ | Capacitor $C$ |
+| --- | --- | --- | --- |
+| Opposition to AC | $R$ | $X_L=2\pi fL$ | $X_C=\dfrac{1}{2\pi fC}$ |
+| Phase of current | In phase with voltage | Lags by 90° | Leads by 90° |
+| At DC ($f=0$) | $R$ | Short circuit | Open circuit |
+
+For a series RLC circuit the impedance is
+$Z=\sqrt{R^2+(X_L-X_C)^2}$, and resonance occurs when $X_L=X_C$:
+
+$$f_0=\frac{1}{2\pi\sqrt{LC}}$$
+
+## Step by step
+
+### 1. Find the terminal voltage of a practical source
+
+1. Write the open-circuit voltage $V_s$ and internal impedance $Z_s$.
+2. Add the load impedance: total impedance is $Z_s+Z_L$.
+3. Find the current: $I=\dfrac{V_s}{Z_s+Z_L}$.
+4. The terminal voltage is the load voltage: $V_T=I Z_L$.
+5. Check that $V_T$ is smaller than $V_s$ whenever current flows.
+
+### 2. Convert between source types
+
+A voltage source $V_s$ in series with $Z_s$ is equivalent to a current source
+$I_s$ in parallel with the same $Z_s$, when
+
+$$V_s=I_s Z_s$$
+
+Use the **open-circuit voltage** to find $V_s$ from a current source, and the **short-circuit
+current** to find $I_s$ from a voltage source.
+
+### 3. Work with AC values
+
+1. Convert peak to RMS when power is involved: divide by $\sqrt{2}$.
+2. Compute $X_L$ and $X_C$ at the given frequency.
+3. Combine them with $R$ using the impedance formula above.
+4. At resonance the two reactances cancel, so $Z=R$ and the current is largest.
+
+:::tip[Shortcut]
+If a question gives a supply as "230 V AC", treat it as RMS unless it says "peak".
+:::
+
+## Key formulas
+
+| Formula | Use |
+| --- | --- |
+| $V_T=V_s\dfrac{Z_L}{Z_s+Z_L}$ | Terminal voltage of a practical voltage source |
+| $V_s=I_s Z_s$ | Source conversion |
+| $V_{\text{rms}}=V_m/\sqrt{2}$ | Sine-wave peak to RMS |
+| $X_L=2\pi fL$, $X_C=1/(2\pi fC)$ | Reactance of L and C |
+| $f_0=1/(2\pi\sqrt{LC})$ | Series resonance |
+
+## Worked examples
+
+### Example 1 — Terminal voltage of a practical source
+
+A 2 V source has internal resistance 1 Ω. Find the terminal voltage for a 10 Ω load.
+
+**Step 1.** Total resistance:
+
+$$R_{\text{total}}=1+10=11\ \Omega$$
+
+**Step 2.** Current:
+
+$$I=\frac{2}{11}=0.1818\ \text{A}$$
+
+**Step 3.** Terminal voltage across the load:
+
+$$V_T=I R_L=0.1818\times10=1.818\ \text{V}$$
+
+**Check:** voltage lost inside the source is $0.1818\times1=0.182$ V, and
+$1.818+0.182=2.000$ V.
+
+### Example 2 — Convert a current source to a voltage source
+
+A current source supplies 2 A and has an internal resistance of 1 Ω. Find the equivalent
+voltage source.
+
+**Step 1.** Use the open-circuit voltage rule:
+
+$$V_s=I_s Z_s=2\times1=2\ \text{V}$$
+
+**Step 2.** Keep the same internal impedance, 1 Ω, but move it **in series** with the new
+voltage source.
+
+**Step 3.** Check with a short circuit: the voltage source would drive
+$2/1=2$ A, which matches the original current source.
+
+### Example 3 — Resonant frequency of a series RLC circuit
+
+Find the resonant frequency when $L=10\ \text{mH}$ and $C=100\ \text{nF}$.
+
+**Step 1.** Convert to base units.
+
+$$L=10\times10^{-3}=0.01\ \text{H},\qquad C=100\times10^{-9}=1\times10^{-7}\ \text{F}$$
+
+**Step 2.** Multiply.
+
+$$LC=0.01\times10^{-7}=1\times10^{-9}$$
+
+**Step 3.** Take the square root.
+
+$$\sqrt{LC}=\sqrt{1\times10^{-9}}=3.162\times10^{-5}$$
+
+**Step 4.** Apply the formula.
+
+$$f_0=\frac{1}{2\pi(3.162\times10^{-5})}=5033\ \text{Hz}\approx5.03\ \text{kHz}$$
+
+**Check:** at this frequency, $X_L=2\pi(5033)(0.01)\approx316\ \Omega$ and
+$X_C=1/(2\pi(5033)(10^{-7}))\approx316\ \Omega$. They are equal, as resonance requires.
+
+## See it
+
+<Circuit parts={['battery', 'resistor', 'capacitor']} labels={['Source', 'R', 'C']} alt="A source, resistor and capacitor in one loop, used to discuss impedance." />
+
+## Common mistakes
+
+:::warning[Common mistake]
+Using $V_s$ as the load voltage. $V_s$ is measured with no load; a loaded terminal voltage is
+always lower for a practical voltage source.
+:::
+
+:::warning[Common mistake]
+Forgetting the factor $2\pi$ when changing frequency to reactance. $X_L=2\pi fL$, not $fL$.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Exams ask for source conversion and for the resonant frequency. Show the conversion formula,
+the units and the check that short-circuit currents match. At resonance, state that
+$X_L=X_C$ and $Z=R$.
+:::
+
+## Quick recap
+
+- Practical voltage source = ideal voltage source in series with $Z_s$.
+- Practical current source = ideal current source in parallel with $Z_s$.
+- Conversion rule: $V_s=I_s Z_s$.
+- RMS of a sine wave is peak divided by $\sqrt{2}$.
+- Series resonance: $X_L=X_C$, so $f_0=1/(2\pi\sqrt{LC})$.
+
+## Practice questions
+
+<details>
+<summary>1. A 12 V source has 2 Ω internal resistance and drives a 4 Ω load. Find the terminal voltage.</summary>
+
+$I=12/(2+4)=2$ A, so $V_T=I\times4=8$ V.
+</details>
+
+<details>
+<summary>2. Convert a 0.5 A current source with 20 Ω internal resistance into a voltage source.</summary>
+
+$V_s=I_sR_s=0.5\times20=10$ V in series with 20 Ω.
+</details>
+
+<details>
+<summary>3. A sine wave has a peak of 20 V. What is its RMS value?</summary>
+
+$20/\sqrt{2}\approx14.1$ V.
+</details>
+
+## Sources
+
+- BVM syllabus 113ES, Unit 2.
+- Bhargava et al., Basic Electronics and Linear Circuits, Unit 2.

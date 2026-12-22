@@ -45,15 +45,26 @@ function parseFrontMatter(raw) {
   return {data, body: text.slice(end + 4)};
 }
 
+/** Match Docusaurus's own number-prefix parser (see numberPrefix.js). */
+const ignoredPrefixPattern = /^\d+[-_.]\d+/;
+const numberPrefixPattern = /^\d+\s*[-_.]+\s*([^-_.\s].*)$/;
+
 function stripNumberPrefix(segment) {
-  return segment.replace(/^\d+[-_]/, '');
+  // "05-3d-modelling" is not a prefix: Docusaurus keeps it as-is.
+  if (ignoredPrefixPattern.test(segment)) return segment;
+  const match = numberPrefixPattern.exec(segment);
+  return match ? match[1] : segment;
 }
 
-/** "01-matrices/02-types.mdx" -> "matrices/types" */
+/**
+ * "01-matrices/02-types.mdx" -> "matrices/types".
+ * The topic plugin must build the same URL as Docusaurus or the home page and
+ * roadmap link to pages that do not exist.
+ */
 function routeFor(relPath) {
   const parts = relPath.split('/');
   const file = parts.pop().replace(/\.(md|mdx)$/i, '');
-  const clean = [...parts.map(stripNumberPrefix), stripNumberPrefix(file)].filter(Boolean);
+  const clean = [...parts, file].map(stripNumberPrefix).filter(Boolean);
   if (clean[clean.length - 1] === 'index') clean.pop();
   return clean.join('/');
 }

@@ -1,0 +1,218 @@
+---
+title: "Rectifiers, filters and voltage regulation"
+subject_code: 113ES
+unit: 4
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "113ES syllabus, Unit 4 (Design of Regulated Power Supply)"
+  - "N.N. Bhargava, D.C. Kulshreshtha and S.C. Gupta, Basic Electronics and Linear Circuits, 5th edition, McGraw Hill — Unit 4, sections 4.6 to 4.9"
+---
+
+## What you'll learn
+
+- How half-wave and full-wave rectifiers turn AC into pulsating DC.
+- How a capacitor or inductor filter reduces the ripple.
+- How a Zener diode or an IC holds the output voltage steady.
+
+**Syllabus reference:** 113ES, Unit 4 — Design of Regulated Power Supply.
+
+## Why it matters
+
+Every phone charger and lab supply starts with the same chain: transform, rectify, filter and
+regulate. If one block is wrong, the output is either noisy or the wrong voltage.
+
+## Before you start
+
+- Unit 3: forward and reverse bias of a diode.
+- RMS and peak values from Unit 2.
+
+## The core idea
+
+A rectifier lets current pass in only one direction. The output is not steady DC; it is a series
+of pulses. A filter smooths those pulses. A regulator then holds the DC level fixed even when
+the load current changes.
+
+:::info[Definition]
+**Ripple** is the small AC variation left on a DC supply. **Ripple factor** is the RMS ripple
+voltage divided by the DC voltage. A smaller ripple factor means a smoother supply.
+:::
+
+| Stage | Half-wave | Full-wave |
+| --- | --- | --- |
+| Output pulses per AC cycle | 1 | 2 |
+| Average (DC) voltage, ideal | $V_m/\pi$ | $2V_m/\pi$ |
+| Ripple factor | 1.21 | 0.48 |
+| Maximum efficiency, ideal | 40.6% | 81.2% |
+| Ripple frequency | $f$ | $2f$ |
+
+Here $V_m$ is the peak value of the AC voltage. At 50 Hz mains, a full-wave supply has a ripple
+frequency of 100 Hz.
+
+:::tip[Shortcut]
+For a rough capacitor choice, use $C\approx\dfrac{I_{\text{load}}}{f_{\text{ripple}}V_r}$, where
+$V_r$ is the allowed peak-to-peak ripple.
+:::
+
+## Step by step
+
+### 1. Choose the rectifier
+
+1. A half-wave rectifier uses one diode. It is cheap but wastes half the wave.
+2. A centre-tap full-wave rectifier uses two diodes and a transformer with a centre tap.
+3. A bridge uses four diodes and no centre tap. Two diodes conduct in each half-cycle, so two
+   diode drops must be allowed for.
+
+### 2. Estimate the DC output
+
+1. Find the peak voltage: $V_m=\sqrt{2}\,V_{\text{rms}}$.
+2. Subtract the diode drops in the conducting path.
+3. Apply $V_{dc}=V_m/\pi$ for half-wave or $V_{dc}=2V_m/\pi$ for full-wave.
+4. Remember that a capacitor-input filter raises the average towards $V_m$.
+
+### 3. Filter
+
+- A **shunt capacitor** charges to the peak and discharges into the load between peaks. A
+  larger capacitor or a lighter load gives less ripple.
+- A **series inductor** opposes changes in current. It works only when current flows all the
+  time, so use it with a full-wave rectifier.
+- An **LC filter** combines both. At 100 Hz, $X_L=2\pi fL$ is large and $X_C=1/(2\pi fC)$ is
+  small, so most ripple is diverted away from the load.
+
+### 4. Regulate
+
+- A Zener diode in reverse breakdown keeps its voltage nearly constant. The series resistor
+  must drop the remaining voltage and limit the current.
+- An IC regulator such as a 78xx series part gives a fixed output with internal protection.
+  Follow the data sheet for input and output capacitors.
+
+## Key formulas
+
+| Formula | Meaning |
+| --- | --- |
+| $V_m=\sqrt{2}V_{\text{rms}}$ | Peak from RMS |
+| $V_{dc}=2V_m/\pi$ | Ideal full-wave average |
+| $r=V_{r,\text{rms}}/V_{dc}$ | Ripple factor |
+| $C\approx I_{\text{load}}/(f_{\text{ripple}}V_r)$ | Rough capacitor value |
+| $R_S=(V_{\text{in}}-V_Z)/(I_Z+I_L)$ | Zener series resistor |
+
+## Worked examples
+
+### Example 1 — Compare ripple in half-wave and full-wave output
+
+A rectifier current has peak value $I_m=10$ mA.
+
+**Half-wave:**
+
+$$I_{dc}=\frac{I_m}{\pi}=\frac{10}{3.142}=3.18\ \text{mA}$$
+
+$$I_{\text{rms}}=\frac{I_m}{2}=5.00\ \text{mA}$$
+
+$$r=\sqrt{\left(\frac{5.00}{3.18}\right)^2-1}=\sqrt{2.47-1}=1.21$$
+
+**Full-wave:**
+
+$$I_{dc}=\frac{2I_m}{\pi}=6.37\ \text{mA},\qquad I_{\text{rms}}=\frac{I_m}{\sqrt{2}}=7.07\ \text{mA}$$
+
+$$r=\sqrt{\left(\frac{7.07}{6.37}\right)^2-1}=\sqrt{1.233-1}=0.48$$
+
+The full-wave output has much less ripple.
+
+### Example 2 — Full-wave bridge output with diode drops
+
+A 12 V RMS transformer feeds a bridge rectifier. Each conducting path has two silicon
+diodes. Find the DC output without a filter.
+
+**Step 1.** Peak of the AC wave:
+
+$$V_m=\sqrt{2}\times12=16.97\ \text{V}$$
+
+**Step 2.** Subtract two drops:
+
+$$V_{m,\text{out}}=16.97-2(0.7)=15.57\ \text{V}$$
+
+**Step 3.** Full-wave average:
+
+$$V_{dc}=\frac{2\times15.57}{\pi}=9.91\ \text{V}$$
+
+**Check:** ignoring diode drops gives 10.80 V; the 1.4 V of drops lowers the result, as
+expected.
+
+### Example 3 — Choose a smoothing capacitor
+
+A full-wave supply delivers 20 mA at 50 Hz mains. The allowed ripple is 1 V peak-to-peak.
+Find a suitable capacitor.
+
+**Step 1.** Ripple frequency is twice the mains frequency:
+
+$$f_{\text{ripple}}=2\times50=100\ \text{Hz}$$
+
+**Step 2.** Use the approximation:
+
+$$C\approx\frac{I_{\text{load}}}{f_{\text{ripple}}V_r}
+=\frac{0.020}{100\times1}=0.00020\ \text{F}
+$$
+
+**Step 3.** Convert to microfarads:
+
+$$0.00020\ \text{F}=200\ \mu\text{F}$$
+
+**Step 4.** Choose the next standard value, 220 µF, and check the capacitor's voltage rating
+is above the peak output voltage.
+
+## See it
+
+<Circuit parts={['battery', 'resistor', 'diode', 'capacitor']} labels={['AC source', 'R', 'Diode', 'Filter C']} alt="A source, resistor, diode and capacitor showing the rectifier and filter idea." />
+
+## Common mistakes
+
+:::warning[Common mistake]
+Forgetting that a bridge has two diode drops in the conducting path. A centre-tap full-wave
+rectifier has one.
+:::
+
+:::warning[Common mistake]
+Using 50 Hz in the capacitor calculation for a full-wave supply. The ripple repeats at
+100 Hz.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Exams ask for the rectifier type, DC output, ripple factor and filter choice. Write the number
+of conducting diodes, use peak not RMS inside the average formula, and state the ripple
+frequency.
+:::
+
+## Quick recap
+
+- Rectifier: AC to pulsating DC. Filter: smooths the pulses. Regulator: fixes the DC level.
+- Full-wave is better than half-wave: higher efficiency and lower ripple.
+- Bridge rectifier has two diode drops; centre-tap has one.
+- At 50 Hz mains, full-wave ripple is at 100 Hz.
+- A Zener regulator needs a series resistor to limit current.
+
+## Practice questions
+
+<details>
+<summary>1. What is the ripple frequency of a full-wave rectifier on 50 Hz mains?</summary>
+
+100 Hz, because both half-cycles produce an output pulse.
+</details>
+
+<details>
+<summary>2. A half-wave rectifier has a peak current of 5 mA. Find its average current.</summary>
+
+$I_{dc}=I_m/\pi=5/3.142=1.59$ mA.
+</details>
+
+<details>
+<summary>3. Why must a capacitor's voltage rating exceed the peak output voltage?</summary>
+
+It charges to near the peak. A lower-rated capacitor can break down and fail.
+</details>
+
+## Sources
+
+- BVM syllabus 113ES, Unit 4.
+- Bhargava et al., Basic Electronics and Linear Circuits, Unit 4, sections 4.6–4.9.

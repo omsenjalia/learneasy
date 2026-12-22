@@ -1,0 +1,284 @@
+---
+title: "Matrices: definitions, types and row operations"
+subject_code: 105BS
+unit: 1
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "105BS syllabus, Unit 1 (Matrices)"
+  - "Lecture 1 notes, 22 December 2026 (ref/maths/matrix/note-day1.txt)"
+---
+
+## What you'll learn
+
+- What a matrix is, and how to name its size.
+- The common types of matrices.
+- The three row operations, and how to use them to reach row echelon form.
+
+**Syllabus reference:** 105BS, Unit 1 — Matrices (first lecture).
+
+## Why it matters
+
+A matrix keeps many numbers in one rectangular table. A system of equations with three
+unknowns becomes one object you can operate on. Engineers use the same steps to solve
+circuits and to balance forces. The row operations you learn here are used again for rank,
+inverse and eigenvalues.
+
+## Before you start
+
+- You can add, subtract and multiply ordinary numbers.
+- You know what a system of linear equations is. Nothing else is needed yet.
+
+## The core idea
+
+Think of a matrix as a seating chart. The rows are the horizontal lines of seats. The columns
+are the vertical lines. A seat is identified by its row first and its column second.
+
+A matrix with $m$ rows and $n$ columns is called an $m \times n$ matrix, read as "m by n".
+The numbers inside are called entries or elements.
+
+:::info[Definition]
+A **matrix** is a rectangular array of $mn$ entries arranged in $m$ rows and $n$ columns and
+written inside square brackets.
+:::
+
+$$A=\begin{bmatrix}a_{11} & a_{12}\\ a_{21} & a_{22}\end{bmatrix}$$
+
+Here $a_{12}$ means "the entry in row 1, column 2".
+
+## Step by step
+
+### 1. Name the size
+
+Count rows first, then columns. The matrix below has 2 rows and 3 columns, so its size is
+$2 \times 3$.
+
+$$\begin{bmatrix}1 & 2 & 3\\ 4 & 5 & 6\end{bmatrix}_{2\times 3}$$
+
+### 2. Recognise the common types
+
+| Type | Meaning | Example |
+| --- | --- | --- |
+| Row matrix | Only one row | $\begin{bmatrix}1&2&3\end{bmatrix}$ |
+| Column matrix | Only one column | $\begin{bmatrix}1\\2\\3\end{bmatrix}$ |
+| Square matrix | Rows = columns | $\begin{bmatrix}1&2\\3&4\end{bmatrix}_{2\times2}$ |
+| Diagonal matrix | Square; every entry off the main diagonal is 0 | $\operatorname{diag}(1,2,3)$ |
+| Scalar matrix | Diagonal with the same number on the diagonal | $\operatorname{diag}(2,2,2)$ |
+| Unit (identity) matrix | Diagonal with 1 on the diagonal | $I_3=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}$ |
+| Upper triangular | Square; entries below the main diagonal are 0 | $\begin{bmatrix}1&2\\0&3\end{bmatrix}$ |
+| Lower triangular | Square; entries above the main diagonal are 0 | $\begin{bmatrix}1&0\\2&3\end{bmatrix}$ |
+
+The **main diagonal** runs from the top left to the bottom right.
+
+:::info[Definition]
+A square matrix $A$ is **symmetric** when $A=A^{T}$. It is **skew-symmetric** when
+$A^{T}=-A$. The transpose $A^{T}$ is made by turning rows into columns.
+:::
+
+For a symmetric matrix, entries mirror across the main diagonal: $a_{12}=a_{21}$. For a
+skew-symmetric matrix they change sign: $a_{12}=-a_{21}$, and every diagonal entry is 0.
+
+### 3. Know the basic operations
+
+- **Add or subtract:** add or subtract entries in the same positions. Both matrices must have
+  the same size.
+- **Multiply by a number:** multiply every entry by that number.
+- **Transpose:** row $i$ becomes column $i$.
+- **Multiply two matrices:** the entry in row $i$, column $j$ of $AB$ is the sum of
+  (row $i$ of $A$) times (column $j$ of $B$). This needs columns of $A$ = rows of $B$.
+
+### 4. Use the three elementary row operations
+
+You may do only three things to a row without changing the solution set of the equations the
+matrix represents:
+
+1. **Swap two rows.** Written $R_i \leftrightarrow R_j$.
+2. **Multiply a row by a non-zero number.** Written $kR_i$, with $k\ne 0$.
+3. **Add a multiple of one row to another row.** Written $R_i \rightarrow R_i+kR_j$.
+
+:::danger[Exam alert]
+Dividing a row by zero is never allowed. In operation 3, the row being changed is $R_i$;
+the row $R_j$ stays exactly as it was.
+:::
+
+### 5. Reach echelon form
+
+:::info[Definition]
+A matrix is in **row echelon form (REF)** when: (1) every non-zero row starts with a 1, called
+a leading 1; (2) all-zero rows are at the bottom; (3) each leading 1 is to the right of the
+one above it.
+:::
+
+**Reduced row echelon form (RREF)** has one more rule: each column containing a leading 1 has
+zeros everywhere else in that column.
+
+## Worked examples
+
+### Example 1 — Name the matrix and check symmetry
+
+Consider $A=\begin{bmatrix}0&4&-1\\4&2&5\\-1&5&3\end{bmatrix}$.
+
+**Step 1.** There are 3 rows and 3 columns, so $A$ is $3\times3$ and square.
+
+**Step 2.** Compare entries across the main diagonal:
+
+- $a_{12}=4$ and $a_{21}=4$, equal.
+- $a_{13}=-1$ and $a_{31}=-1$, equal.
+- $a_{23}=5$ and $a_{32}=5$, equal.
+
+**Step 3.** Every matching pair is equal, so $A^{T}=A$.
+
+**Answer:** $A$ is a symmetric $3\times3$ matrix.
+
+### Example 2 — Apply each row operation
+
+Start with $A=\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}$. Each operation below starts again
+from this same matrix.
+
+**Operation 1: swap rows 2 and 3 ($R_{23}$).**
+
+$$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}2&4&5\\0&5&3\\-3&4&2\end{bmatrix}
+$$
+
+**Operation 2: multiply row 3 by 2 ($2R_3$).**
+
+$$2\times[0,\;5,\;3]=[0,\;10,\;6]$$
+
+$$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}2&4&5\\-3&4&2\\0&10&6\end{bmatrix}
+$$
+
+**Operation 3: $R_1\rightarrow R_1+\tfrac{2}{3}R_2$.**
+
+$$\tfrac{2}{3}R_2=\left[\tfrac{2}{3}(-3),\;\tfrac{2}{3}(4),\;\tfrac{2}{3}(2)\right]
+=\left[-2,\;\tfrac{8}{3},\;\tfrac{4}{3}\right]
+$$
+
+$$R_1+\tfrac{2}{3}R_2=
+\left[2-2,\;4+\tfrac{8}{3},\;5+\tfrac{4}{3}\right]
+=\left[0,\;\tfrac{20}{3},\;\tfrac{19}{3}\right]
+$$
+
+$$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}0&\tfrac{20}{3}&\tfrac{19}{3}\\-3&4&2\\0&5&3\end{bmatrix}
+$$
+
+### Example 3 — Reduce a matrix to RREF
+
+Reduce $A=\begin{bmatrix}1&2&1\\2&4&0\\0&1&3\end{bmatrix}$.
+
+**Step 1: clear below the first leading 1.** The first row already starts with 1. Use
+$R_2\rightarrow R_2-2R_1$.
+
+$$R_2-2R_1=[2,4,0]-[2,4,2]=[0,0,-2]$$
+
+$$\begin{bmatrix}1&2&1\\0&0&-2\\0&1&3\end{bmatrix}$$
+
+**Step 2: move the non-zero row up.** Swap rows 2 and 3.
+
+$$\begin{bmatrix}1&2&1\\0&1&3\\0&0&-2\end{bmatrix}$$
+
+This is now in REF: the leading 1s sit at positions (1,1), (2,2), and the last row has a
+non-zero entry at (3,3). Make that entry 1.
+
+**Step 3: $R_3\rightarrow -\tfrac{1}{2}R_3$.**
+
+$$-\tfrac{1}{2}[0,0,-2]=[0,0,1]$$
+
+$$\begin{bmatrix}1&2&1\\0&1&3\\0&0&1\end{bmatrix}$$
+
+**Step 4: clear above the leading 1 in column 3.** Use $R_2\rightarrow R_2-3R_3$ and
+$R_1\rightarrow R_1-R_3$.
+
+$$R_2-3R_3=[0,1,3]-[0,0,3]=[0,1,0],\qquad
+R_1-R_3=[1,2,1]-[0,0,1]=[1,2,0]
+$$
+
+$$\begin{bmatrix}1&2&0\\0&1&0\\0&0&1\end{bmatrix}$$
+
+**Step 5: clear above the leading 1 in column 2.** Use $R_1\rightarrow R_1-2R_2$.
+
+$$[1,2,0]-2[0,1,0]=[1,0,0]$$
+
+$$\operatorname{rref}(A)=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}=I_3$$
+
+**Check:** $\det(A)=1(4\cdot3-0\cdot1)-2(2\cdot3-0\cdot0)+1(2\cdot1-4\cdot0)=12-12+2=2\ne0$.
+A square matrix with non-zero determinant reduces to the identity, so the result is consistent.
+
+## See it
+
+```mermaid
+flowchart TD
+    A[Matrix] --> B{Square?}
+    B -- No --> C[Row or column matrix]
+    B -- Yes --> D{diagonal entries only?}
+    D -- Yes --> E[Diagonal matrix]
+    D -- No --> F{zeros below diagonal?}
+    F -- Yes --> G[Upper triangular]
+    F -- No --> H[General square matrix]
+```
+
+## Common mistakes
+
+:::warning[Common mistake]
+Writing a $2\times3$ matrix as $3\times2$. Always count rows first, columns second.
+:::
+
+:::warning[Common mistake]
+In $R_i\rightarrow R_i+kR_j$, changing $R_j$ as well. Only $R_i$ changes.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Exams ask you to reduce a matrix to REF or RREF and to state which row operation you used at
+each step. Write the operation beside the arrow. Marks are lost when steps are skipped.
+:::
+
+## Quick recap
+
+- An $m\times n$ matrix has $m$ rows and $n$ columns.
+- Symmetric: $A=A^{T}$. Skew-symmetric: $A^{T}=-A$, diagonal entries are zero.
+- Row operations: swap rows, multiply a row by a non-zero number, add a multiple of one row
+  to another.
+- REF needs leading 1s moving right and zero rows at the bottom; RREF also needs zeros above
+  and below each leading 1.
+
+## Practice questions
+
+<details>
+<summary>1. What is the size of a matrix with 4 rows and 2 columns?</summary>
+
+$4\times2$. Rows are counted first.
+</details>
+
+<details>
+<summary>2. Is $\begin{bmatrix}0&3\\-3&0\end{bmatrix}$ symmetric or skew-symmetric?</summary>
+
+Skew-symmetric. Its transpose is $\begin{bmatrix}0&-3\\3&0\end{bmatrix}$, which equals the
+negative of the original matrix. The diagonal entries are both zero.
+</details>
+
+<details>
+<summary>3. Apply $R_2\rightarrow R_2-3R_1$ to $\begin{bmatrix}1&2\\3&5\end{bmatrix}$.</summary>
+
+$3R_1=[3,6]$, so the new row 2 is $[3,5]-[3,6]=[0,-1]$. The result is
+$\begin{bmatrix}1&2\\0&-1\end{bmatrix}$.
+</details>
+
+<details>
+<summary>4. Is $\begin{bmatrix}1&0&2\\0&1&3\\0&0&0\end{bmatrix}$ in RREF?</summary>
+
+Yes. The leading 1s are in columns 1 and 2, the zero row is at the bottom, and each leading
+1 is the only non-zero entry in its column. The entries 2 and 3 are in a column without a
+leading 1, so they are allowed.
+</details>
+
+## Sources
+
+- BVM syllabus 105BS, Unit 1: Matrices.
+- Lecture 1 notes (22 December 2026) supplied for this class.

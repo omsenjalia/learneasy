@@ -72,7 +72,8 @@ docs/mathematics-ii/01-matrices/01-types-of-matrices.mdx
 ```
 
 - The number prefix (`01-`, `02-`) sets the order in the sidebar.
-- The number prefix is removed from the public URL.
+- Docusaurus builds the public URL from the folder and file names; the roadmap shows the
+  live link for each topic.
 - Each folder has a `_category_.json` that sets the chapter name.
 - Practicals go in `docs/<subject-slug>/practicals/...`.
 - Hindi and Gujarati versions go in `i18n/hi/docusaurus-plugin-content-docs/current/...` and

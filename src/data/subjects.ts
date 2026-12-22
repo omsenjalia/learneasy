@@ -132,6 +132,13 @@ export const subjects: Subject[] = [
     ],
   },
   {
+    slug: 'seminar',
+    name: 'Seminar',
+    code: '116ES',
+    blurb: 'Choose a current engineering topic, research it and present it.',
+    units: [{number: 1, name: 'Seminar work', slug: 'seminar'}],
+  },
+  {
     slug: 'english-for-technical-communication',
     name: 'English for Technical Communication',
     code: '101HS',

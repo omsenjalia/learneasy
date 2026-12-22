@@ -1,0 +1,112 @@
+# Maths-2: Matrix (M-1)
+
+**Date:** 22/12/26
+
+## Definition 0.1: Matrix
+
+A rectangular array of $mn$ elements (numbers, symbols, functions) arranged into $m$ rows and $n$ columns, bounded by $[\ ]$, is called a **matrix**.
+
+$$O = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$$
+
+## Types of Matrices
+
+### Row matrix
+
+$$O = \begin{bmatrix} 1 & 2 & 3 & 4 \end{bmatrix}$$
+
+### Column matrix
+
+$$O = \begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}$$
+
+### Square matrix ($m = n$)
+
+$$O = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}_{2 \times 2}$$
+
+### Diagonal matrix
+
+A square matrix in which all the elements other than the main diagonal are zero.
+
+$$O = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}$$
+
+### Scalar matrix
+
+A diagonal matrix in which all the diagonal elements are the same is called a scalar matrix.
+
+$$O = \text{diag}\,[2 \ \ 2 \ \ 2]$$
+
+### Unit matrix
+
+$$O = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$$
+
+### Triangular matrices
+
+**Upper triangular:** A square matrix in which all the elements below the main diagonal are zero.
+
+$$\begin{bmatrix} 0 & 1 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix}$$
+
+**Lower triangular:** A square matrix in which all the elements above the main diagonal are zero.
+
+$$\begin{bmatrix} 0 & 0 & 0 \\ 1 & 0 & 0 \\ 1 & 1 & 0 \end{bmatrix}$$
+
+## Matrix Operations
+
+Add, Subtract, Multiply, Transpose.
+
+### Symmetric matrix: $A = A^T$
+
+$$A = \begin{bmatrix} 0 & 1 & 2 \\ 1 & 0 & 6 \\ 2 & 6 & 0 \end{bmatrix}$$
+
+### Skew-symmetric matrix: $A^T = -A$
+
+$$A = \begin{bmatrix} 0 & -1 & -2 \\ 1 & 0 & 6 \\ 2 & -6 & 0 \end{bmatrix}$$
+
+## Three Types of Elementary Row Operations
+
+1. $R_{ij}$: Interchange the elements of the $i$th and $j$th rows.
+2. $kR_i$: Multiply the elements of the $i$th row by $k$, where $k \in \mathbb{R},\ k \neq 0$.
+3. $R_i + kR_j$: Multiply the elements of the $j$th row by $k$ ($k \in \mathbb{R},\ k \neq 0$) and add them to the corresponding elements of the $i$th row.
+
+### Example
+
+$$A = \begin{bmatrix} 2 & 4 & 5 \\ -3 & 4 & 2 \\ 0 & 5 & 3 \end{bmatrix}$$
+
+**Apply $R_{23}$:**
+
+$$A = \begin{bmatrix} 2 & 4 & 5 \\ 0 & 5 & 3 \\ -3 & 4 & 2 \end{bmatrix}$$
+
+**Apply $2R_3$:**
+
+$$A = \begin{bmatrix} 2 & 4 & 5 \\ -3 & 4 & 2 \\ 0 & 10 & 6 \end{bmatrix}$$
+
+**Apply $R_1 + \frac{2}{3}R_2$:**
+
+$$A = \begin{bmatrix} 0 & \frac{20}{3} & \frac{19}{3} \\ -3 & 4 & 2 \\ 0 & 10 & 6 \end{bmatrix}$$
+
+## Definition 0.2: Reduced Row Echelon Form (RREF)
+
+A matrix is said to be in **reduced row echelon form (RREF)** if the following conditions are satisfied:
+
+1. If a row does not consist entirely of 0, then the first non-zero number in that row is 1. We call it a **leading 1**.
+2. If there are rows that consist entirely of zeros, then they are grouped together at the bottom of the matrix.
+3. If any two successive rows do not consist entirely of zeros, then the leading 1 in the lower row occurs farther (to the right) than the leading 1 in the upper row.
+4. Each column that contains a leading 1 has zeros everywhere else in that column.
+
+A matrix satisfying only the first three conditions is said to be in **row echelon form (REF)**.
+
+## Exercise 1
+
+Check whether the following matrices are in REF or RREF.
+
+**1.** $A = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 3 \\ 0 & 0 & 0 \end{bmatrix}$ → **RREF**
+
+**2.** $B = \begin{bmatrix} 1 & 1 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ → **REF but not RREF**
+
+**3.** $C = \begin{bmatrix} 0 & 0 & 1 & 0 & 0 & 2 & 3 \\ 0 & 0 & 0 & 0 & 1 & 4 & 5 \\ 0 & 0 & 0 & 0 & 0 & 0 & 0 \end{bmatrix}$ → **RREF**
+
+**4.** $D = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ → **RREF**
+
+**5.** $E = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ → **RREF**
+
+**6.** $F = \begin{bmatrix} 1 & 2 & 0 & 3 & 4 \\ 0 & 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 & 1 \end{bmatrix}$ → **REF**
+
+**7.** $G = \begin{bmatrix} 1 & 0 & 0 & 5 \\ 0 & 0 & 1 & 3 \\ 0 & 1 & 0 & 4 \end{bmatrix}$ → **Neither**

@@ -1,0 +1,198 @@
+---
+title: "P-N junction and diode types"
+subject_code: 113ES
+unit: 3
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "113ES syllabus, Unit 3 (Semiconductor Diodes)"
+  - "N.N. Bhargava, D.C. Kulshreshtha and S.C. Gupta, Basic Electronics and Linear Circuits, 5th edition, McGraw Hill — Unit 4, Semiconductor Diode"
+---
+
+## What you'll learn
+
+- How a P-N junction behaves with and without an external voltage.
+- What the voltage-current characteristic tells you.
+- Where Zener, LED, photodiode, tunnel, varactor and Shockley diodes are used.
+
+**Syllabus reference:** 113ES, Unit 3 — Semiconductor Diodes.
+
+## Why it matters
+
+The diode is the first semiconductor device you meet. Rectifiers, regulators, displays, light
+sensors and radio tuners all use a different member of the diode family. Knowing the common
+junction behaviour makes all of them easier.
+
+## Before you start
+
+- Unit 2: voltage, current and resistance.
+- You know that a semiconductor can conduct under some conditions.
+
+## The core idea
+
+Joining P-type and N-type material makes a **depletion region** at the boundary. Fixed charges
+there create a barrier: about 0.7 V for silicon and about 0.3 V for germanium. An external
+voltage can lower or raise that barrier.
+
+- **Forward bias** (P side positive) lowers the barrier. Current rises steeply after the
+  barrier voltage.
+- **Reverse bias** (P side negative) raises the barrier. Only a tiny leakage current flows,
+  until breakdown is reached.
+
+:::info[Definition]
+The **barrier potential** is the voltage that must be overcome before a forward-biased silicon
+diode conducts strongly. It is about $0.7$ V for silicon at room temperature.
+:::
+
+| Diode | Special behaviour | One use |
+| --- | --- | --- |
+| P-N junction | Conducts one way | Rectifier |
+| Zener | Conducts in reverse at a set voltage $V_Z$ | Voltage regulator |
+| LED | Emits light when forward biased | Indicator and display |
+| Photodiode | Reverse current grows with light | Light sensor |
+| Optoisolator | LED and photodiode in one package | Signal isolation |
+| Tunnel | Negative-resistance region | High-frequency oscillator |
+| Varactor | Reverse capacitance changes with voltage | Electronic tuning |
+| Schottky | Low barrier, fast switching | High-speed rectifier |
+
+:::danger[Exam alert]
+A Zener diode is deliberately used in reverse bias. Almost every other diode in this unit is
+used in forward bias for normal operation.
+:::
+
+## Step by step
+
+### 1. Read the characteristic
+
+1. The horizontal axis is diode voltage; the vertical axis is current.
+2. For positive voltage, current stays near zero until about 0.7 V, then rises quickly.
+3. For negative voltage, current is a tiny leakage until the breakdown voltage.
+4. A Zener diode has a controlled breakdown voltage; an ordinary diode should not be operated
+   there.
+
+### 2. Analyse a simple diode circuit
+
+1. Decide whether the diode is forward or reverse biased.
+2. If forward biased, replace it by a fixed drop of 0.7 V (silicon).
+3. Subtract that drop from the supply.
+4. Use Ohm's law on the remaining resistance.
+5. If reverse biased, treat it as open circuit and the current is zero.
+
+### 3. Choose a current-limiting resistor
+
+An LED and a Zener both need a series resistor. Find it from
+
+$$R=\frac{V_{\text{supply}}-V_{\text{diode}}}{I_{\text{wanted}}}$$
+
+Then check the resistor's power rating with $P=I^2R$.
+
+## Worked examples
+
+### Example 1 — Silicon diode in series with a resistor
+
+A 5 V supply drives a 1 kΩ resistor in series with a silicon diode that is forward biased. Find
+the current.
+
+**Step 1.** Subtract the diode drop.
+
+$$V_R=5-0.7=4.3\ \text{V}$$
+
+**Step 2.** Apply Ohm's law.
+
+$$I=\frac{4.3}{1000}=0.0043\ \text{A}=4.3\ \text{mA}$$
+
+**Step 3.** Check the resistor power.
+
+$$P=I^2R=(0.0043)^2(1000)=0.0185\ \text{W}$$
+
+A quarter-watt (0.25 W) resistor is safe.
+
+### Example 2 — Zener regulator with no load
+
+A 12 V supply feeds a 1 kΩ series resistor and a 6 V Zener diode. Find the Zener current.
+
+**Step 1.** The Zener holds 6 V across itself. The resistor drops the rest.
+
+$$V_R=12-6=6\ \text{V}$$
+
+**Step 2.** Find the current through the resistor.
+
+$$I_Z=\frac{6}{1000}=0.006\ \text{A}=6\ \text{mA}$$
+
+**Step 3.** With no load, all of this current flows through the Zener. Check the power:
+
+$$P_Z=V_Z I_Z=6\times0.006=0.036\ \text{W}$$
+
+The Zener must be rated above 36 mW; a 0.5 W part is a common choice.
+
+### Example 3 — LED current limit
+
+A red LED with a forward voltage of about 2 V is driven from 5 V through a 330 Ω resistor. Find
+the current.
+
+**Step 1.** Voltage across the resistor:
+
+$$V_R=5-2=3\ \text{V}$$
+
+**Step 2.** Current:
+
+$$I=\frac{3}{330}=0.00909\ \text{A}=9.1\ \text{mA}$$
+
+**Step 3.** This is a safe indicator current for a typical small LED. If a brighter LED is
+needed, reduce the resistor but keep the current below the data-sheet maximum.
+
+## See it
+
+<Circuit parts={['cell', 'resistor', 'diode']} labels={['Supply', 'Resistor', 'Diode']} alt="A source, resistor and diode in series, the basic diode circuit." />
+
+## Common mistakes
+
+:::warning[Common mistake]
+Taking the silicon diode drop as 0 V in a low-voltage circuit. With a 3 V supply, a 0.7 V drop
+is a large part of the answer.
+:::
+
+:::warning[Common mistake]
+Connecting an LED without a series resistor. The current is then limited only by the source and
+usually destroys the LED.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+State the bias condition before calculating. Then write the 0.7 V drop explicitly. For a Zener
+question, write that the diode is in reverse bias at $V_Z$ before finding the resistor current.
+:::
+
+## Quick recap
+
+- Forward bias lowers the barrier; reverse bias raises it.
+- Silicon diode drop ≈ 0.7 V; germanium ≈ 0.3 V.
+- Zener works in breakdown at a chosen $V_Z$.
+- LED emits light; photodiode produces current from light.
+- Always add a series resistor to limit diode current.
+
+## Practice questions
+
+<details>
+<summary>1. A silicon diode is reverse biased. What current flows?</summary>
+
+Only a very small leakage current; in simple calculations we treat it as zero (open circuit).
+</details>
+
+<details>
+<summary>2. A 9 V supply drives a silicon diode through 1 kΩ. Find the current.</summary>
+
+$V_R=9-0.7=8.3$ V, so $I=8.3/1000=8.3$ mA.
+</details>
+
+<details>
+<summary>3. Which diode changes its capacitance when the reverse voltage changes?</summary>
+
+The varactor diode. It is used in electronic tuning circuits.
+</details>
+
+## Sources
+
+- BVM syllabus 113ES, Unit 3.
+- Bhargava et al., Basic Electronics and Linear Circuits, Unit 4.
