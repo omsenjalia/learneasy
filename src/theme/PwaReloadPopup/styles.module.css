@@ -1,0 +1,41 @@
+.popup {
+  position: fixed;
+  inset: auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 12px;
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-font-color-base);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 22%);
+}
+
+.text {
+  flex: 1;
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+
+.button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--ifm-color-content);
+  outline-offset: 2px;
+}

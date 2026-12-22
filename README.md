@@ -207,6 +207,28 @@ Then update `CONTENT_STATUS.md` and commit.
 
 ---
 
+## Offline reading and Add to Home Screen
+
+The site is installable on a phone. Open the browser menu and choose "Add to Home screen".
+The icon and colours come from `static/manifest.json`; the icon files are generated from the
+logo by `python scripts/generate-pwa-icons.py`.
+
+- **On an installed app:** the official Docusaurus PWA plugin saves the pages so they open
+  without the internet. All three languages are included.
+- **In a normal browser:** pages the student has actually visited are saved as they load.
+  The browser always tries the internet first, so a saved old page can never quietly hide a
+  newer one.
+- **When a new build is ready:** a banner says "New pages are ready". There is no close
+  button; it installs the update when tapped, or automatically when the student opens another
+  topic. A student is never stuck on an old cached copy.
+
+To try the full precache on a normal browser, open any page with `?offlineMode=true` at the end
+of the address (for example `/?offlineMode=true`). Turn off the internet afterwards and the
+whole site still opens. The app icons and banner are generated only in production builds, so
+test with `npm run build` then `npm run serve`, not `npm start`.
+
+---
+
 ## Deployment
 
 Hosting is Cloudflare Workers with static assets. Cloudflare's current Docusaurus guide uses

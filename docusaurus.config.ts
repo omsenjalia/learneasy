@@ -1,3 +1,4 @@
+import path from 'node:path';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
@@ -61,6 +62,21 @@ const config: Config = {
   plugins: [
     './plugins/topics',
     './plugins/mermaid-chunk',
+    [
+      '@docusaurus/plugin-pwa',
+      {
+        // Installed app and ?offlineMode=true use full precaching.
+        // A normal browser uses src/sw-custom.js to save only pages it visits.
+        offlineModeActivationStrategies: ['appInstalled', 'standalone', 'queryString'],
+        swCustom: path.resolve(process.cwd(), 'src/sw-custom.js'),
+        pwaHead: [
+          {tagName: 'link', rel: 'manifest', href: '/manifest.json'},
+          {tagName: 'meta', name: 'theme-color', content: '#0d6e5c'},
+          {tagName: 'link', rel: 'apple-touch-icon', href: '/img/icons/apple-touch-icon.png'},
+          {tagName: 'link', rel: 'icon', href: '/img/icons/icon-192.png', sizes: '192x192'},
+        ],
+      },
+    ],
     [
       '@easyops-cn/docusaurus-search-local',
       {
