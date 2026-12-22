@@ -11,8 +11,8 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 not used for this work.
 
 **Latest work:** content drafted from `ref/` (see Phase 3 section below), committed as
-`9d7c013` and deployed to the live site. All new URLs were checked after a short propagation
-delay.
+`9d7c013` and `682b7c8`, and deployed to the live site. All new URLs were checked after a
+short propagation delay.
 
 ---
 
@@ -49,7 +49,7 @@ delay.
 
 Commits on `main`: `5860256` (start), `eabd293` (Phase 1), `95ce5b8` (Phase 2),
 `3d9b042` (Phase 4), `2ba510c` (Cloudflare deploy + Phase 3 runbook), `9d7c013` (Phase 3
-content).
+content batch 1), `682b7c8` (Phase 3 batch 2 + locked Maths example rule).
 
 ---
 
