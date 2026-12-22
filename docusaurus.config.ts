@@ -17,8 +17,7 @@ const config: Config = {
     v4: true,
   },
 
-  // Update this after the Cloudflare project is created.
-  url: 'https://learneasy.pages.dev',
+  url: 'https://learneasy.omsenjalia.workers.dev',
   baseUrl: '/',
 
   organizationName: 'omsenjalia',

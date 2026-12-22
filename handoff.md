@@ -4,9 +4,11 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 
 **Repo:** https://github.com/omsenjalia/learneasy (private)
 **Local path:** `C:\Users\Om Senjalia\Desktop\learneasy`
-**Branch:** `main`
+**Branch:** `main` — working copy clean, all work pushed
+**Live site:** https://learneasy.omsenjalia.workers.dev
 **Owner is not a programmer.** Plain English, no code dumps unless asked.
-**Shell on this machine:** Windows PowerShell (not fish).
+**Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
+not used for this work.
 
 ---
 
@@ -15,11 +17,12 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 - Audience: one class. BVM Engineering College, B.Tech IT, Sem 2, Div 10.
 - Static site, no accounts, no backend, no tracking, no database.
 - Mobile first: design at 360 px, then scale up.
-- Agent builds and maintains the site. Agent does NOT write or rewrite learning content.
+- **Agent builds and maintains the site. Agent does NOT write or rewrite learning content.**
+  Finished topic files arrive from the owner.
 - Never add features not in prompt.md.
 - Never commit secrets, tokens, or personal data.
 - Do not add a license until the owner decides.
-- Work phase by phase. Stop and report after each phase. Wait for "go".
+- Work phase by phase. Stop and report after each phase. Wait for "go" before the next phase.
 
 ---
 
@@ -27,28 +30,57 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 
 | Item | State |
 |---|---|
-| Repo created (private) | DONE |
-| Initial commit + push | DONE |
-| Phase 1: Foundation | IN PROGRESS (Step 4 checks DONE; only Cloudflare deploy + owner phone test pending) |
-| Phase 2: Components | WRITTEN + VERIFIED locally (6 of 6), awaiting owner phone test |
-| Phase 3: Content intake | NOT STARTED |
-| Phase 4: Offline / installable | WRITTEN + VERIFIED locally, awaiting owner phone test |
+| Repo created (private), initial commit | DONE |
+| Phase 1: Foundation | DONE and deployed (owner phone check still pending) |
+| Phase 2: Components | DONE and deployed (6 of 6; owner phone check pending) |
+| Phase 3: Content intake | NOT STARTED — waiting for the owner's finished topic files |
+| Phase 4: Offline / installable | DONE and deployed (owner phone check pending) |
+| Cloudflare hosting | LIVE at https://learneasy.omsenjalia.workers.dev |
+| Automatic deploy on git push | NOT connected (owner can do this in Cloudflare dashboard) |
+
+Commits on `main`: `5860256` (start), `eabd293` (Phase 1), `95ce5b8` (Phase 2),
+`3d9b042` (Phase 4), then the deployment/URL commit (check `git log --oneline -5`).
+
+---
+
+## Live site and deployment
+
+- Cloudflare **Workers with static assets**, no server code. Worker name: `learneasy`.
+- `wrangler.jsonc`: serves `./build`, `not_found_handling: 404-page`.
+- `docusaurus.config.ts` `url` is set to the live `workers.dev` address, so canonical links and
+  sitemap are correct.
+- Wrangler is logged in on this machine (OAuth token in Wrangler's own config). Never ask for
+  or print tokens in chat.
+- To publish a change:
+  ```bash
+  npm run check:content
+  npm run typecheck
+  npm run build
+  npm run deploy
+  ```
+- `npm run build` builds all three locales. `npm run deploy` = `wrangler deploy`.
+- GitHub Actions (`.github/workflows/ci.yml`) runs content check + typecheck + build on every
+  push and PR. It does **not** deploy.
+- Automatic deploys: connect `omsenjalia/learneasy` in the Cloudflare dashboard under Workers
+  Builds. Production branch `main`, build command `npm run build`, deploy command
+  `npm run deploy`. Cloudflare then uploads preview versions for other branches. No GitHub
+  secret is needed. A manual deploy works fine until the owner does this.
+- No custom domain yet. Use the free `*.workers.dev` link.
 
 ---
 
 ## Decisions locked so far
 
-- Cloudflare account exists. No custom domain for now (free `*.pages.dev` link is fine).
+- English is the default locale; Hindi and Gujarati are added topic by topic.
+- Search: `@easyops-cn/docusaurus-search-local` 0.55.3, `language: ['en']` (lunr has no
+  Gujarati). Do not change without permission.
+- Fonts self-hosted via Fontsource: Google Sans Flex, JetBrains Mono, plus Noto Sans
+  Devanagari / Gujarati loaded only on `hi`/`gu` pages. KaTeX fonts self-hosted.
+- Docusaurus 3.10.2, React 19, TypeScript, Node 20+ (this machine: Node v26.12.1).
+- Theme: light by default, respects the phone's dark setting.
 - License: not decided. Do not add one.
-- Node on this machine: v26.12.1, npm 11.20.0.
-- Docusaurus 3.10.2, React 19, TypeScript.
-- Fonts: `@fontsource/google-sans-flex` (latin 400/500/600/700), `@fontsource/jetbrains-mono`
-  (latin 400/600), `@fontsource/noto-sans-devanagari` + `@fontsource/noto-sans-gujarati`
-  (loaded only on hi/gu pages). KaTeX CSS self-hosted from npm package.
-- Locales: `en` (default), `hi`, `gu`. Hindi/Gujarati fonts dynamic-imported per locale.
-- Search: `@easyops-cn/docusaurus-search-local` 0.55.3 (`language: ['en']`; lunr has no Gujarati).
-- Cloudflare auth: `wrangler` is NOT logged in. User must connect the repo in Cloudflare
-  dashboard or run `npx wrangler login` in their own terminal. Never ask for tokens in chat.
+- Demo topic and six component demo pages are temporary. Keep them until the owner says to
+  remove them; do not delete approved content without telling the owner first.
 
 ---
 
@@ -56,177 +88,122 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 
 | Path | Purpose |
 |---|---|
-| `docusaurus.config.ts` | Site config: locales, math/KaTeX (throwOnError), Mermaid, search, navbar, footer |
-| `sidebars.ts` | Autogenerated sidebar from `docs/` folders |
-| `plugins/topics/index.js` | Build-time scan of `docs/` + translations; exposes global data via `usePluginData('topics')` |
-| `src/data/subjects.ts` | Subject skeleton: 5 subjects, codes, units, EGD practicals list |
+| `docs/<subject>/<NN-chapter>/<NN-topic>.mdx` | Finished English topic files go here |
+| `i18n/hi\|gu/docusaurus-plugin-content-docs/current/<same-path>` | Matching translations |
+| `static/img/<subject-slug>/<topic-slug>/` | Images and SVG figures for a topic, with alt text |
+| `docs/demo/01-demo-topic.mdx` | TEMPORARY demo topic using every writing feature |
+| `docs/components/01-graph.mdx` … `06-circuit.mdx` | TEMPORARY component demo pages |
+| `sidebars.ts`, `_category_.json` | Sidebar order and chapter names; empty folders stay hidden |
+| `plugins/topics/index.js` | Build-time scan of topics + translations for home/roadmap |
+| `src/data/subjects.ts` | Subject skeleton: codes, units, EGD practicals |
 | `src/types/topics.ts` | `Topic` type + `useTopics()` hook |
-| `src/clientModules/fonts.ts` | Self-hosted font imports; hi/gu fonts lazy-imported by `document.documentElement.lang` |
-| `src/theme/DocItem/Content/index.tsx` | Wraps doc content: TranslationNotice above, LanguageLinks below |
-| `src/theme/MDXComponents.tsx` | Globally available MDX components: `Tabs`, `TabItem`, `YouTube`, `DemoBanner` |
-| `src/components/YouTube` | Lazy, click-to-load youtube-nocookie embed |
-| `src/components/TranslationNotice` | Hindi/Gujarati: untranslated banner + "AI-translated, not yet proofread" label |
-| `src/components/LanguageLinks` | "Read this topic in: ..." bottom links; greyed "coming soon" if missing |
-| `src/components/DemoBanner` | Temporary demo marker |
-| `src/pages/index.tsx` | Home: promise + subject cards (live count) + recently added (last 5) |
-| `src/pages/roadmap.tsx` | Roadmap generated from front matter + subject skeleton |
-| `src/css/custom.css` | Theme tokens (light/dark), fonts, callout colours, mobile tap targets, scroll rules |
-| `docs/demo/01-demo-topic.mdx` | TEMPORARY demo topic using every writing feature (en) |
-| `i18n/hi|gu/docusaurus-plugin-content-docs/current/demo/01-demo-topic.mdx` | Demo translations (`translation_status: ai-draft`) |
-| `i18n/hi|gu/code.json` etc. | UI translations (navbar, footer, home, roadmap, search, prev/next, callouts) |
-| `docs/<subject>/...` | Skeleton folders with `_category_.json` only (hidden until a doc is published) |
-| `scripts/check-content.mjs` | Content checker (front matter, required sections, KaTeX, alt text, translation_status) |
-| `static/manifest.json`, `static/img/icons/` | Add-to-Home-Screen manifest and generated app icons |
-| `src/sw-custom.js` | Saves visited pages offline in a normal browser (network-first) |
-| `src/theme/PwaReloadPopup/` | Update banner; installs new pages when tapped or on navigation |
+| `src/theme/DocItem/Content/index.tsx` | TranslationNotice above, LanguageLinks below each doc |
+| `src/theme/MDXComponents.tsx` | Global MDX components: Tabs, TabItem, YouTube, DemoBanner, Graph, Projections, CurveAnim, LiveCode, Model3D, Circuit |
+| `src/pages/index.tsx`, `src/pages/roadmap.tsx` | Home and roadmap; both read topic front matter automatically |
+| `src/css/custom.css` | Theme tokens, callouts, mobile tap targets |
+| `scripts/check-content.mjs` | Content checker: front matter, sections, KaTeX, alt text, translation_status |
+| `CONTENT_STATUS.md` | Topic-by-topic status list — **update this when content lands** |
+| `scripts/generate-pwa-icons.py` | Regenerates home-screen icons if the logo changes |
+| `src/sw-custom.js`, `src/theme/PwaReloadPopup/` | Offline reading and safe update banner |
+| `docusaurus.config.ts`, `wrangler.jsonc` | Site settings and Cloudflare settings |
+| `prompt.md` | Master plan — the single source of truth |
 
 ---
 
-## Step log
+## What has been built
 
-### Step 0 — Repo setup (DONE)
-- `git init -b main`, private GitHub repo `learneasy`, first commit `5860256`.
-- Files: `.gitignore`, `README.md` (one line placeholder), `prompt.md`.
+### Phase 1 — Foundation (DONE)
+- Docusaurus 3.10.2 site, en/hi/gu, language switcher, translated UI strings.
+- KaTeX with `throwOnError` (broken formula fails the build), Mermaid, code blocks with copy
+  button, Tabs, lazy privacy-friendly YouTube, local search, dark mode.
+- Mobile layout checked at 360/390/412/768/1280 px; no sideways page scroll.
+- Lighthouse on the early build: home desktop 100/100/100/100; home mobile Performance 96,
+  Accessibility 100; demo topic mobile Performance 92, Accessibility 100. Targets met.
+- Content checker, CI, README, CONTENT_STATUS, subject skeleton, home and roadmap.
 
-### Step 1 — Environment audit (DONE)
-- node v26.12.1, npm 11.20.0, git 2.56.1, gh 2.106.0 authenticated as `omsenjalia`.
-- Package versions checked (Docusaurus 3.10.2, search-local 0.55.3, katex 0.19.1, etc.).
+### Phase 2 — Components (DONE)
+- Six components: `Graph`, `Projections`, `CurveAnim`, `LiveCode`, `Model3D`, `Circuit`.
+- Each has a temporary demo page under `docs/components/`, listed as "Demo (temporary)" on
+  the roadmap. All load only when scrolled into view if heavy.
+- Labels are translated in en/hi/gu. Missing `.glb` falls back to an example shape; circuit
+  SVGs work in dark mode; all six animated curves fit inside their boxes.
+- Verified with headless Chrome: zoom, drag, angle toggle, play/step, code Run, 3D rotation,
+  dark-mode circuit all work; no console errors or horizontal overflow.
+- Intentional 404: `/models/example.glb` does not exist (used to demonstrate the fallback).
 
-### Step 2 — Scaffold + dependencies (DONE)
-- Scaffolded Docusaurus classic TS in temp dir, copied to repo root (no `website/` subfolder).
-- Removed default blog, default docs, default images.
-- Installed deps incl. theme-mermaid, search-local, fontsource fonts, remark-math, rehype-katex, katex, js-yaml.
+### Phase 4 — Offline and installable (DONE)
+- Official `@docusaurus/plugin-pwa` 3.10.2. Manifest + app icons; browser "Add to Home screen".
+- Installed app / `?offlineMode=true`: whole site precached (all three languages).
+- Normal browser: `src/sw-custom.js` saves only pages actually visited, network-first so
+  fresh content always wins online.
+- `src/theme/PwaReloadPopup/` is a no-close update banner, translated in all three languages,
+  and applies the update when tapped or when the student navigates. It renders outside the
+  Docusaurus React tree, so it must not use `useLocation` / `useDocusaurusContext` hooks.
+- Verified: offline opening of visited English and Hindi pages; full precache of 253 files
+  with a never-visited page working offline; forced update showed the banner and reloaded
+  cleanly with no JavaScript errors.
+- `npm start` does not build PWA files. Use `npm run build` + `npm run serve`.
 
-### Step 3 — Site code (DONE, builds)
-- Wrote config, plugin, data, components, theme wrappers, home page, roadmap page, custom CSS.
-- Created subject skeleton folders (`docs/<subject>/<NN-unit>/_category_.json` + `practicals/`),
-  EGD practicals subfolders (Part A sketchbook, Part B Fusion 360).
-- Verified empty categories are auto-hidden: sidebar only shows "Demo (temporary)".
-- Wrote demo topic (all callouts, 3 worked examples, KaTeX, Mermaid, table, tabs, code block,
-  lazy YouTube, details answers, image with alt text) + hi/gu translations (ai-draft).
-- Ran `docusaurus write-translations` for hi/gu and patched key UI strings (home, roadmap,
-  navbar, footer, search, pagination, TOC, code block, admonitions, sidebar labels).
-- Wrote `scripts/check-content.mjs`; passes on 3 files.
-- `npm run build` succeeds for en, hi, gu.
-
-### Step 4 — Local visual check + Lighthouse (DONE 2026-12-22)
-- Fresh `npm run build` passes all 3 locales.
-- Home, demo topic, roadmap served from `build/` at 360, 390, 412, 768, 1280 px.
-  No horizontal page scroll at any width (checked `scrollWidth == innerWidth`).
-  Wide tables / equations / mermaid scroll inside their own boxes.
-- Light + dark mode both checked. Callouts (info / tip / warning / danger / note)
-  legible in both; each has an icon + text label.
-- `en` / `hi` / `gu` demo pages render correctly. `html[lang]`-scoped font fallback
-  confirmed (Noto Sans Devanagari, Noto Sans Gujarati). Translation banner and
-  "Read this topic in" language links appear.
-- Lighthouse (Chrome headless, no cache):
-  - Home desktop: Performance 100, Accessibility 100, Best Practices 100, SEO 100.
-  - Home mobile (throttled): Performance 96, Accessibility 100, Best Practices 100, SEO 100.
-    LCP 2.0 s, TBT 160 ms, CLS 0.003.
-  - Demo topic mobile (throttled): Performance 92, Accessibility 100, Best Practices 100, SEO 100.
-    LCP 2.4 s, TBT 170 ms, CLS 0.001.
-- Passes prompt.md targets: Performance 90+, Accessibility 95+.
-- Not re-run here: broken KaTeX build failure and language-fallback banner — the
-  previous agent wrote the config (`rehypeKatex` throwOnError) and the banner component
-  but should test with a broken formula in a topic once content arrives.
-
-### Step 5 — CI + docs + Cloudflare (WRITTEN, deploy pending)
-- `.github/workflows/ci.yml` in place (check:content + typecheck + build on push/PR, Node 22).
-- `README.md` and `CONTENT_STATUS.md` written.
-- `wrangler.jsonc` present; `npm run deploy` = `wrangler deploy` against `./build`.
-- Cloudflare deploy needs owner action. Two ways, both supported:
-  - **Dashboard / Workers Builds**: connect the `omsenjalia/learneasy` GitHub repo.
-    Production branch `main`, build command `npm run build`, deploy command
-    `npm run deploy`. Every other branch gets a Preview URL.
-  - **Local CLI**: owner runs `npx wrangler login` in their own terminal, then
-    `npm run deploy`. Never ask for API tokens in chat.
-- After the live URL is known: set `url` in `docusaurus.config.ts` to the real
-  `https://<worker>.<account>.workers.dev` (or custom domain), rebuild, redeploy.
-- Verify: open the live URL on a phone, spot-check home / demo (en/hi/gu) / roadmap,
-  confirm search works, confirm no horizontal scroll.
+### Deployment (DONE)
+- Deployed with Wrangler, live URL verified by HTTP 200 checks and headless Chrome at five
+  widths, on home / component demos / Hindi pages. No console errors or overflow.
+- Service worker confirmed working on the live HTTPS address; a visited page opened offline.
+- Sitemap and canonical links point at the live worker address.
 
 ---
 
-### Phase 2 — Components (WRITTEN, VERIFIED IN HEADLESS CHROME, pending owner phone test)
-- Six components built, registered globally in `src/theme/MDXComponents.tsx`:
-  `Graph`, `Projections`, `CurveAnim`, `LiveCode`, `Model3D`, `Circuit`.
-- Demo pages in `docs/components/01-graph.mdx` … `06-circuit.mdx` (all `demo: true`,
-  listed under "Demo (temporary)" on roadmap).
-- Shared helpers in `src/components/common/`: `expression.ts` (safe formula parser,
-  complex numbers), `labels.ts` (en/hi/gu button labels), `LazyMount.tsx`
-  (mounts heavy components only when they scroll into view).
-- `three` + `@types/three` added for Model3D (dynamic import, only on pages that use it).
-- Fixes made in this pass:
-  - All heavy components (Graph, CurveAnim, LiveCode, Model3D viewer) now actually use
-    `LazyMount` (it existed but was unused). Placeholder text reserves the height.
-  - LiveCode no longer runs code on every keystroke: preview updates only on Run/Reset,
-    "Code changed. Tap Run…" shows while edited; unique textarea id per instance.
-  - Model3D: missing/unreadable `.glb` falls back to the built-in L-shaped example with
-    a clear note instead of an empty box; camera pulled back so the part fits on phones;
-    badge text contrast raised.
-  - Circuit `src` mode now fetches and inlines the SVG (scripts/event handlers stripped)
-    so the drawing uses `currentColor` and adapts to dark mode; missing file shows a
-    message. Example SVG updated to `currentColor`.
-  - CurveAnim geometry fixed: cycloid and involute were drawn outside the box; hyperbola
-    branches were interleaved (stray line across the middle). All six curves now fit
-    inside 0–340 px with margins.
-  - Graph: tick labels clamped so edge labels are never half cut off.
-- Verified: `npm run typecheck` clean; `npm run check:content` passes (9 files);
-  `npm run build` passes en/hi/gu. Headless Chrome (CDP) at 360/390/412/768/1280:
-  no horizontal overflow on home, roadmap and component demos; no console errors.
-  Interaction checks: Graph zoom changes canvas; Projections drag rotates and angle toggle
-  moves views; CurveAnim step + play advance and reset; LiveCode edit → dirty message →
-  Run updates preview; Model3D renders example shape (both instances) with three.js;
-  Circuit draws 3 inline SVGs and switches colour in dark mode.
-  hi/gu component pages render (English fallback content, translated component labels).
-- Known 404 (intentional, demo only): `/models/example.glb` does not exist; used to show
-  the example fallback.
-- Not re-run: Lighthouse for component demo pages (home/demo numbers above stand).
-- Note: an old preview server may still be running on port 3000 from an earlier build —
-  restart it (`npm run serve`) to see the component demos locally.
+## Phase 3: Content intake — what the next agent does
+
+The owner will send finished topic files for some subjects soon. **Do not write or rewrite
+learning content.** Only place files, validate, deploy, and report.
+
+For each file received:
+
+1. **Place it**
+   - English: `docs/<subject-slug>/<NN-chapter-slug>/<NN-topic-slug>.mdx`
+   - Hindi: `i18n/hi/docusaurus-plugin-content-docs/current/<same-relative-path>`
+   - Gujarati: `i18n/gu/docusaurus-plugin-content-docs/current/<same-relative-path>`
+   - Figures: `static/img/<subject-slug>/<topic-slug>/` (keep the paths written in the file).
+   - Use the subject slugs and unit folder names already in `docs/` (see `src/data/subjects.ts`).
+     Do not invent new syllabus units.
+
+2. **Check the contract before publishing**
+   - Front matter: `title`, `subject_code`, `unit`, `status`, `last_checked`, `sources`.
+   - Translated files also need `translation_status: ai-draft | checked`.
+   - `status: published` makes it live; `status: draft` or `draft: true` keeps it hidden.
+   - Required sections in order: What you'll learn, Why it matters, Before you start,
+     The core idea, Step by step, Worked examples, See it, Common mistakes, Exam alert,
+     Quick recap, Practice questions, Sources. The checker has the exact translated headings.
+   - Every image needs alt text. KaTeX must parse. Mermaid blocks should be checked too.
+   - Components are used by name (`<Graph ... />` etc.). If a component is missing, leave a
+     clearly marked placeholder and tell the owner.
+
+3. **Run the checks**
+   ```bash
+   npm run check:content
+   npm run typecheck
+   npm run build
+   ```
+   Fix only technical/formatting problems (broken syntax, wrong path, missing image).
+   **Never change wording, maths or explanations.** If something looks wrong, report it back.
+
+4. **Update the trackers**
+   - `CONTENT_STATUS.md`: change that row from `not started` → `drafted` → `checked` →
+     `published`, and update the "Last updated" date.
+   - Home page topic counts, "Recently added" and the roadmap are generated from front matter;
+     no manual edit needed.
+
+5. **Deploy and report**
+   ```bash
+   npm run deploy
+   ```
+   Then open the live topic on the phone-sized browser check, and tell the owner in plain
+   English what went live, what was checked, and anything that needs their decision.
+
+6. **Commit**
+   Small, clearly named commits. Push to `main`. No secrets, no license.
 
 ---
-
-### Phase 4 — Offline / installable (WRITTEN, VERIFIED IN HEADLESS CHROME)
-- Owner said to skip the Cloudflare step for now, but approved continuing the phases.
-- No finished topic files have arrived, so Phase 3 cannot start: the agent does not write
-  learning content. Phase 3 remains blocked on the owner handing over `.mdx` topic files.
-- Used the official `@docusaurus/plugin-pwa` 3.10.2 (checked current docs) rather than a
-  hand-written service worker.
-- Added `static/manifest.json`, app icons in `static/img/icons/` (generated by
-  `python scripts/generate-pwa-icons.py`), and PWA head tags in `docusaurus.config.ts`.
-- Offline behavior in two modes:
-  - Installed app / standalone / `?offlineMode=true`: official plugin precaches the whole
-    site (en/hi/gu) and serves it offline.
-  - Normal browser: `src/sw-custom.js` saves only pages the student actually visits, using
-    network-first, so fresh content always wins when online. This avoids a big download on
-    first visit and matches "offline reading of pages already visited".
-- Stale-content protection: custom `src/theme/PwaReloadPopup` has no close button, is
-  translated in en/hi/gu, and installs the waiting update when tapped or when the student
-  navigates to another page. It renders in its own React root, so it must not use Docusaurus
-  context hooks; it reads `<html lang>` and watches `location.pathname`.
-- Verified in headless Chrome on a production build:
-  - SW active; 90 visited pages/assets cached in browser mode; English and Hindi pages
-    opened successfully with the network switched off.
-  - `?offlineMode=true` precached 253 files; a never-visited page (`/roadmap`) opened offline.
-  - Forced a worker update: banner appeared with correct text and "Update now" button;
-    click reloaded the page, banner disappeared, no JavaScript errors.
-  - Typecheck, content checker and all three locale builds pass.
-- To test locally: `npm run build` then `npm run serve`; `npm start` does not build the PWA.
-  Add `?offlineMode=true` to try full precache. Then use the phone's browser menu →
-  "Add to Home screen".
-- Not done: Cloudflare deploy (owner asked to skip for now); Lighthouse on PWA pages.
-
----
-
-## What the next agent should do
-
-1. Read `prompt.md` fully (master plan).
-2. Read "Current status" + "Step log" above.
-3. Continue from first NEXT/PENDING item: owner phone test for phases 2 and 4; Cloudflare
-   deploy when the owner wants it; Phase 3 starts only when finished topic files arrive.
-4. Update this file after each step.
-5. Never start a new phase without the owner's "go".
 
 ## Known gotchas
 
@@ -234,8 +211,15 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 - `topic.permalink` is locale-neutral (`/docs/...`). On pages use `useBaseUrl()`; for
   cross-locale links build `baseUrl + /hi|/gu + /docs/...` manually (do not use `useBaseUrl`
   with a locale prefix — it double-prefixes on hi/gu).
-- Demo topic counts as `isDemo: true`, excluded from subject live counts; shown in
-  "Recently added" and roadmap "Demo (temporary)" section.
-- Checker expects translated headings in hi/gu (see `REQUIRED_SECTIONS` in script).
-- `npm install` warns about blocked install scripts (core-js, @swc/core). Build still works.
-- Preview/lighthouse commands: `npm run serve -- --port 3000` (serves `build/`).
+- Demo topic and component pages have `demo: true`; they are excluded from real subject counts
+  but appear in "Recently added" and the roadmap demo section.
+- The checker expects exact translated headings in hi/gu (see `REQUIRED_SECTIONS`).
+- `npm install` warns about blocked install scripts (core-js, @swc/core, esbuild, workerd).
+  Builds still work. Do not approve them just to silence warnings.
+- An old preview server may still be running on port 3000 from an earlier build. Use a fresh
+  port or restart `npm run serve` when testing locally.
+- GitHub reports dependency advisories in build-time packages. `npm audit fix --force` would
+  downgrade Docusaurus, so no action was taken. Nothing vulnerable ships to students.
+- PWA update banner runs in its own React root: no Docusaurus context hooks there.
+- After any deploy, students with an installed app see the update banner; normal browsers get
+  the newest page on their next visit automatically.

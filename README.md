@@ -231,21 +231,20 @@ test with `npm run build` then `npm run serve`, not `npm start`.
 
 ## Deployment
 
-Hosting is Cloudflare Workers with static assets. Cloudflare's current Docusaurus guide uses
-Workers for new static sites, so that is what this project uses. No server code runs.
+The live site is **https://learneasy.omsenjalia.workers.dev** — Cloudflare Workers with static
+assets. No server code runs.
 
 - `wrangler.jsonc` sets the Worker name (`learneasy`) and serves the `build` folder.
-- The site is built and deployed by Cloudflare Workers Builds, connected to this GitHub
-  repository.
-- Workers Builds settings: production branch `main`, build command `npm run build`, deploy
-  command `npm run deploy` (which runs `wrangler deploy`). Preview builds use the default
-  `npx wrangler preview` command.
-- Every push to `main` updates the live site. Every push to any other branch creates a Preview
-  link in the Cloudflare dashboard (and a pull request comment) that can be opened on a phone.
-- To deploy by hand: run `npm run build`, then `npm run deploy` (after `npx wrangler login`).
+- `docusaurus.config.ts` uses the live address above, so sitemap and share links are correct.
+- To update the site by hand: run `npm run build`, then `npm run deploy` (after
+  `npx wrangler login`).
+- Automatic deploys are **not connected yet**. To turn them on, connect this GitHub repository
+  in the Cloudflare dashboard under Workers Builds: production branch `main`, build command
+  `npm run build`, deploy command `npm run deploy`. Cloudflare then uploads preview versions
+  for other branches. No API token needs to be stored in GitHub.
 
 GitHub Actions runs the content checker, the TypeScript check and the production build on every
-push and pull request. A failing build never goes live.
+push and pull request, so a failing build is caught before anyone deploys it.
 
 No custom domain is connected yet. The free `*.workers.dev` address is used.
 
