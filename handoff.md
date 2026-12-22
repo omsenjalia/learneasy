@@ -16,6 +16,38 @@ short propagation delay.
 
 ---
 
+## Status snapshot — 22 December 2026 (read first tomorrow)
+
+**Done today**
+- Basic Electronics Units 5–7 (BJT, op-amps, electronic communication) drafted, checked,
+  committed (`682b7c8`) and deployed. All 113ES units now have a checked topic.
+- Locked the owner's Maths rule into `scripts/check-content.mjs`: every 105BS numerical must be
+  its own numbered `### Example N — ...` heading, in order, with full step-by-step working.
+  A broken test file proved the build fails on a missing example, a numbering gap and a
+  summary-only solution. The test file was deleted.
+- Content checker (46 files, 25 live including demos), typecheck, three-locale build and
+  mobile-width browser checks all passed. New live URLs returned 200 after propagation.
+- `CONTENT_STATUS.md`, `README.md` and this handoff were updated. Working copy clean.
+
+**Left for tomorrow (in this order unless the owner says otherwise)**
+1. Maths: rest of Unit 1 (rank, inverse, determinants, eigenvalues, orthogonal matrices,
+   diagonalisation, Cayley-Hamilton), then Units 2–4. Needs the owner's notes; do not guess.
+   Apply the locked example rule to every numerical.
+2. English Units 1–5.
+3. Web Technology: write the eight drafted placeholder units when lectures arrive; use
+   `<LiveCode>` in each topic.
+4. EGD practicals: generate exact SVG step figures by script from real dimensions, check them
+   against N.D. Bhatt, then write original explanations and viva answers.
+5. Hindi/Gujarati translations for all new English topics (wait for the owner's go-ahead).
+6. Remove the temporary demo topic and six component demo pages only when the owner says so.
+7. Still open: Cloudflare automatic deploys on push (dashboard Workers Builds) and the owner's
+   phone test of the live site.
+
+**Live site:** https://learneasy.omsenjalia.workers.dev — manual deploy is `npm run build`
+then `npm run deploy`. Do not touch Cloudflare settings unless asked.
+
+---
+
 ## Ground rules (from prompt.md — do not re-litigate)
 
 - Audience: one class. BVM Engineering College, B.Tech IT, Sem 2, Div 10.
