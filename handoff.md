@@ -39,7 +39,7 @@ not used for this work.
 | Automatic deploy on git push | NOT connected (owner can do this in Cloudflare dashboard) |
 
 Commits on `main`: `5860256` (start), `eabd293` (Phase 1), `95ce5b8` (Phase 2),
-`3d9b042` (Phase 4), then the deployment/URL commit (check `git log --oneline -5`).
+`3d9b042` (Phase 4), `2ba510c` (Cloudflare deploy + Phase 3 runbook).
 
 ---
 
