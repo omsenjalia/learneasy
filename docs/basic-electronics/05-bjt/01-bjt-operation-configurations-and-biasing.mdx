@@ -1,0 +1,228 @@
+---
+title: "BJT: operation, configurations and biasing"
+subject_code: 113ES
+unit: 5
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "113ES syllabus, Unit 5 (Bipolar Junction Transistor)"
+  - "N.N. Bhargava, D.C. Kulshreshtha and S.C. Gupta, Basic Electronics and Linear Circuits, 5th edition, McGraw Hill — Units 5, 7 and 8"
+---
+
+## What you'll learn
+
+- How the three terminals of a BJT share current.
+- What changes between common-base, common-emitter and common-collector circuits.
+- How to check whether a transistor is amplifying or acting as a switch.
+
+**Syllabus reference:** 113ES, Unit 5 — Bipolar Junction Transistor.
+
+## Why it matters
+
+The transistor is the building block of amplifiers and digital switches. A weak signal from a
+sensor or a microphone becomes useful only after a transistor increases it. A small base current
+can also switch a much larger load current on or off.
+
+## Before you start
+
+- Unit 1: current, voltage and resistance.
+- Unit 3: a P-N junction and forward/reverse bias.
+
+## The core idea
+
+A BJT has two P-N junctions back to back. In an NPN transistor, a thin P-type **base** sits
+between two N-type regions: the **emitter** and the **collector**. The emitter supplies charge
+carriers, the base controls them, and the collector collects them.
+
+:::info[Definition]
+The **emitter** sends carriers into the base, the **base** is the thin control region, and the
+**collector** receives most of those carriers. The arrow on the emitter points in the direction
+of conventional current: "not pointing in" for NPN.
+:::
+
+Currents obey one exact relation:
+
+$$I_E=I_C+I_B$$
+
+Because the base is thin, $I_B$ is small and $I_C$ is nearly $I_E$.
+
+$$\alpha=\frac{I_C}{I_E}\quad(\text{about }0.95\text{ to }0.995),\qquad
+\beta=\frac{I_C}{I_B}\quad(\text{about }20\text{ to }300)
+$$
+
+The two are linked by $\beta=\dfrac{\alpha}{1-\alpha}$.
+
+## Step by step
+
+### 1. Set the bias
+
+For an NPN transistor to amplify:
+
+- the emitter-base junction is forward biased;
+- the base-collector junction is reverse biased.
+
+Resistors set the currents. $R_B$ limits base current; $R_C$ turns collector current into an
+output voltage; $R_E$ in the emitter leg gives negative feedback and improves stability when the
+temperature changes.
+
+### 2. Recognise the three configurations
+
+| Configuration | Common terminal | Input current | Current gain | Voltage gain |
+| --- | --- | --- | --- | --- |
+| Common base (CB) | Base | $I_E$ | $\alpha<1$ | High |
+| Common emitter (CE) | Emitter | $I_B$ | $\beta>1$ | High, with 180° phase reversal |
+| Common collector (CC) | Collector | $I_B$ | About $\beta+1$ | About 1, no phase reversal |
+
+The common-emitter stage is the most used because it gives both current and voltage gain.
+
+### 3. Analyse a DC bias point
+
+1. Find the base current from the base loop (or take the given value).
+2. Multiply by $\beta$ to get the collector current: $I_C=\beta I_B$.
+3. Add base and collector currents to get $I_E$.
+4. Find $V_E=I_E R_E$ and $V_C=V_{CC}-I_C R_C$.
+5. The collector-emitter voltage is $V_{CE}=V_C-V_E$.
+
+### 4. Decide amplifier or switch
+
+- In an amplifier, the transistor sits between cut-off and saturation, and small changes in
+  $I_B$ make proportional changes in $I_C$.
+- In a switch, a large base current drives the transistor into **saturation**. Then
+  $V_{CE}\approx0.2$ V and the collector current is set by the load, not by $\beta$.
+- With no base current the transistor is at **cut-off**: $I_C\approx0$.
+
+:::tip[Shortcut]
+To check a switch design, compare $\beta I_B$ with the load current needed. If $\beta I_B$ is
+larger, the transistor can saturate and the switch works.
+:::
+
+## Worked examples
+
+### Example 1 — Find the transistor currents and gains
+
+Given $I_E=2$ mA and $I_B=50$ µA, find $I_C$, $\alpha$ and $\beta$.
+
+**Step 1.** Collector current:
+
+$$I_C=I_E-I_B=2.0-0.05=1.95\ \text{mA}$$
+
+**Step 2.** Alpha:
+
+$$\alpha=\frac{1.95}{2.00}=0.975$$
+
+**Step 3.** Beta:
+
+$$\beta=\frac{1.95\ \text{mA}}{0.05\ \text{mA}}=39$$
+
+**Check:** $\beta=\alpha/(1-\alpha)=0.975/0.025=39$.
+
+### Example 2 — Common-emitter bias point
+
+A CE stage has $V_{CC}=12$ V, $R_C=2\ \text{k}\Omega$, $R_E=1\ \text{k}\Omega$, $\beta=100$ and
+$I_B=20$ µA. Find $I_C$, $I_E$, $V_C$, $V_E$ and $V_{CE}$.
+
+**Step 1.** Collector current:
+
+$$I_C=\beta I_B=100\times20\ \mu\text{A}=2.0\ \text{mA}$$
+
+**Step 2.** Emitter current:
+
+$$I_E=I_C+I_B=2.0+0.02=2.02\ \text{mA}$$
+
+**Step 3.** Emitter voltage:
+
+$$V_E=I_E R_E=2.02\ \text{mA}\times1\ \text{k}\Omega=2.02\ \text{V}$$
+
+**Step 4.** Collector voltage:
+
+$$V_C=V_{CC}-I_C R_C=12-(2.0\ \text{mA}\times2\ \text{k}\Omega)=12-4=8.0\ \text{V}$$
+
+**Step 5.** Collector-emitter voltage:
+
+$$V_{CE}=V_C-V_E=8.0-2.02=5.98\ \text{V}$$
+
+**Check:** $V_{CE}$ is positive and well above saturation, so the transistor is in the active
+region and can amplify.
+
+### Example 3 — Transistor used as a switch
+
+A 9 V supply drives a 1 kΩ load through an NPN transistor. The base receives 100 µA and
+$\beta=100$. Can the transistor switch the load fully on?
+
+**Step 1.** Current the transistor could supply in the active region:
+
+$$\beta I_B=100\times100\ \mu\text{A}=10\ \text{mA}$$
+
+**Step 2.** Current the load needs when the transistor is saturated. Take
+$V_{CE(\text{sat})}\approx0.2$ V:
+
+$$I_{\text{load}}=\frac{9-0.2}{1000}=8.8\ \text{mA}$$
+
+**Step 3.** Compare: $10\ \text{mA}>8.8\ \text{mA}$, so the base drive is enough.
+
+**Answer:** the transistor saturates and acts as a closed switch. The lamp or load sees about
+$8.8$ mA.
+
+## See it
+
+<Circuit parts={['battery', 'switch', 'resistor', 'lamp']} labels={['Supply', 'Input', 'Load resistor', 'Output']} alt="A supply, control switch, resistor and lamp used to explain current control." />
+
+```mermaid
+flowchart LR
+    A[Small base current] --> B[BJT]
+    C[Larger collector current] --> B
+    B --> D[Amplifier or switch output]
+```
+
+## Common mistakes
+
+:::warning[Common mistake]
+Using $I_C=\beta I_B$ when the transistor is saturated. In saturation the load sets the
+current and $\beta$ no longer applies.
+:::
+
+:::warning[Common mistake]
+Forgetting the emitter resistor voltage when finding $V_{CE}$. Use $V_{CE}=V_C-V_E$, not just
+$V_C$.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Exams ask for the three configurations and a DC bias calculation. Write $I_E=I_C+I_B$ first,
+then state whether the transistor is active, cut-off or saturated before using a gain formula.
+:::
+
+## Quick recap
+
+- $I_E=I_C+I_B$; $\alpha=I_C/I_E<1$; $\beta=I_C/I_B\gg1$.
+- $\beta=\alpha/(1-\alpha)$.
+- CE gives current and voltage gain with a 180° phase reversal.
+- Emitter resistance gives negative feedback and bias stability.
+- Cut-off means off; saturation means fully on with $V_{CE}\approx0.2$ V.
+
+## Practice questions
+
+<details>
+<summary>1. A transistor has beta = 80 and base current 25 µA. Find the collector current.</summary>
+
+$I_C=\beta I_B=80\times25\ \mu\text{A}=2.0$ mA, provided the transistor is not saturated.
+</details>
+
+<details>
+<summary>2. Which configuration gives voltage gain close to 1 and no phase reversal?</summary>
+
+Common collector (emitter follower).
+</details>
+
+<details>
+<summary>3. Why is an emitter resistor used in a bias circuit?</summary>
+
+It gives negative feedback: if the current rises, the emitter voltage rises, which reduces the
+base-emitter voltage and opposes the rise. This makes the operating point more stable.
+</details>
+
+## Sources
+
+- BVM syllabus 113ES, Unit 5.
+- Bhargava et al., Basic Electronics and Linear Circuits, Units 5, 7 and 8.

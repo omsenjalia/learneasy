@@ -1,0 +1,210 @@
+---
+title: "Modulation, radio receivers and modern communication links"
+subject_code: 113ES
+unit: 7
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "113ES syllabus, Unit 7 (Electronic Communication)"
+  - "Advanced Management Solutions, AM/FM/PM modulation formulas — https://eng.amsol.ca/en/electrical/analog-modulation/"
+  - "CalcBee, Modulation Calculator (sidebands, power, Carson's rule) — https://calcbee.com/calculators/physics/general/modulation/"
+---
+
+## What you'll learn
+
+- Why a message is carried on a high-frequency wave.
+- How to find AM sidebands, bandwidth and power.
+- What a superheterodyne receiver does, and how AM and FM differ.
+
+**Syllabus reference:** 113ES, Unit 7 — Electronic Communication.
+
+## Why it matters
+
+A voice signal is low frequency and would need an enormous antenna if sent directly. Modulation
+moves it to a high-frequency carrier that can be radiated efficiently. Every radio, television
+and mobile link uses this idea.
+
+## Before you start
+
+- Unit 2: AC amplitude, frequency and RMS power.
+- Unit 3: the diode as a detector.
+
+## The core idea
+
+A **carrier** is a high-frequency sine wave. A **modulating signal** is the information, such as
+speech. Modulation changes one property of the carrier in step with the information.
+
+- **Amplitude modulation (AM):** the carrier's amplitude changes; its frequency stays fixed.
+- **Frequency modulation (FM):** the carrier's frequency changes; its amplitude stays fixed.
+- **Phase modulation (PM):** the carrier's phase changes.
+
+:::info[Definition]
+The **modulation index** measures how much the carrier is changed. For AM, $m=V_m/V_c$ where
+$V_m$ is the message amplitude and $V_c$ the carrier amplitude. For FM,
+$\beta=\Delta f/f_m$ where $\Delta f$ is the peak frequency deviation.
+:::
+
+| Quantity | AM | FM |
+| --- | --- | --- |
+| What changes | Amplitude | Frequency |
+| Bandwidth (single tone) | $2f_m$ | $2(\Delta f+f_m)$ (Carson's rule) |
+| Total power | $P_c(1+m^2/2)$ | Nearly constant |
+| Noise resistance | Lower | Better |
+| Bandwidth used | Narrower | Wider |
+
+## Step by step
+
+### 1. Find AM sidebands
+
+For a carrier at $f_c$ and a single tone at $f_m$:
+
+- lower sideband: $f_c-f_m$;
+- upper sideband: $f_c+f_m$;
+- occupied bandwidth: $2f_m$.
+
+The carrier itself carries no information; the sidebands do.
+
+### 2. Find AM power
+
+$$P_t=P_c\left(1+\frac{m^2}{2}\right)$$
+
+At $m=1$, the two sidebands together carry one third of the total power at most. This is why AM
+wastes power in the carrier.
+
+### 3. Follow a superheterodyne receiver
+
+1. The aerial picks up many stations. A tuned stage selects one band.
+2. A **mixer** combines the incoming frequency with a local oscillator.
+3. The difference is a fixed **intermediate frequency (IF)**: $f_{IF}=|f_{RF}-f_{LO}|$.
+4. Fixed-frequency IF amplifiers do most of the gain and selectivity.
+5. A detector removes the carrier; an audio amplifier drives the speaker.
+
+A fixed IF is useful because the filters never have to change as you tune to another station.
+
+### 4. Demodulate
+
+- An **AM diode detector** rectifies the AM wave and a capacitor follows the envelope. The
+  resistor-capacitor time constant must be long enough to smooth the carrier but short enough
+  to follow the audio.
+- An **FM discriminator** turns frequency changes into voltage changes. Limiters first remove
+  amplitude noise.
+
+:::tip[Shortcut]
+For AM questions, write the three frequencies (carrier and two sidebands) before doing power
+sums. It makes the bandwidth obvious.
+:::
+
+## Worked examples
+
+### Example 1 — AM sidebands
+
+A carrier of 1 MHz is modulated by a 5 kHz tone. Find the sidebands and bandwidth.
+
+**Step 1.** Lower sideband:
+
+$$f_c-f_m=1000-5=995\ \text{kHz}$$
+
+**Step 2.** Upper sideband:
+
+$$f_c+f_m=1000+5=1005\ \text{kHz}$$
+
+**Step 3.** Bandwidth:
+
+$$1005-995=10\ \text{kHz}=2f_m$$
+
+### Example 2 — AM power
+
+An AM transmitter has carrier power 100 W and modulation index 0.6. Find total power and the
+power in the sidebands.
+
+**Step 1.** Square the index: $m^2=0.36$.
+
+**Step 2.** Apply the power formula:
+
+$$P_t=100\left(1+\frac{0.36}{2}\right)=100(1.18)=118\ \text{W}$$
+
+**Step 3.** Sideband power is the extra power:
+
+$$P_{SB}=118-100=18\ \text{W}$$
+
+**Check:** each sideband carries 9 W.
+
+### Example 3 — FM index and bandwidth
+
+An FM broadcast has peak deviation 75 kHz and a highest audio frequency of 15 kHz. Find $\beta$
+and the bandwidth.
+
+**Step 1.** Modulation index:
+
+$$\beta=\frac{\Delta f}{f_m}=\frac{75}{15}=5$$
+
+**Step 2.** Carson's rule:
+
+$$B\approx2(\Delta f+f_m)=2(75+15)=180\ \text{kHz}$$
+
+**Check:** FM uses much more bandwidth than AM for the same message frequency.
+
+## See it
+
+```mermaid
+flowchart LR
+    A[Aerial] --> B[Tuned stage]
+    B --> C[Mixer + local oscillator]
+    C --> D[Fixed IF amplifier]
+    D --> E[Detector]
+    E --> F[Audio amplifier and speaker]
+```
+
+## Common mistakes
+
+:::warning[Common mistake]
+Writing AM bandwidth as $f_m$. The signal occupies both sidebands, so it is $2f_m$.
+:::
+
+:::warning[Common mistake]
+Using $m$ in percent inside $P_t=P_c(1+m^2/2)$. Convert 60% to 0.6 first.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Exams ask for AM sidebands, power, modulation index and the block diagram of a superheterodyne
+receiver. Write $f_c-f_m$, $f_c$ and $f_c+f_m$ in order, then answer bandwidth and power.
+:::
+
+## Quick recap
+
+- Modulation moves a low-frequency message onto a high-frequency carrier.
+- AM sidebands are $f_c\pm f_m$; AM bandwidth is $2f_m$.
+- AM total power is $P_c(1+m^2/2)$.
+- FM index is $\beta=\Delta f/f_m$; bandwidth by Carson is $2(\Delta f+f_m)$.
+- A superheterodyne receiver converts every station to the same IF before detection.
+- AM uses a diode envelope detector; FM uses a discriminator.
+
+## Practice questions
+
+<details>
+<summary>1. A 2 MHz carrier is modulated by 10 kHz. Find the sidebands and bandwidth.</summary>
+
+1990 kHz and 2010 kHz; bandwidth 20 kHz.
+</details>
+
+<details>
+<summary>2. An AM transmitter has Pc = 50 W and m = 0.5. Find total power.</summary>
+
+$P_t=50(1+0.25/2)=50(1.125)=56.25$ W.
+</details>
+
+<details>
+<summary>3. Why is a fixed intermediate frequency useful?</summary>
+
+Amplifiers and filters can be designed for one frequency. They stay efficient and selective when
+the receiver is tuned to different stations.
+</details>
+
+## Sources
+
+- BVM syllabus 113ES, Unit 7.
+- AM/FM/PM formula summary: https://eng.amsol.ca/en/electrical/analog-modulation/
+- Modulation Calculator reference for sidebands and Carson's rule:
+  https://calcbee.com/calculators/physics/general/modulation/

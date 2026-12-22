@@ -1,0 +1,222 @@
+---
+title: "Operational amplifiers: blocks, pinout and basic circuits"
+subject_code: 113ES
+unit: 6
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "113ES syllabus, Unit 6 (Introduction to Operational Amplifiers)"
+  - "Texas Instruments, µA741 general-purpose operational amplifier datasheet (Rev. H, February 2026)"
+  - "STMicroelectronics, UA741 datasheet (Rev. 3) — pin connections"
+  - "Analog Devices, MT-032: Ideal Voltage Feedback Op Amp"
+---
+
+## What you'll learn
+
+- The blocks inside an op-amp and the pins of the common 741 IC.
+- The two rules for analysing an ideal op-amp with negative feedback.
+- How to find the output of inverting, non-inverting, adder and subtractor circuits.
+
+**Syllabus reference:** 113ES, Unit 6 — Operational Amplifiers.
+
+## Why it matters
+
+An op-amp performs mathematical operations on voltages: it can multiply, add and subtract them.
+With a few resistors, one small IC replaces a large circuit made from separate transistors.
+
+## Before you start
+
+- Unit 2: voltage, current and impedance.
+- Unit 5: a transistor amplifier and feedback.
+
+## The core idea
+
+An op-amp has two inputs: **inverting (−)** and **non-inverting (+)**, and one output. Its output
+is proportional to the difference between the inputs, multiplied by a very large open-loop
+gain. Negative feedback feeds part of the output back to the inverting input. That makes the
+closed-loop gain small, stable and set by resistors.
+
+:::info[Definition]
+**Virtual ground** is the condition at the inverting input of an ideal op-amp when the
+non-inverting input is grounded and negative feedback is present. The inverting input sits at
+almost 0 V, yet no current flows into it.
+:::
+
+Two rules solve almost every ideal op-amp circuit:
+
+1. No current flows into either input: $i_+=i_-=0$.
+2. With negative feedback, the input voltages are equal: $v_+=v_-$.
+
+## Step by step
+
+### 1. Know the blocks and pins
+
+| Block | Job |
+| --- | --- |
+| Input differential stage | Amplifies the difference between the two inputs. |
+| Voltage-gain stage | Provides most of the open-loop gain. |
+| Level shift and output stage | Drives the load and protects the IC. |
+
+The 8-pin 741 package is a common example:
+
+| Pin | Connection |
+| --- | --- |
+| 1 and 5 | Offset null (used only if the output must be trimmed to zero) |
+| 2 | Inverting input (−) |
+| 3 | Non-inverting input (+) |
+| 4 | Negative supply $V_{CC-}$ |
+| 6 | Output |
+| 7 | Positive supply $V_{CC+}$ |
+| 8 | No connection |
+
+### 2. Use the ideal model
+
+| Property | Ideal value |
+| --- | --- |
+| Open-loop gain | Infinite |
+| Input impedance | Infinite |
+| Output impedance | Zero |
+| Bandwidth | Infinite |
+
+Real op-amps come close enough that these rules give useful answers for low-frequency circuits.
+
+### 3. Apply the two rules
+
+1. Check that negative feedback is present: the output must feed the inverting input.
+2. Write $v_-=v_+$.
+3. Write that no current enters the inputs.
+4. Apply Ohm's law in the resistor network.
+5. Check that the answer lies within the supply rails.
+
+### 4. Recognise the four circuits
+
+| Circuit | Gain |
+| --- | --- |
+| Inverting | $v_o=-\dfrac{R_f}{R_{in}}v_{in}$ |
+| Non-inverting | $v_o=\left(1+\dfrac{R_f}{R_g}\right)v_{in}$ |
+| Inverting adder | $v_o=-R_f\left(\dfrac{v_1}{R_1}+\dfrac{v_2}{R_2}+\cdots\right)$ |
+| Difference (subtractor) | With matched ratios $v_o=v_2-v_1$ |
+
+:::danger[Exam alert]
+The inverting amplifier reverses sign. A positive input gives a negative output. Forgetting the
+minus sign is the most common error in op-amp questions.
+:::
+
+## Worked examples
+
+### Example 1 — Inverting amplifier
+
+An inverting stage has $R_{in}=10\ \text{k}\Omega$, $R_f=50\ \text{k}\Omega$ and
+$v_{in}=0.5$ V. Find $v_o$.
+
+**Step 1.** The non-inverting input is grounded, so $v_+=0$. By rule 2, $v_-=0$: virtual ground.
+
+**Step 2.** Current through the input resistor:
+
+$$i=\frac{v_{in}-v_-}{R_{in}}=\frac{0.5-0}{10\,000}=50\ \mu\text{A}$$
+
+**Step 3.** No current enters the op-amp, so the same current flows through $R_f$:
+
+$$v_o=v_- - iR_f=0-(50\ \mu\text{A})(50\,000)=-2.5\ \text{V}$$
+
+**Check:** using the gain formula, $-(50/10)(0.5)=-2.5$ V.
+
+### Example 2 — Non-inverting amplifier
+
+A non-inverting stage has $R_g=5\ \text{k}\Omega$ (from the inverting input to ground) and
+$R_f=20\ \text{k}\Omega$. The input is 1 V. Find the output with $\pm12$ V supplies.
+
+**Step 1.** Gain:
+
+$$A_v=1+\frac{R_f}{R_g}=1+\frac{20}{5}=5$$
+
+**Step 2.** Output:
+
+$$v_o=A_v v_{in}=5\times1=5\ \text{V}$$
+
+**Step 3.** Check the rails: 5 V is below +12 V, so the op-amp can produce it.
+
+### Example 3 — Inverting adder
+
+An adder has $R_f=20\ \text{k}\Omega$, $R_1=R_2=10\ \text{k}\Omega$, $v_1=1$ V and
+$v_2=0.5$ V. Find $v_o$.
+
+**Step 1.** Use the adder formula.
+
+$$v_o=-20\,000\left(\frac{1}{10\,000}+\frac{0.5}{10\,000}\right)$$
+
+**Step 2.** Simplify each term.
+
+$$\frac{1}{10\,000}=0.0001,\qquad \frac{0.5}{10\,000}=0.00005$$
+
+**Step 3.** Add and multiply.
+
+$$v_o=-20\,000(0.00015)=-3.0\ \text{V}$$
+
+**Check:** each input contributes $-2v$, so $-2(1)-2(0.5)=-3$ V.
+
+## See it
+
+```mermaid
+flowchart LR
+    A[Inverting input -] --> B[Input differential stage]
+    C[Non-inverting input +] --> B
+    B --> D[Voltage gain stage]
+    D --> E[Level shift and output stage]
+    E --> F[Output]
+```
+
+## Common mistakes
+
+:::warning[Common mistake]
+Forgetting the supply rails. An ideal calculation may give 15 V, but an op-amp on a ±12 V
+supply cannot go beyond about +12 V. The output then saturates.
+:::
+
+:::warning[Common mistake]
+Calling the inverting input "ground" without checking that the non-inverting input is grounded
+and feedback is present. Virtual ground is a result of those conditions, not a rule for every
+circuit.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Exams ask for the ideal characteristics, the 741 pinout and the gain of inverting or
+non-inverting amplifiers. Write the two golden rules before the calculation and state whether
+the output saturates.
+:::
+
+## Quick recap
+
+- Ideal op-amp: infinite gain and input impedance, zero output impedance.
+- With negative feedback: $v_+=v_-$ and no input current.
+- 741: pin 2 is −, pin 3 is +, pin 6 is output, pins 4 and 7 are supplies.
+- Inverting gain is $-R_f/R_{in}$; non-inverting gain is $1+R_f/R_g$.
+- Check the supply rails after every answer.
+
+## Practice questions
+
+<details>
+<summary>1. An inverting amplifier has Rin = 5 kΩ and Rf = 15 kΩ. Find its gain.</summary>
+
+$A_v=-R_f/R_{in}=-15/5=-3$.
+</details>
+
+<details>
+<summary>2. What are the two golden rules for an ideal op-amp with negative feedback?</summary>
+
+No current flows into either input, and the two input voltages are equal.
+</details>
+
+<details>
+<summary>3. A non-inverting amplifier has Rf = 9 kΩ and Rg = 1 kΩ. Find the gain.</summary>
+
+$1+9/1=10$.
+</details>
+
+## Sources
+
+- BVM syllabus 113ES, Unit 6.
+- TI µA741 datasheet and ST UA741 datasheet for the pin configuration.
+- Analog Devices MT-032 for the ideal op-amp model and feedback rules.

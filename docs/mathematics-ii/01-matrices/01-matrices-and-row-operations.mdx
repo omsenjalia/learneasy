@@ -135,14 +135,14 @@ Consider $A=\begin{bmatrix}0&4&-1\\4&2&5\\-1&5&3\end{bmatrix}$.
 Start with $A=\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}$. Each operation below starts again
 from this same matrix.
 
-**Operation 1: swap rows 2 and 3 ($R_{23}$).**
+**Step 1. Swap rows 2 and 3 ($R_{23}$).**
 
 $$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
 \longrightarrow
 \begin{bmatrix}2&4&5\\0&5&3\\-3&4&2\end{bmatrix}
 $$
 
-**Operation 2: multiply row 3 by 2 ($2R_3$).**
+**Step 2. Multiply row 3 by 2 ($2R_3$).**
 
 $$2\times[0,\;5,\;3]=[0,\;10,\;6]$$
 
@@ -151,7 +151,7 @@ $$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
 \begin{bmatrix}2&4&5\\-3&4&2\\0&10&6\end{bmatrix}
 $$
 
-**Operation 3: $R_1\rightarrow R_1+\tfrac{2}{3}R_2$.**
+**Step 3. Apply $R_1\rightarrow R_1+\tfrac{2}{3}R_2$.**
 
 $$\tfrac{2}{3}R_2=\left[\tfrac{2}{3}(-3),\;\tfrac{2}{3}(4),\;\tfrac{2}{3}(2)\right]
 =\left[-2,\;\tfrac{8}{3},\;\tfrac{4}{3}\right]

@@ -48,11 +48,13 @@ row operations, REF/RREF). More lecture notes are needed for the rest of Unit 1.
 | 2 | Current and voltage sources, internal impedance and AC circuits | checked |
 | 3 | P-N junction and diode types | checked |
 | 4 | Rectifiers, filters and voltage regulation | checked |
-| 5 | BJT | not started |
-| 6 | Operational amplifiers | not started |
-| 7 | Electronic communication | not started |
+| 5 | BJT: operation, configurations and biasing | checked |
+| 6 | Operational amplifiers: blocks, pinout and circuits | checked |
+| 7 | Modulation, radio receivers and modern links | checked |
 
 Units 1–4 cover the midsemester portion from the Bhargava textbook and the 113ES syllabus.
+Units 5–7 use Bhargava for BJT; op-amp and communication facts were checked against the
+datasheets and formula references listed in each topic.
 
 ## Engineering Graphics and Design (102ES)
 

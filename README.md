@@ -121,7 +121,9 @@ translation_status: ai-draft   # ai-draft | checked
 13. `## Sources`
 
 The content checker fails the build if a published topic misses any required section or front
-matter field, has a formula that does not parse, or has an image without alt text.
+matter field, has a formula that does not parse, or has an image without alt text. For
+Mathematics-II, every example must have its own numbered heading (`### Example N — ...`) in
+order and be solved step by step; skipped or summary-only examples also fail the build.
 
 ### 4. Writing features available in every `.mdx` file
 

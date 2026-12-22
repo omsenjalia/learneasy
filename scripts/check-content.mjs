@@ -163,6 +163,60 @@ function checkImages(body, file) {
   }
 }
 
+/**
+ * Locked owner rule for Mathematics-II (105BS):
+ * every example/numerical sent by the owner must appear as its own numbered
+ * heading, in order, with no skipped or merged examples, and must be solved
+ * step by step. This fails the build rather than relying on memory.
+ */
+function checkMathsExamples(body, data, file) {
+  if (String(data.subject_code || '').trim() !== '105BS') return;
+
+  const lines = body.split('\n');
+  const heading = /^###\s+Example\s+(\d+)\b/i;
+  const starts = [];
+  lines.forEach((line, index) => {
+    const match = heading.exec(line);
+    if (match) starts.push({number: Number(match[1]), index});
+  });
+
+  if (starts.length < 3) {
+    errors.push(
+      `${rel(file)}: 105BS topic needs at least 3 numbered "### Example N — ..." headings (found ${starts.length})`,
+    );
+  }
+
+  starts.forEach((item, position) => {
+    const expected = position + 1;
+    if (item.number !== expected) {
+      errors.push(
+        `${rel(file)}: example numbers must start at 1 and run consecutively; found Example ${item.number} where Example ${expected} was expected`,
+      );
+    }
+
+    const end = starts[position + 1]?.index ?? lines.length;
+    const section = lines.slice(item.index + 1, end);
+    const stepNumbers = section
+      .map((line) => /^\*\*Step\s+(\d+)[.:]/.exec(line))
+      .filter(Boolean)
+      .map((match) => Number(match[1]));
+
+    if (stepNumbers.length === 0) {
+      errors.push(
+        `${rel(file)}: Example ${item.number} has no step-by-step working (use "**Step 1.**" or "**Step 1:" ...)`,
+      );
+      return;
+    }
+    stepNumbers.forEach((step, index) => {
+      if (step !== index + 1) {
+        errors.push(
+          `${rel(file)}: Example ${item.number} skips or repeats steps; found Step ${step} where Step ${index + 1} was expected`,
+        );
+      }
+    });
+  });
+}
+
 function checkTopic(file, locale, isTranslation) {
   const raw = fs.readFileSync(file, 'utf8');
   const {data, body} = parseFrontMatter(raw, file);
@@ -215,6 +269,7 @@ function checkTopic(file, locale, isTranslation) {
 
   checkFormulas(body, file);
   checkImages(body, file);
+  if (!isTranslation) checkMathsExamples(body, data, file);
 }
 
 function main() {

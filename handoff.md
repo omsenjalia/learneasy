@@ -27,6 +27,11 @@ delay.
 - Never commit secrets, tokens, or personal data.
 - Do not add a license until the owner decides.
 - Work phase by phase. Stop and report after each phase. Wait for "go" before the next phase.
+- **Maths rule (locked by the owner, 22 December 2026):** for Mathematics-II (105BS),
+  every example or numerical the owner supplies must appear as its own properly numbered
+  `### Example N — ...` heading, in order. No example may be skipped, merged or summarised.
+  Every example must be solved step by step with clear explanations. This is enforced in
+  `scripts/check-content.mjs`; the build fails on a gap or a summary-only example.
 
 ---
 
@@ -37,7 +42,7 @@ delay.
 | Repo created (private), initial commit | DONE |
 | Phase 1: Foundation | DONE and deployed (owner phone check still pending) |
 | Phase 2: Components | DONE and deployed (6 of 6; owner phone check pending) |
-| Phase 3: Content intake | IN PROGRESS — 13 checked topics live; 21 drafted placeholders hidden |
+| Phase 3: Content intake | IN PROGRESS — 16 checked topics live; 21 drafted placeholders hidden |
 | Phase 4: Offline / installable | DONE and deployed (owner phone check pending) |
 | Cloudflare hosting | LIVE at https://learneasy.omsenjalia.workers.dev |
 | Automatic deploy on git push | NOT connected (owner can do this in Cloudflare dashboard) |
@@ -173,13 +178,15 @@ Sources used:
 - `ref/english/…Indeed.com Canada.pdf` was damaged; the Indeed article was read from the URL
   the owner supplied (updated 19 November 2025).
 
-13 checked topics are live in the build: Maths matrices (Lecture 1 only); English business
-letters; six EGD theory units; Basic Electronics units 1–4 (midsemester); Seminar guide.
+16 checked topics are live in the build: Maths matrices (Lecture 1 only); English business
+letters; six EGD theory units; all seven Basic Electronics units; Seminar guide.
 21 drafted placeholders are hidden: eight Web Technology units and thirteen EGD practicals.
 They list syllabus subtopics and mark where figures, screenshots and viva answers must go.
 
-Checks run: content checker (43 files, 22 live), typecheck, three-locale build, and headless
+Checks run: content checker (46 files, 25 live), typecheck, three-locale build, and headless
 Chrome at 360/390/412/768/1280 on new topics and the roadmap — no overflow or console errors.
+The Maths example rule was tested with a deliberately broken temporary topic; the checker
+reported the missing example, the numbering gap and the summary-only solution as required.
 
 **Still to do:**
 - Maths: rest of Unit 1 (rank, inverse, determinants, eigenvalues, orthogonal matrices,
@@ -188,7 +195,6 @@ Chrome at 360/390/412/768/1280 on new topics and the roadmap — no overflow or 
 - Web Technology: write all eight units when lectures arrive; use `<LiveCode>` in each.
 - EGD practicals: generate geometrically exact SVG step figures by script from real dimensions,
   check them against N.D. Bhatt, then write original explanations and viva answers.
-- Basic Electronics Units 5–7 (BJT, op-amps, electronic communication).
 - Hindi/Gujarati translations are not done for new topics; language links say "coming soon".
   Do not machine-translate without the owner's go-ahead.
 - Remove the temporary demo topic and six component demo pages only when the owner says so.
