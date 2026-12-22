@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Docusaurus build output
+build/
+.docusaurus/
+.cache-loader/
+dist/
+
+# Generated / static output
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
