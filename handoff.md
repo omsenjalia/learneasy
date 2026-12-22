@@ -10,8 +10,9 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
-**Latest work:** content drafted from `ref/` (see Phase 3 section below). At the time this
-handoff was updated the repo was pushed but the new content had not yet been deployed.
+**Latest work:** content drafted from `ref/` (see Phase 3 section below), committed as
+`9d7c013` and deployed to the live site. All new URLs were checked after a short propagation
+delay.
 
 ---
 
@@ -42,7 +43,8 @@ handoff was updated the repo was pushed but the new content had not yet been dep
 | Automatic deploy on git push | NOT connected (owner can do this in Cloudflare dashboard) |
 
 Commits on `main`: `5860256` (start), `eabd293` (Phase 1), `95ce5b8` (Phase 2),
-`3d9b042` (Phase 4), `2ba510c` (Cloudflare deploy + Phase 3 runbook).
+`3d9b042` (Phase 4), `2ba510c` (Cloudflare deploy + Phase 3 runbook), `9d7c013` (Phase 3
+content).
 
 ---
 
