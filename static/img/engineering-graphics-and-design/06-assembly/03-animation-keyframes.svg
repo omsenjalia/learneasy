@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 446 273" width="446" height="273" role="img">
+<rect width="446" height="273" fill="#ffffff"/>
+<line x1="37.6" y1="229.6" x2="408.8" y2="229.6" stroke="#173b57" stroke-width="1.2"/>
+<circle cx="76.0" cy="229.6" rx="3.20" ry="3.20" fill="#173b57"/>
+<text x="76.0" y="255.2" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="middle" font-weight="normal">frame 1</text>
+<polyline points="50.4,152.8 101.6,152.8 101.6,184.8 50.4,184.8 50.4,152.8" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<circle cx="76.0" cy="168.8" rx="6.40" ry="6.40" stroke="#173b57" stroke-width="1" fill="none"/>
+<circle cx="178.4" cy="229.6" rx="3.20" ry="3.20" fill="#173b57"/>
+<text x="178.4" y="255.2" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="middle" font-weight="normal">frame 2</text>
+<polyline points="152.8,133.6 204.0,133.6 204.0,165.6 152.8,165.6 152.8,133.6" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<circle cx="178.4" cy="149.6" rx="6.40" ry="6.40" stroke="#173b57" stroke-width="1" fill="none"/>
+<circle cx="280.8" cy="229.6" rx="3.20" ry="3.20" fill="#173b57"/>
+<text x="280.8" y="255.2" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="middle" font-weight="normal">frame 3</text>
+<polyline points="255.2,114.4 306.4,114.4 306.4,146.4 255.2,146.4 255.2,114.4" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<circle cx="280.8" cy="130.4" rx="6.40" ry="6.40" stroke="#173b57" stroke-width="1" fill="none"/>
+<circle cx="383.2" cy="229.6" rx="3.20" ry="3.20" fill="#173b57"/>
+<text x="383.2" y="255.2" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="middle" font-weight="normal">frame 4</text>
+<polyline points="357.6,95.2 408.8,95.2 408.8,127.2 357.6,127.2 357.6,95.2" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<circle cx="383.2" cy="111.2" rx="6.40" ry="6.40" stroke="#173b57" stroke-width="1" fill="none"/>
+<line x1="50.4" y1="50.4" x2="396.0" y2="50.4" stroke="#2f6e5f" stroke-width="1"/>
+<text x="223.2" y="37.6" font-family="Arial, sans-serif" font-size="11" fill="#c2415b" text-anchor="middle" font-weight="normal">4 frames at 0, 1, 2, 3 seconds</text>
+</svg>

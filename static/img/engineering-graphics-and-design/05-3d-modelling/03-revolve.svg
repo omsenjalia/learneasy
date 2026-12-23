@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453 321" width="453" height="321" role="img">
+<rect width="453" height="321" fill="#ffffff"/>
+<line x1="124.2" y1="38.4" x2="124.2" y2="282.6" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
+<polyline points="124.2,78.0 236.4,78.0 236.4,229.8 124.2,229.8 124.2,78.0" stroke="#c2415b" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<text x="249.6" y="71.4" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="start" font-weight="normal">r = 34 mm</text>
+<text x="249.6" y="223.2" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="start" font-weight="normal">r = 34 mm</text>
+<polyline points="124.2,104.4 137.4,117.6 111.0,117.6 124.2,104.4" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#2f6e5f"/>
+<circle cx="328.8" cy="157.2" rx="79.20" ry="79.20" stroke="#173b57" stroke-width="1" fill="none"/>
+<line x1="249.6" y1="157.2" x2="408.0" y2="157.2" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
+<text x="328.8" y="38.4" font-family="Arial, sans-serif" font-size="10" fill="#173b57" text-anchor="middle" font-weight="normal">cylinder after 360° revolve</text>
+</svg>

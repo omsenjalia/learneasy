@@ -1,0 +1,676 @@
+---
+title: "Matrix operations, transpose, determinant and inverse"
+subject_code: 105BS
+unit: 1
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "Basic of Module 1 & Tutorial 0.pdf, Department of Mathematics, BVM (ref/maths/tutorial/)"
+  - "105BS syllabus, Unit 1 (Matrices)"
+---
+
+## What you'll learn
+
+- Add, subtract and multiply matrices, and know when each operation is allowed.
+- Transpose a matrix and use the transpose rules.
+- Split any square matrix into a symmetric part and a skew-symmetric part.
+- Test whether a matrix is orthogonal.
+- Find a determinant by expanding any row, and find an inverse by the adjugate method.
+
+**Syllabus reference:** 105BS, Unit 1 — Matrices (operations, determinant, inverse).
+
+## Why it matters
+
+One matrix can hold a whole set of equations. Adding matrices combines two sets of numbers;
+multiplying them applies one set of rules to another set of inputs. The determinant tells you
+whether a square matrix can be reversed, and the inverse gives that reversal. These are the
+tools behind solving circuits, rotations in graphics and the rank and eigenvalue questions
+later in this unit.
+
+## Before you start
+
+- Read the first matrix topic: what an $m\times n$ matrix is, and what the main diagonal is.
+- Know that $a_{ij}$ means "row $i$, column $j$".
+- Be comfortable multiplying and adding ordinary numbers, including negative numbers.
+
+## The core idea
+
+:::info[Order first, numbers second]
+Before doing any operation, write down the **order** of each matrix: rows first, columns
+second. Most mistakes in this topic are order mistakes.
+:::
+
+| Operation | Allowed when | Result order | Rule |
+| --- | --- | --- | --- |
+| $A+B$, $A-B$ | Same order | Same as $A$ | Add or subtract entries in matching positions. |
+| $kA$ | Always | Same as $A$ | Multiply every entry by $k$. |
+| $AB$ | Columns of $A$ = rows of $B$ | Rows of $A$ × columns of $B$ | Dot each row of $A$ with each column of $B$. |
+| $A^{T}$ | Any matrix | Columns of $A$ × rows of $A$ | Row $i$ becomes column $i$. |
+| $\det(A)$ | $A$ is square | One number | Expand along any row or column using cofactors. |
+| $A^{-1}$ | Square and $\det(A)\ne0$ | Same as $A$ | $A^{-1}=\frac{1}{\det(A)}\operatorname{adj}(A)$. |
+
+For multiplication, if $A$ is $m\times n$ and $B$ is $n\times p$, then $AB$ is $m\times p$ and
+
+$$
+(AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}.
+$$
+
+**Important:** $AB$ and $BA$ are often both possible and still give different answers. Do not
+swap them.
+
+:::info[Transpose in one line]
+$(A^{T})_{ij}=a_{ji}$. Turn the matrix over its main diagonal: the first row becomes the first
+column, the second row becomes the second column, and so on.
+:::
+
+The transpose rules used in this topic are
+
+$$
+(A^{T})^{T}=A,\qquad (A+B)^{T}=A^{T}+B^{T},\qquad (kA)^{T}=kA^{T},\qquad (AB)^{T}=B^{T}A^{T}.
+$$
+
+Notice that the product reverses order when you transpose it.
+
+:::info[Symmetric, skew-symmetric and orthogonal]
+- **Symmetric:** $A^{T}=A$. Entries mirror across the main diagonal.
+- **Skew-symmetric:** $A^{T}=-A$. Diagonal entries are zero and $a_{ji}=-a_{ij}$.
+- **Orthogonal:** $A^{T}A=I$. Its columns are perpendicular unit vectors.
+
+Every square matrix can be written as $\frac{A+A^{T}}{2}+\frac{A-A^{T}}{2}$: a symmetric part
+plus a skew-symmetric part.
+:::
+
+## Step by step
+
+### 1. Check that the operation is allowed
+
+For $A+B$ or $A-B$, compare orders. For $AB$, compare the inner numbers: $A$ is $m\times n$ and
+$B$ must be $n\times p$. Write the size of the answer before calculating anything.
+
+### 2. Multiply one row by one column
+
+For entry $(AB)_{ij}$, take row $i$ of $A$ and column $j$ of $B$, multiply matching entries and
+add. Repeat for every row–column pair. For example,
+
+$$
+[1,\;2,\;4]
+\begin{bmatrix}3\\6\\1\end{bmatrix}
+=1(3)+2(6)+4(1)=19.
+$$
+
+### 3. Transpose by reading columns as rows
+
+The first row of $A$ becomes the first column of $A^{T}$. Nothing else changes. Use this to
+check identities without writing every entry again.
+
+### 4. Expand a determinant
+
+For a $3\times3$ matrix $A=(a_{ij})$, expand along row $i$:
+
+$$
+|A|=a_{i1}C_{i1}+a_{i2}C_{i2}+a_{i3}C_{i3},
+$$
+
+where $C_{ij}=(-1)^{i+j}M_{ij}$ and $M_{ij}$ is the determinant left after deleting row $i$ and
+column $j$. The sign pattern is
+
+$$
+\begin{bmatrix}+&-&+\\-&+&-\\+&-&+\end{bmatrix}.
+$$
+
+Any row or column gives the same answer. Choose the one with the most zeros.
+
+### 5. Find the inverse by the adjugate method
+
+1. Find $|A|$. If $|A|=0$, stop: there is no inverse.
+2. Find the cofactor of every entry; write them as the cofactor matrix.
+3. Transpose the cofactor matrix. This is $\operatorname{adj}(A)$.
+4. Divide by the determinant: $A^{-1}=\frac{1}{|A|}\operatorname{adj}(A)$.
+5. Check by multiplying: $AA^{-1}=I$.
+
+## Worked examples
+
+The examples below follow the order of the supplied module notes and Tutorial No. 0. Each
+sub-part of a question is a separate numbered step, so no calculation is skipped.
+
+### Example 1 — Add two matrices from the notes
+
+Use $A=\begin{bmatrix}1&2&4\\2&5&7\\1&3&7\end{bmatrix}$ and
+$B=\begin{bmatrix}2&2&1\\2&5&3\\1&3&2\end{bmatrix}$.
+
+**Step 1.** Both matrices are $3\times3$, so the sum exists and is also $3\times3$.
+
+**Step 2.** Add matching entries:
+
+$$
+A+B=
+\begin{bmatrix}
+1+2&2+2&4+1\\
+2+2&5+5&7+3\\
+1+1&3+3&7+2
+\end{bmatrix}
+=
+\begin{bmatrix}
+3&4&5\\
+4&10&10\\
+2&6&9
+\end{bmatrix}.
+$$
+
+### Example 2 — Multiply two matrices from the notes
+
+Use $A=\begin{bmatrix}1&2&4\\2&5&7\\1&3&0\end{bmatrix}$ and
+$B=\begin{bmatrix}3&2&1\\6&5&3\\1&3&2\end{bmatrix}$.
+
+**Step 1.** $A$ is $3\times3$ and $B$ is $3\times3$, so $AB$ is $3\times3$.
+
+**Step 2.** Find the first row by taking row 1 of $A$ with each column of $B$:
+
+$$
+\begin{aligned}
+(AB)_{11}&=1(3)+2(6)+4(1)=19,\\
+(AB)_{12}&=1(2)+2(5)+4(3)=24,\\
+(AB)_{13}&=1(1)+2(3)+4(2)=15.
+\end{aligned}
+$$
+
+**Step 3.** Repeat for rows 2 and 3:
+
+$$
+\begin{aligned}
+(AB)_{21}&=2(3)+5(6)+7(1)=43,&
+(AB)_{22}&=2(2)+5(5)+7(3)=50,&
+(AB)_{23}&=2(1)+5(3)+7(2)=31,\\
+(AB)_{31}&=1(3)+3(6)+0(1)=21,&
+(AB)_{32}&=1(2)+3(5)+0(3)=17,&
+(AB)_{33}&=1(1)+3(3)+0(2)=10.
+\end{aligned}
+$$
+
+So
+
+$$
+AB=\begin{bmatrix}19&24&15\\43&50&31\\21&17&10\end{bmatrix}.
+$$
+
+### Example 3 — Check an orthogonal matrix from the notes
+
+Show that $A=\frac12\begin{bmatrix}\sqrt3&1\\-1&\sqrt3\end{bmatrix}$ is orthogonal.
+
+**Step 1.** Write the transpose: $A^{T}=\frac12\begin{bmatrix}\sqrt3&-1\\1&\sqrt3\end{bmatrix}$.
+
+**Step 2.** Multiply $AA^{T}$:
+
+$$
+AA^{T}=\frac14
+\begin{bmatrix}\sqrt3&1\\-1&\sqrt3\end{bmatrix}
+\begin{bmatrix}\sqrt3&-1\\1&\sqrt3\end{bmatrix}
+=\frac14
+\begin{bmatrix}3+1&-\sqrt3+\sqrt3\\-\sqrt3+\sqrt3&1+3\end{bmatrix}.
+$$
+
+**Step 3.** Simplify:
+
+$$
+AA^{T}=\frac14\begin{bmatrix}4&0\\0&4\end{bmatrix}
+=\begin{bmatrix}1&0\\0&1\end{bmatrix}=I.
+$$
+
+Since $AA^{T}=I$ and $A$ is square, $A$ is orthogonal.
+
+### Example 4 — Determinant of a $2\times2$ matrix from the notes
+
+Find $\begin{vmatrix}2&1\\-3&3\end{vmatrix}$.
+
+**Step 1.** For a $2\times2$ matrix, $|A|=ad-bc$.
+
+**Step 2.** Substitute $a=2$, $b=1$, $c=-3$, $d=3$:
+
+$$
+|A|=2(3)-1(-3)=6+3=9.
+$$
+
+### Example 5 — Expand one $3\times3$ determinant along three different rows
+
+Use $B=\begin{bmatrix}1&2&1\\2&1&1\\1&1&2\end{bmatrix}$.
+
+**Step 1. Expand along row 1.** The signs are $+$ $-$ $+$:
+
+$$
+|B|=1\begin{vmatrix}1&1\\1&2\end{vmatrix}
+-2\begin{vmatrix}2&1\\1&2\end{vmatrix}
++1\begin{vmatrix}2&1\\1&1\end{vmatrix}
+=1(2-1)-2(4-1)+1(2-1)=-4.
+$$
+
+**Step 2. Expand along row 2.** The signs are $-$ $+$ $-$:
+
+$$
+|B|=-2\begin{vmatrix}2&1\\1&2\end{vmatrix}
++1\begin{vmatrix}1&1\\1&2\end{vmatrix}
+-1\begin{vmatrix}1&2\\1&1\end{vmatrix}
+=-2(4-1)+1(2-1)-1(1-2)=-4.
+$$
+
+**Step 3. Expand along row 3.** The signs are $+$ $-$ $+$:
+
+$$
+|B|=1\begin{vmatrix}2&1\\1&1\end{vmatrix}
+-1\begin{vmatrix}1&1\\2&1\end{vmatrix}
++2\begin{vmatrix}1&2\\2&1\end{vmatrix}
+=1(2-1)-1(1-2)+2(1-4)=-4.
+$$
+
+All three rows give $|B|=-4$, as they must.
+
+### Example 6 — Tutorial 0, Q1(a): add, subtract, scale and multiply
+
+For the tutorial matrices use
+
+$$
+A=\begin{bmatrix}1&-3&0\\-2&4&1\\5&-2&2\end{bmatrix},\quad
+B=\begin{bmatrix}3&-3&4\\-2&3&2\\-5&2&-2\end{bmatrix}.
+$$
+
+**Step 1. Find $A+B$.** Both are $3\times3$, so add matching entries:
+
+$$
+A+B=\begin{bmatrix}1+3&-3-3&0+4\\-2-2&4+3&1+2\\5-5&-2+2&2-2\end{bmatrix}
+=\begin{bmatrix}4&-6&4\\-4&7&3\\0&0&0\end{bmatrix}.
+$$
+
+**Step 2. Find $A-B$.** Subtract the entries of $B$ from those of $A$:
+
+$$
+A-B=\begin{bmatrix}1-3&-3+3&0-4\\-2+2&4-3&1-2\\5+5&-2-2&2+2\end{bmatrix}
+=\begin{bmatrix}-2&0&-4\\0&1&-1\\10&-4&4\end{bmatrix}.
+$$
+
+**Step 3. Find $8A+7B$.** Scale first, then add:
+
+$$
+8A=\begin{bmatrix}8&-24&0\\-16&32&8\\40&-16&16\end{bmatrix},\qquad
+7B=\begin{bmatrix}21&-21&28\\-14&21&14\\-35&14&-14\end{bmatrix},
+$$
+
+$$
+8A+7B=\begin{bmatrix}29&-45&28\\-30&53&22\\5&-2&2\end{bmatrix}.
+$$
+
+**Step 4. Find $AB$.** Row 1 of $A$ with the three columns of $B$ gives
+
+$$
+\begin{aligned}
+(AB)_{11}&=1(3)+(-3)(-2)+0(-5)=9,\\
+(AB)_{12}&=1(-3)+(-3)(3)+0(2)=-12,\\
+(AB)_{13}&=1(4)+(-3)(2)+0(-2)=-2.
+\end{aligned}
+$$
+
+Rows 2 and 3 give $-19,\,20,\,-2$ and $9,\, -17,\,12$, so
+
+$$
+AB=\begin{bmatrix}9&-12&-2\\-19&20&-2\\9&-17&12\end{bmatrix}.
+$$
+
+**Step 5. Find $BA$.** Now rows of $B$ meet columns of $A$:
+
+$$
+BA=\begin{bmatrix}29&-29&5\\2&14&7\\-19&27&-2\end{bmatrix}.
+$$
+
+Compare Steps 4 and 5: $AB\ne BA$. Both products exist, but order matters.
+
+### Example 7 — Tutorial 0, Q1(b): find six transposes
+
+**Step 1. Find $(2A)^{T}$.** First $2A=\begin{bmatrix}2&-6&0\\-4&8&2\\10&-4&4\end{bmatrix}$, so
+
+$$
+(2A)^{T}=\begin{bmatrix}2&-4&10\\-6&8&-4\\0&2&4\end{bmatrix}.
+$$
+
+**Step 2. Find $2A^{T}$.** Transpose first: $A^{T}=\begin{bmatrix}1&-2&5\\-3&4&-2\\0&1&2\end{bmatrix}$, then double:
+
+$$
+2A^{T}=\begin{bmatrix}2&-4&10\\-6&8&-4\\0&2&4\end{bmatrix}.
+$$
+
+**Step 3. Find $(A+B)^{T}$.** From Example 6, $A+B=\begin{bmatrix}4&-6&4\\-4&7&3\\0&0&0\end{bmatrix}$, hence
+
+$$
+(A+B)^{T}=\begin{bmatrix}4&-4&0\\-6&7&0\\4&3&0\end{bmatrix}.
+$$
+
+**Step 4. Find $A^{T}+B^{T}$.** Here $B^{T}=\begin{bmatrix}3&-2&-5\\-3&3&2\\4&2&-2\end{bmatrix}$. Adding gives
+
+$$
+A^{T}+B^{T}=\begin{bmatrix}4&-4&0\\-6&7&0\\4&3&0\end{bmatrix}.
+$$
+
+**Step 5. Find $A^{T}-B^{T}$.** Subtract entry by entry:
+
+$$
+A^{T}-B^{T}=\begin{bmatrix}-2&0&10\\0&1&-1\\-4&-1&4\end{bmatrix}.
+$$
+
+**Step 6. Find $(A-B)^{T}$.** From Example 6, $A-B=\begin{bmatrix}-2&0&-4\\0&1&-1\\10&-4&4\end{bmatrix}$, so
+
+$$
+(A-B)^{T}=\begin{bmatrix}-2&0&10\\0&1&-1\\-4&-1&4\end{bmatrix}.
+$$
+
+Steps 1 and 2 match, Steps 3 and 4 match, and Steps 5 and 6 match. The transpose rules work.
+
+### Example 8 — Tutorial 0, Q1(c): verify four transpose identities
+
+**Step 1. Verify $(2A)^{T}=2A^{T}$.** Example 7, Steps 1 and 2, gave the same matrix twice:
+
+$$
+(2A)^{T}=2A^{T}=\begin{bmatrix}2&-4&10\\-6&8&-4\\0&2&4\end{bmatrix}.
+$$
+
+**Step 2. Verify $(A+B)^{T}=A^{T}+B^{T}$.** Example 7, Steps 3 and 4, gave
+
+$$
+(A+B)^{T}=A^{T}+B^{T}=\begin{bmatrix}4&-4&0\\-6&7&0\\4&3&0\end{bmatrix}.
+$$
+
+**Step 3. Verify $A^{T}-B^{T}=(A-B)^{T}$.** Example 7, Steps 5 and 6, gave
+
+$$
+A^{T}-B^{T}=(A-B)^{T}=\begin{bmatrix}-2&0&10\\0&1&-1\\-4&-1&4\end{bmatrix}.
+$$
+
+**Step 4. Verify $(CD)^{T}=D^{T}C^{T}$.** With $C=\begin{bmatrix}1&0&2\\0&1&5\\2&3&1\end{bmatrix}$ and $D=\begin{bmatrix}2&3&5\\1&1&0\\2&0&0\end{bmatrix}$,
+
+$$
+CD=\begin{bmatrix}6&3&5\\11&1&0\\9&9&10\end{bmatrix}
+\quad\Longrightarrow\quad
+(CD)^{T}=\begin{bmatrix}6&11&9\\3&1&9\\5&0&10\end{bmatrix}.
+$$
+
+Now $D^{T}=\begin{bmatrix}2&1&2\\3&1&0\\5&0&0\end{bmatrix}$ and $C^{T}=\begin{bmatrix}1&0&2\\0&1&3\\2&5&1\end{bmatrix}$. Multiplying in the **reversed** order gives
+
+$$
+D^{T}C^{T}=\begin{bmatrix}6&11&9\\3&1&9\\5&0&10\end{bmatrix}=(CD)^{T}.
+$$
+
+### Example 9 — Tutorial 0, Q1(d): verify three addition and multiplication rules
+
+**Step 1. Verify $(A+B)+C=A+(B+C)$.** From Example 6, $A+B=\begin{bmatrix}4&-6&4\\-4&7&3\\0&0&0\end{bmatrix}$, so
+
+$$
+(A+B)+C=\begin{bmatrix}5&-6&6\\-4&8&8\\2&3&1\end{bmatrix}.
+$$
+
+Also $B+C=\begin{bmatrix}4&-3&6\\-2&4&7\\-3&2&-1\end{bmatrix}$, hence
+
+$$
+A+(B+C)=\begin{bmatrix}5&-6&6\\-4&8&8\\2&3&1\end{bmatrix}.
+$$
+
+**Step 2. Verify $(A+B)C=AC+BC$.** Multiplying the sum by $C$ gives
+
+$$
+(A+B)C=\begin{bmatrix}12&6&-18\\2&16&30\\0&0&0\end{bmatrix}.
+$$
+
+Separately,
+
+$$
+AC=\begin{bmatrix}1&-3&-13\\0&7&17\\9&4&2\end{bmatrix},\qquad
+BC=\begin{bmatrix}11&9&-5\\2&9&13\\-9&-4&-2\end{bmatrix},
+$$
+
+and adding these gives the same matrix as $(A+B)C$.
+
+**Step 3. Verify $(AB)C=A(BC)$.** From Example 6, $AB=\begin{bmatrix}9&-12&-2\\-19&20&-2\\9&-17&12\end{bmatrix}$. Multiply by $C$:
+
+$$
+(AB)C=\begin{bmatrix}5&-18&-44\\-23&14&60\\33&19&-55\end{bmatrix}.
+$$
+
+Using $BC$ from Step 2 and multiplying $A(BC)$ gives the same matrix. Associativity holds.
+
+### Example 10 — Tutorial 0, Q1(e): split $A$ into symmetric and skew-symmetric parts
+
+**Step 1. Use the identity.** Write $A=\frac{A+A^{T}}{2}+\frac{A-A^{T}}{2}$. Call the first part $S$ and the second $K$.
+
+**Step 2. Find $S$.** With $A^{T}$ from Example 7,
+
+$$
+S=\frac12\left(
+\begin{bmatrix}1&-3&0\\-2&4&1\\5&-2&2\end{bmatrix}
++
+\begin{bmatrix}1&-2&5\\-3&4&-2\\0&1&2\end{bmatrix}
+\right)
+=\begin{bmatrix}1&-\tfrac52&\tfrac52\\-\tfrac52&4&-\tfrac12\\\tfrac52&-\tfrac12&2\end{bmatrix}.
+$$
+
+**Step 3. Find $K$.** Subtract instead of adding:
+
+$$
+K=\frac12\left(
+\begin{bmatrix}1&-3&0\\-2&4&1\\5&-2&2\end{bmatrix}
+-
+\begin{bmatrix}1&-2&5\\-3&4&-2\\0&1&2\end{bmatrix}
+\right)
+=\begin{bmatrix}0&-\tfrac12&-\tfrac52\\\tfrac12&0&\tfrac32\\\tfrac52&-\tfrac32&0\end{bmatrix}.
+$$
+
+**Step 4. Check.** $S^{T}=S$, $K^{T}=-K$, and adding $S+K$ returns the original $A$. The split is correct.
+
+### Example 11 — Tutorial 0, Q1(f): test $E$, $F$ and $G$ for orthogonality
+
+A square matrix is orthogonal exactly when $M^{T}M=I$. Test each column set.
+
+**Step 1. Test $E=\frac{1}{\sqrt2}\begin{bmatrix}1&1\\-1&1\end{bmatrix}$.**
+
+$$
+E^{T}E=\frac12
+\begin{bmatrix}1&-1\\1&1\end{bmatrix}
+\begin{bmatrix}1&1\\-1&1\end{bmatrix}
+=\frac12\begin{bmatrix}2&0\\0&2\end{bmatrix}=I.
+$$
+
+So $E$ is orthogonal.
+
+**Step 2. Test $F=\frac12\begin{bmatrix}\sqrt3&1&0\\-1&\sqrt3&0\\0&0&1\end{bmatrix}$.** The first two columns are unit vectors and perpendicular, but the third column has length
+
+$$
+\sqrt{0^2+0^2+\left(\tfrac12\right)^2}=\tfrac12\ne1.
+$$
+
+Indeed $F^{T}F=\begin{bmatrix}1&0&0\\0&1&0\\0&0&\tfrac14\end{bmatrix}\ne I$, so $F$ is **not** orthogonal. The factor $\tfrac12$ belongs only on the top-left $2\times2$ block.
+
+**Step 3. Test $G=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}$.**
+
+$$
+G^{T}G=
+\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}
+\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}
+=
+\begin{bmatrix}\cos^{2}\theta+\sin^{2}\theta&0\\0&\cos^{2}\theta+\sin^{2}\theta\end{bmatrix}=I.
+$$
+
+So $G$ is orthogonal for every angle $\theta$. It is the usual rotation matrix.
+
+### Example 12 — Tutorial 0, Q1(g): find four determinants
+
+**Step 1. Find $|A|$.** Expand along row 1 using the $+$ $-$ $+$ signs:
+
+$$
+|A|=1\begin{vmatrix}4&1\\-2&2\end{vmatrix}
+-(-3)\begin{vmatrix}-2&1\\5&2\end{vmatrix}
++0=1(8+2)+3(-4-5)=10-27=-17.
+$$
+
+**Step 2. Find $|B|$.** Again expand along row 1:
+
+$$
+|B|=3\begin{vmatrix}3&2\\2&-2\end{vmatrix}
+-(-3)\begin{vmatrix}-2&2\\-5&-2\end{vmatrix}
++4\begin{vmatrix}-2&3\\-5&2\end{vmatrix}
+=3(-10)+3(14)+4(11)=56.
+$$
+
+**Step 3. Find $|A+B|$.** From Example 6, the third row of $A+B$ is all zeros. Expanding along that row gives $|A+B|=0$.
+
+**Step 4. Find $|A|+|B|$.** This is ordinary addition of the two answers: $-17+56=39$. Notice that $|A+B|=0$ is **not** equal to $|A|+|B|=39$. Determinants do not add.
+
+### Example 13 — Tutorial 0, Q2: find a $3\times3$ determinant
+
+Find $|A|$ for $A=\begin{bmatrix}2&3&4\\4&3&1\\1&2&4\end{bmatrix}$.
+
+**Step 1. Expand along row 1.**
+
+$$
+|A|=2\begin{vmatrix}3&1\\2&4\end{vmatrix}
+-3\begin{vmatrix}4&1\\1&4\end{vmatrix}
++4\begin{vmatrix}4&3\\1&2\end{vmatrix}.
+$$
+
+**Step 2. Evaluate the three $2\times2$ determinants.**
+
+$$
+|A|=2(12-2)-3(16-1)+4(8-3)=20-45+20=-5.
+$$
+
+**Step 3. Check with another row (optional).** Expanding row 2 with signs $-$ $+$ $-$ gives $-4+12-1=-5$, the same answer.
+
+### Example 14 — Tutorial 0, Q3: find an inverse by the adjugate method
+
+Invert $A=\begin{bmatrix}3&-1&1\\-1&5&-1\\1&-1&3\end{bmatrix}$ using $A^{-1}=\frac{1}{|A|}\operatorname{adj}(A)$.
+
+**Step 1. Find the determinant.** Expand along row 1:
+
+$$
+|A|=3\begin{vmatrix}5&-1\\-1&3\end{vmatrix}
+-(-1)\begin{vmatrix}-1&-1\\1&3\end{vmatrix}
++1\begin{vmatrix}-1&5\\1&-1\end{vmatrix}
+=3(14)+1(-2)+1(-4)=36.
+$$
+
+Since $36\ne0$, the inverse exists.
+
+**Step 2. Find the cofactor matrix.** Delete row $i$ and column $j$, take the $2\times2$ determinant and apply the sign $(-1)^{i+j}$:
+
+$$
+C=
+\begin{bmatrix}
+14&2&-4\\
+2&8&2\\
+-4&2&14
+\end{bmatrix}.
+$$
+
+For example, $C_{11}=5(3)-(-1)(-1)=14$, while $C_{12}=-\big((-1)(3)-(-1)(1)\big)=2$.
+
+**Step 3. Transpose the cofactor matrix.** Here $C$ is symmetric, so $\operatorname{adj}(A)=C^{T}=C$.
+
+**Step 4. Divide by the determinant and check.**
+
+$$
+A^{-1}=\frac1{36}
+\begin{bmatrix}14&2&-4\\2&8&2\\-4&2&14\end{bmatrix}
+=
+\begin{bmatrix}\tfrac7{18}&\tfrac1{18}&-\tfrac19\\\tfrac1{18}&\tfrac29&\tfrac1{18}\\
+-\tfrac19&\tfrac1{18}&\tfrac7{18}\end{bmatrix}.
+$$
+
+As a check, $(AA^{-1})_{11}=3(\tfrac7{18})+(-1)(\tfrac1{18})+1(-\tfrac19)=1$, as required for $I$.
+
+## See it
+
+```mermaid
+flowchart TD
+    Q[Given a square matrix A] --> D{|A| = 0?}
+    D -- Yes --> N[No inverse]
+    D -- No --> C[Find every cofactor Cij]
+    C --> T[Transpose the cofactor matrix: adj A]
+    T --> I[Divide adj A by |A|]
+    I --> K[Check: A times A inverse = I]
+```
+
+## Common mistakes
+
+:::warning[Common mistake]
+Adding matrices of different orders. Check the sizes first: $2\times3$ plus $3\times2$ is
+not defined, even though both contain six numbers.
+:::
+
+:::warning[Common mistake]
+Thinking $AB=BA$. In Example 6 the two products are different. Keep the order exactly as
+written in the question.
+:::
+
+:::warning[Common mistake]
+Forgetting the reversed order in $(AB)^{T}=B^{T}A^{T}$. Transposing does not swap the matrices
+back into their original order.
+:::
+
+:::warning[Common mistake]
+Dropping a minus sign when expanding a determinant. Write the $+/-/+/\dots$ sign pattern above
+the minors before substituting numbers.
+:::
+
+:::warning[Common mistake]
+Transposing the cofactor matrix twice when finding the inverse. $\operatorname{adj}(A)$ is
+$C^{T}$, not $(C^{T})^{T}$.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Tutorial 0 is a common exam pattern: a few matrices are given, then you are asked to evaluate
+ sums, products, transposes, a symmetric/skew split, an orthogonality test and a determinant.
+ Write the order of each matrix before starting, show one dot product for a multiplication, and
+ state the transpose rule you use. For an inverse question, always show $|A|$ first — if it is
+ zero, the correct answer is "inverse does not exist".
+:::
+
+## Quick recap
+
+- $A\pm B$ needs equal orders; $AB$ needs columns of $A$ = rows of $B$.
+- $AB\ne BA$ in general.
+- $(A+B)^{T}=A^{T}+B^{T}$ and $(AB)^{T}=B^{T}A^{T}$.
+- $A=\frac{A+A^{T}}{2}+\frac{A-A^{T}}{2}$ for every square $A$.
+- Orthogonal means $A^{T}A=I$; check column lengths and dot products.
+- Expand a determinant along any row with alternating signs.
+- $A^{-1}=\frac{1}{|A|}\operatorname{adj}(A)$, and it exists only when $|A|\ne0$.
+
+## Practice questions
+
+<details>
+<summary>1. Can a $2\times3$ matrix be multiplied by a $2\times3$ matrix?</summary>
+
+No. The inner numbers must match: columns of the first (3) must equal rows of the second (2).
+The product is not defined.
+</details>
+
+<details>
+<summary>2. If $A$ is $2\times5$, what is the order of $A^{T}A$?</summary>
+
+$A^{T}$ is $5\times2$, so $A^{T}A$ is $5\times5$. The product is square, as it must be for an
+orthogonality test.
+</details>
+
+<details>
+<summary>3. What is $C_{23}$ for a $3\times3$ matrix $C$?</summary>
+
+Delete row 2 and column 3, take the determinant of what remains, then multiply by
+$(-1)^{2+3}=-1$.
+</details>
+
+<details>
+<summary>4. A student finds $|A|=0$ and writes $A^{-1}=\operatorname{adj}(A)$. What is wrong?</summary>
+
+Division by zero is impossible. When $|A|=0$ the matrix has no inverse; the adjugate still
+exists, but it cannot be divided by the determinant.
+</details>
+
+## Sources
+
+- Basic of Module 1 & Tutorial 0, Department of Mathematics, BVM (supplied PDF).
+- 105BS syllabus, Unit 1: Matrices.
+

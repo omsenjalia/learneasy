@@ -34,6 +34,16 @@ cycloid the circle rolls. In an involute the thread unwinds. In a spiral the poi
 from a centre while a line turns. Once you know the rule, the construction is just marking
 enough positions of the moving point.
 
+![A parabola plotted from a focus and a directrix](/img/engineering-graphics-and-design/02-engineering-curves/02-parabola-focus.svg)
+
+*Figure 1 — Every red point is the same distance from the focus $F$ as from the directrix line.
+Plot enough of those points and the parabola appears.*
+
+![A hyperbola with two foci and two straight asymptotes](/img/engineering-graphics-and-design/02-engineering-curves/03-hyperbola.svg)
+
+*Figure 2 — A hyperbola keeps the **difference** of its distances from the two foci constant.
+The dashed lines are asymptotes the curve approaches but never touches.*
+
 :::info[Definition]
 A **conic** is a curve made by cutting a cone with a plane. An ellipse, parabola and hyperbola
 are conics. A **cycloid** is the path of a point on a circle rolling along a straight line. An
@@ -100,6 +110,11 @@ Where it cuts the outer circle, draw a line parallel to the minor axis.
 
 **Check:** the curve must pass through $C$ and $D$ and stay inside the outer circle.
 
+![Concentric circle construction of an ellipse with a 100 mm major axis and 60 mm minor axis](/img/engineering-graphics-and-design/02-engineering-curves/01-ellipse-concentric.svg)
+
+*Figure 3 — Each dashed pair of lines meets at one red point on the ellipse. A horizontal line
+from the inner circle and a vertical line from the outer circle always meet on the curve.*
+
 ### Example 2 — Cycloid for a circle of radius 20 mm
 
 **Step 1.** Draw a circle of radius 20 mm with centre $C$. Mark the starting point $P$ at the
@@ -120,6 +135,11 @@ that arc at the same height as the matching division point on the rolling circle
 
 **Step 6.** Join the points smoothly. The arch ends at $A$, 125.7 mm from $P$.
 
+![A cycloid arch with the generating circle drawn in five rolled positions](/img/engineering-graphics-and-design/02-engineering-curves/04-cycloid.svg)
+
+*Figure 4 — The circle rolls from position 0 to position 12. Each red point is where the
+starting point of the circle has moved to at that instant.*
+
 <CurveAnim kind="cycloid" />
 
 ### Example 3 — Involute of a circle of radius 25 mm
@@ -138,6 +158,11 @@ up to the last division. Each distance is the length of thread that has unwound.
 **Step 5.** Join the marked points with a smooth curve starting at $P$.
 
 **Check:** the normal at any marked point is the tangent to the circle at the contact point.
+
+![An involute unwound from a circle of radius 25 mm, with tangent construction lines](/img/engineering-graphics-and-design/02-engineering-curves/05-involute.svg)
+
+*Figure 5 — The thin lines are the thread at different stages. Each red point is the end of the
+thread after that much has unwound.*
 
 <CurveAnim kind="involute" />
 
@@ -159,6 +184,11 @@ radius at radius $60-3\frac{1}{3}=56\frac{2}{3}$ mm.
 **Step 5.** Repeat for every radius. The last point lies at radius 20 mm on the starting line.
 
 **Step 6.** Join the points with a smooth spiral.
+
+![An Archimedean spiral with twelve equally spaced radial divisions](/img/engineering-graphics-and-design/02-engineering-curves/06-spiral.svg)
+
+*Figure 6 — Twelve equal angles and twelve equal drops in radius give twelve points. The radius
+falls from 60 mm to 20 mm in one turn.*
 
 <CurveAnim kind="spiral" />
 

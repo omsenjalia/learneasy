@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 316" width="432" height="316" role="img">
+<rect width="432" height="316" fill="#ffffff"/>
+<line x1="32.4" y1="158.2" x2="399.6" y2="158.2" stroke="#173b57" stroke-width="1.2"/>
+<polyline points="141.2,188.8 304.4,188.8 304.4,263.6 141.2,263.6 141.2,188.8" stroke="#c2415b" stroke-width="2.4" stroke-linejoin="round" fill="#f7e9ec"/>
+<line x1="141.2" y1="158.2" x2="304.4" y2="158.2" stroke="#173b57" stroke-width="3"/>
+<text x="209.2" y="229.6" font-family="Arial, sans-serif" font-size="11" fill="#173b57" text-anchor="middle" font-weight="normal">top view: true shape</text>
+<text x="209.2" y="144.6" font-family="Arial, sans-serif" font-size="11" fill="#2f6e5f" text-anchor="middle" font-weight="normal">front view: a line (edge view)</text>
+<line x1="141.2" y1="270.4" x2="141.2" y2="297.6" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="304.4" y1="270.4" x2="304.4" y2="297.6" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="141.2" y1="290.8" x2="304.4" y2="290.8" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 141.2 290.8 l 6 -3 v 6 z" fill="#2f6e5f"/>
+<path d="M 304.4 290.8 l -6 -3 v 6 z" fill="#2f6e5f"/>
+<text x="222.8" y="284.0" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="middle" font-weight="normal">48 mm × 22 mm</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 200" width="432" height="200" role="img">
+<rect width="432" height="200" fill="#ffffff"/>
+<line x1="46.0" y1="39.2" x2="148.0" y2="141.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="46.0" y1="39.2" x2="148.0" y2="39.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="46.0" y1="141.2" x2="148.0" y2="141.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="250.0" y1="39.2" x2="352.0" y2="141.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="250.0" y1="39.2" x2="352.0" y2="39.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="250.0" y1="141.2" x2="352.0" y2="141.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="49.4" y="127.6" font-family="Arial, sans-serif" font-size="30" fill="#173b57" text-anchor="start" font-weight="normal">A</text>
+<text x="253.4" y="127.6" font-family="Arial, sans-serif" font-size="30" fill="#173b57" text-anchor="start" font-weight="normal">7</text>
+<text x="46.0" y="165.0" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="start" font-weight="normal">45° guide</text>
+<text x="250.0" y="165.0" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="start" font-weight="normal">Cap height 8 mm, uniform slant</text>
+</svg>

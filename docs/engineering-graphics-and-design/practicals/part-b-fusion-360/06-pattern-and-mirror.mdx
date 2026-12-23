@@ -1,52 +1,139 @@
 ---
-title: "6. Pattern and mirror"
+title: "Practical 12: pattern and mirror"
 subject_code: 102ES
 unit: 0
-status: draft
+status: checked
 last_checked: "2026-12-22"
 sources:
-  - "102ES laboratory manual index (Part B: Fusion 360, item 6)"
-  - "102ES syllabus"
+  - "102ES syllabus, Engineering Graphics and Design"
+  - "102ES laboratory manual (structure only; text and figures are not copied)"
+  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
+  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
 ---
 
-## Aim
+## What you'll learn
 
-Practise pattern and mirror.
+- **Aim:** Repeat a feature with pattern and copy it across a plane with mirror.
+- How to lay out the work cleanly and show the construction, not just the answer.
+- Which errors a teacher looks for when checking this sheet.
 
-## Short theory
+**Syllabus reference:** 102ES practical work.
 
-To be written from the syllabus and N.D. Bhatt. Do not copy the lab manual text.
+## Why it matters
 
-## Step-by-step procedure
+Pattern and mirror save time and prevent small differences between copies that should be identical.
 
-Placeholder. Construction figures must be generated as SVG from real dimensions by a script,
-then checked against N.D. Bhatt before this page goes live. No figures have been generated yet.
+## Before you start
 
-## Expected output
+- Practical 9: a base solid with one finished feature.
+- Unit 5 theory: pattern and mirror.
 
-Placeholder.
+## The core idea
+
+A pattern repeats one feature in a row, a grid or a circle. A mirror creates the opposite half of a symmetric part. Both tools reuse work already done, so a change to the original feature updates every copy.
+
+## Step by step
+
+### 1. Make one feature first
+
+Create one 10 mm diameter hole and fully define its position. Every copy depends on this original feature.
+
+![Fully constrained sketch used as the source for a pattern](/img/engineering-graphics-and-design/05-3d-modelling/01-sketch-constraints.svg)
+
+*Figure 1 — Define the source feature once; the pattern only repeats it.*
+
+### 2. Create a rectangular pattern
+
+Set four copies at a 24 mm pitch along the plate. Preview to check that the first copy is the original hole and the others follow it.
+
+![Four equally spaced holes on a plate with a mirror plane](/img/engineering-graphics-and-design/practicals/05-pattern-mirror.svg)
+
+*Figure 2 — Equal pitch gives evenly spaced copies; the original hole is one of the four.*
+
+### 3. Mirror across a plane
+
+Select the pattern and a centre plane. The software creates the opposite set of features. Keep only one half symmetrical if the part is not symmetric overall.
+
+![Mirror plane through the centre of a patterned plate](/img/engineering-graphics-and-design/practicals/05-pattern-mirror.svg)
+
+*Figure 3 — A mirror copies geometry across a plane instead of repeating it at a pitch.*
+
+### 4. Check and name
+
+Count the copies in the model, check there are no collisions and rename the features 'Hole pattern 4 × 24' and 'Mirror left'.
+
+## Worked examples
+
+### Example 1 — Pattern four 10 mm holes at 24 mm pitch
+
+**Step 1.** Create one 10 mm hole and locate its centre from the plate edge.
+
+**Step 2.** Start the rectangular pattern and select that hole.
+
+**Step 3.** Set the count to four and the pitch to 24 mm.
+
+**Step 4.** Preview the four holes and accept the feature.
+
+**Step 5.** Edit the original hole to 12 mm and watch all four copies update.
+
+## See it
+
+A plate with four evenly spaced holes, a named pattern feature and an optional mirrored half.
 
 ## Common mistakes
 
 :::warning[Common mistake]
-Placeholder.
+Patterning before the original feature is correct.
 :::
 
-## Likely viva questions
+:::warning[Common mistake]
+Using spacing instead of pitch, or counting the original twice.
+:::
+
+:::warning[Common mistake]
+Mirroring a feature that should appear only on one side.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
+:::
+
+## Quick recap
+
+- Pattern repeats at a pitch.
+- Mirror copies across a plane.
+- Copies update when the source feature changes.
+
+## Practice questions
+
+Likely viva questions for this practical.
 
 <details>
-<summary>Question 1</summary>
+<summary>1. What is pitch in a pattern?</summary>
 
-Answer to be written.
+The centre-to-centre distance between neighbouring copies.
+
 </details>
 
 <details>
-<summary>Question 2</summary>
+<summary>2. Does a mirror create independent holes?</summary>
 
-Answer to be written.
+No. The copies are linked to the source feature and update with it.
+
+</details>
+
+<details>
+<summary>3. When would you use a circular pattern?</summary>
+
+When copies must sit around an axis, as on a flange.
+
 </details>
 
 ## Sources
 
-- 102ES laboratory manual (structure only; text and figures are not copied).
-- N.D. Bhatt, Engineering Drawing.
+- 102ES syllabus (BVM), Engineering Graphics and Design.
+- 102ES laboratory manual — exercise order used as a structure guide only.
+- N.D. Bhatt, Engineering Drawing, Charotar — construction rules checked against this text.
+- Figures generated from millimetre dimensions by scripts/generate-egd-figures.py.

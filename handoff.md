@@ -2,6 +2,30 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Latest update — 22 December 2026 (second session)
+
+- **Maths:** `ref/maths/tutorial/Basic of Module 1 & Tutorial 0.pdf` was converted into
+  `docs/mathematics-ii/01-matrices/02-matrix-operations-determinants-and-inverse.mdx`. All 14
+  worked examples are numbered step by step, including every part of Tutorial 0. The locked
+  Maths checker passes.
+- **EGD:** added `scripts/generate-egd-figures.py`. It now generates 32 SVG figures from
+  explicit millimetre dimensions into `static/img/engineering-graphics-and-design/`. All six
+  theory units embed several figures with alt text and captions. The thirteen practical pages
+  were replaced with complete checked pages by `scripts/write-egd-practicals.py` (aim, theory,
+  steps with figures, worked example, output, mistakes, three viva answers each).
+- **Translations:** the owner approved translating all live topics. `scripts/generate-translations.py`
+  produces Hindi and Gujarati drafts for all checked English pages. Formulae, code, Mermaid,
+  components and image paths are protected from translation. Every translated file is marked
+  `translation_status: ai-draft` and needs proofreading before it becomes `checked`.
+- Mobile-first check: Playwright at 360 px confirmed no page-level horizontal scroll on the new
+  maths topic, EGD curves and an EGD practical. `.katex-display` and `.markdown table` already
+  scroll inside their own boxes, so long formulae never widen the page. Keep new maths this way.
+- Remaining maths (rank, eigenvalues, diagonalisation, Cayley-Hamilton), English Units 1–5 and
+  all eight Web Technology units still need source notes. Do not invent content.
+- The temporary demo topic and six component demos are still present; remove them only on the
+  owner's instruction. Cloudflare automatic deploys and the owner's phone check are still open.
+
+
 **Repo:** https://github.com/omsenjalia/learneasy (private)
 **Local path:** `C:\Users\Om Senjalia\Desktop\learneasy`
 **Branch:** `main` — working copy clean, all work pushed

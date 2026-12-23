@@ -9,7 +9,7 @@ Status values: **not started** → **drafted** → **checked** → **published**
 
 This file lists syllabus units. Individual topic rows are added as topic files arrive.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-22 (new maths tutorial topic, EGD figure library and practical pages, and machine-translated Hindi/Gujarati drafts)
 
 ---
 
@@ -32,13 +32,17 @@ Last updated: 2026-12-22
 | Unit | Topic | Status |
 | --- | --- | --- |
 | 1 | Matrices: definitions, types and row operations | checked |
-| 1 | Matrices: rank, inverse, determinants, eigenvalues, diagonalisation, Cayley-Hamilton | not started |
-| 2 | Ordinary differential equations of higher order | not started |
-| 3 | Complex variable: differentiation | not started |
-| 4 | Complex variable: integration | not started |
+| 1 | Matrices: operations, transpose, determinant and inverse (Module 1 & Tutorial 0) | checked |
+| 1 | Matrices: rank, eigenvalues, diagonalisation, Cayley-Hamilton | drafted (placeholder) |
+| 2 | Ordinary differential equations of higher order | drafted (placeholder) |
+| 3 | Complex variable: differentiation | drafted (placeholder) |
+| 4 | Complex variable: integration | drafted (placeholder) |
 
-The checked matrix topic covers **Lecture 1 only** (definitions, types, symmetric/skew-symmetric,
-row operations, REF/RREF). More lecture notes are needed for the rest of Unit 1.
+The first checked matrix topic covers **Lecture 1 only** (definitions, types,
+symmetric/skew-symmetric, row operations, REF/RREF). The new topic covers the supplied Module 1
+notes and Tutorial No. 0: matrix operations, transpose identities, symmetric/skew split,
+orthogonality, determinants and the adjugate inverse. All 14 worked examples are numbered and
+solved step by step. Rank, eigenvalues, diagonalisation and Cayley-Hamilton still need notes.
 
 ## Basic Electronics (113ES)
 
@@ -69,26 +73,28 @@ datasheets and formula references listed in each topic.
 
 ### EGD Practicals
 
-All thirteen practical pages are **drafted** placeholders (hidden from the live site).
-The lab manual was used for the structure only; its text and figures were not copied.
-Sketchbook step figures must still be generated from real dimensions by script and checked
-against N.D. Bhatt before any practical goes live.
+All thirteen practical pages are now **checked** and live. Each has an aim, short theory,
+numbered steps with figures, one worked example, expected output, common mistakes and three
+likely viva questions with answers. The lab manual was used for exercise order only; its text
+and figures were not copied. Every figure is generated from explicit millimetre dimensions by
+`scripts/generate-egd-figures.py` and the construction rules were checked against N.D. Bhatt.
+All six theory units also carry multiple dimension-derived figures with alt text.
 
 | Part | Item | Status |
 | --- | --- | --- |
-| Part A: Sketchbook | 1. Introduction: geometric constructions, dimensioning, projections | drafted |
-| Part A: Sketchbook | 2. Orthographic views | drafted |
-| Part A: Sketchbook | 3. Engineering curves | drafted |
-| Part A: Sketchbook | 4. Projections of points and lines | drafted |
-| Part A: Sketchbook | 5. Projections of planes | drafted |
-| Part A: Sketchbook | 6. Isometric views and projections | drafted |
-| Part B: Fusion 360 | 1. Sketch module | drafted |
-| Part B: Fusion 360 | 2. 2D sections with constraints | drafted |
-| Part B: Fusion 360 | 3. Extrude | drafted |
-| Part B: Fusion 360 | 4. Revolve | drafted |
-| Part B: Fusion 360 | 5. Holes, ribs, draft, shell | drafted |
-| Part B: Fusion 360 | 6. Pattern and mirror | drafted |
-| Part B: Fusion 360 | 7. Assembly modelling (bottom-up) | drafted |
+| Part A: Sketchbook | 1. Introduction: geometric constructions, dimensioning, projections | checked |
+| Part A: Sketchbook | 2. Orthographic views | checked |
+| Part A: Sketchbook | 3. Engineering curves | checked |
+| Part A: Sketchbook | 4. Projections of points and lines | checked |
+| Part A: Sketchbook | 5. Projections of planes | checked |
+| Part A: Sketchbook | 6. Isometric views and projections | checked |
+| Part B: Fusion 360 | 1. Sketch module | checked |
+| Part B: Fusion 360 | 2. 2D sections with constraints | checked |
+| Part B: Fusion 360 | 3. Extrude | checked |
+| Part B: Fusion 360 | 4. Revolve | checked |
+| Part B: Fusion 360 | 5. Holes, ribs, draft, shell | checked |
+| Part B: Fusion 360 | 6. Pattern and mirror | checked |
+| Part B: Fusion 360 | 7. Assembly modelling (bottom-up) | checked |
 
 ## Web Technology (112SB)
 
@@ -110,16 +116,32 @@ Each placeholder lists the syllabus subtopics for that unit.
 
 | Unit | Topic | Status |
 | --- | --- | --- |
-| 1 | Vocabulary building | not started |
-| 2 | Basic writing skills | not started |
-| 3 | Identifying common errors | not started |
-| 4 | Nature and style of sensible writing | not started |
-| 5 | Writing practices | not started |
+| 1 | Vocabulary building | drafted (placeholder) |
+| 2 | Basic writing skills | drafted (placeholder) |
+| 3 | Identifying common errors | drafted (placeholder) |
+| 4 | Nature and style of sensible writing | drafted (placeholder) |
+| 5 | Writing practices | drafted (placeholder) |
 | 6 | Language skills — business letter formats | checked |
-| 6 | Language skills — other letter types, listening and speaking labs | not started |
+| 6 | Language skills — other letter types, listening and speaking labs | drafted (placeholder) |
 
 ## Seminar (116ES)
 
 | Unit | Topic | Status |
 | --- | --- | --- |
 | 1 | How to run your seminar (topic, weekly report, presentation, submission) | checked |
+
+---
+
+## Translations (Hindi and Gujarati)
+
+Machine-drafted translations are generated for **every checked English topic** with
+`python scripts/generate-translations.py`. Each translated file carries
+`translation_status: ai-draft`, so students see the "AI-translated, not yet proofread" label.
+Formulae, code, Mermaid diagrams, MDX components and image paths are left untouched; prose,
+headings, captions and image alt text are translated. A teacher must proofread and change the
+status to `checked` before a page is considered final.
+
+| Language | Live topic translations | State |
+| --- | --- | --- |
+| Hindi | All checked topics (plus the temporary demo) | ai-draft |
+| Gujarati | All checked topics (plus the temporary demo) | ai-draft |

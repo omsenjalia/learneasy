@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 423 252" width="423" height="252" role="img">
+<rect width="423" height="252" fill="#ffffff"/>
+<polyline points="65.2,50.0 293.2,50.0 293.2,164.0 65.2,164.0 65.2,50.0" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<line x1="65.2" y1="186.8" x2="65.2" y2="217.2" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="293.2" y1="186.8" x2="293.2" y2="217.2" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="65.2" y1="209.6" x2="293.2" y2="209.6" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 65.2 209.6 l 6 -3 v 6 z" fill="#2f6e5f"/>
+<path d="M 293.2 209.6 l -6 -3 v 6 z" fill="#2f6e5f"/>
+<text x="179.2" y="202.0" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="middle" font-weight="normal">60 mm</text>
+<line x1="23.4" y1="50.0" x2="42.4" y2="50.0" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="23.4" y1="164.0" x2="42.4" y2="164.0" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="34.8" y1="50.0" x2="34.8" y2="164.0" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 34.8 50.0 l -3 6 h 6 z" fill="#2f6e5f"/>
+<path d="M 34.8 164.0 l -3 -6 h 6 z" fill="#2f6e5f"/>
+<text x="42.4" y="107.0" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="start" font-weight="normal">30 mm</text>
+<text x="183.0" y="114.6" font-family="Arial, sans-serif" font-size="12" fill="#173b57" text-anchor="middle" font-weight="normal">60 × 30 mm</text>
+</svg>

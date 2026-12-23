@@ -1,52 +1,139 @@
 ---
-title: "2. 2D sections with constraints"
+title: "Practical 8: 2D sections with constraints"
 subject_code: 102ES
 unit: 0
-status: draft
+status: checked
 last_checked: "2026-12-22"
 sources:
-  - "102ES laboratory manual index (Part B: Fusion 360, item 2)"
-  - "102ES syllabus"
+  - "102ES syllabus, Engineering Graphics and Design"
+  - "102ES laboratory manual (structure only; text and figures are not copied)"
+  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
+  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
 ---
 
-## Aim
+## What you'll learn
 
-Practise 2d sections with constraints.
+- **Aim:** Draw a section profile and fully constrain it before making a feature.
+- How to lay out the work cleanly and show the construction, not just the answer.
+- Which errors a teacher looks for when checking this sheet.
 
-## Short theory
+**Syllabus reference:** 102ES practical work.
 
-To be written from the syllabus and N.D. Bhatt. Do not copy the lab manual text.
+## Why it matters
 
-## Step-by-step procedure
+A well-constrained section can be extruded, mirrored or changed later without breaking the part.
 
-Placeholder. Construction figures must be generated as SVG from real dimensions by a script,
-then checked against N.D. Bhatt before this page goes live. No figures have been generated yet.
+## Before you start
 
-## Expected output
+- Practical 7: creating a sketch on a datum plane.
+- Unit 1 theory: dimension lines and closed outlines.
 
-Placeholder.
+## The core idea
+
+A section profile is a closed 2D outline used by extrude or revolve. Geometric constraints such as horizontal, vertical, parallel and coincident fix the shape's relationships. Dimensions then fix the size. The order matters: shape first, size second.
+
+## Step by step
+
+### 1. Sketch the section outline
+
+Draw the stepped profile with a light rough shape. Do not worry about exact size yet.
+
+![A 72 by 44 mm constrained section profile](/img/engineering-graphics-and-design/practicals/03-constrained-section.svg)
+
+*Figure 1 — The section has a step; every corner must join before constraints are applied.*
+
+### 2. Add geometric constraints
+
+Make the outer edges horizontal or vertical and join coincident endpoints. Add parallel constraints where two edges must stay parallel.
+
+![Fully constrained rectangle showing dimension and geometric constraint marks](/img/engineering-graphics-and-design/05-3d-modelling/01-sketch-constraints.svg)
+
+*Figure 2 — Constraints keep the shape square even when a dimension is edited later.*
+
+### 3. Add dimensions
+
+Set the overall width to 72 mm and height to 44 mm, then dimension the step from one corner. Avoid redundant dimensions.
+
+![Constrained section carrying its width and height dimensions](/img/engineering-graphics-and-design/practicals/03-constrained-section.svg)
+
+*Figure 3 — One dimension per feature keeps the sketch easy to edit.*
+
+### 4. Check the profile
+
+Use the profile check tool if available, finish the sketch and note the fully constrained status in your record.
+
+## Worked examples
+
+### Example 1 — Constrain a stepped 72 by 44 mm section
+
+**Step 1.** Draw the outer rectangle and the step line.
+
+**Step 2.** Apply horizontal and vertical constraints to every straight edge.
+
+**Step 3.** Apply coincident constraints at each meeting corner.
+
+**Step 4.** Dimension the outside 72 mm by 44 mm and the step's position.
+
+**Step 5.** Confirm the sketch reports fully constrained with no over-constraint warning.
+
+## See it
+
+A recorded section profile with all constraints visible, no open endpoints and no redundant dimension warnings.
 
 ## Common mistakes
 
 :::warning[Common mistake]
-Placeholder.
+Dimensioning a length twice and creating a conflict.
 :::
 
-## Likely viva questions
+:::warning[Common mistake]
+Leaving a step endpoint floating near a line instead of on it.
+:::
+
+:::warning[Common mistake]
+Trying to extrude before finishing the sketch.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
+:::
+
+## Quick recap
+
+- Shape constraints first, then dimensions.
+- Coincident endpoints close a profile.
+- A fully constrained sketch is safe to reuse.
+
+## Practice questions
+
+Likely viva questions for this practical.
 
 <details>
-<summary>Question 1</summary>
+<summary>1. Which constraints fix direction?</summary>
 
-Answer to be written.
+Horizontal and vertical constraints.
+
 </details>
 
 <details>
-<summary>Question 2</summary>
+<summary>2. Which constraint joins two endpoints?</summary>
 
-Answer to be written.
+Coincident.
+
+</details>
+
+<details>
+<summary>3. Why add shape constraints before dimensions?</summary>
+
+They define relationships first, so the dimensions only need to set sizes.
+
 </details>
 
 ## Sources
 
-- 102ES laboratory manual (structure only; text and figures are not copied).
-- N.D. Bhatt, Engineering Drawing.
+- 102ES syllabus (BVM), Engineering Graphics and Design.
+- 102ES laboratory manual — exercise order used as a structure guide only.
+- N.D. Bhatt, Engineering Drawing, Charotar — construction rules checked against this text.
+- Figures generated from millimetre dimensions by scripts/generate-egd-figures.py.

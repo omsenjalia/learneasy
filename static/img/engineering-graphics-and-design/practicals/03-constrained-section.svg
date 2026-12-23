@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 294" width="420" height="294" role="img">
+<rect width="420" height="294" fill="#ffffff"/>
+<polyline points="78.0,51.6 315.6,51.6 315.6,196.8 78.0,196.8 78.0,51.6" stroke="#c2415b" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<line x1="137.4" y1="51.6" x2="137.4" y2="196.8" stroke="#173b57" stroke-width="1.2"/>
+<line x1="137.4" y1="104.4" x2="315.6" y2="104.4" stroke="#173b57" stroke-width="1.2"/>
+<line x1="78.0" y1="206.7" x2="78.0" y2="233.1" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="315.6" y1="206.7" x2="315.6" y2="233.1" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="78.0" y1="226.5" x2="315.6" y2="226.5" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 78.0 226.5 l 6 -3 v 6 z" fill="#2f6e5f"/>
+<path d="M 315.6 226.5 l -6 -3 v 6 z" fill="#2f6e5f"/>
+<text x="196.8" y="219.9" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="middle" font-weight="normal">72 mm</text>
+<line x1="41.7" y1="51.6" x2="58.2" y2="51.6" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="41.7" y1="196.8" x2="58.2" y2="196.8" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="51.6" y1="51.6" x2="51.6" y2="196.8" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 51.6 51.6 l -3 6 h 6 z" fill="#2f6e5f"/>
+<path d="M 51.6 196.8 l -3 -6 h 6 z" fill="#2f6e5f"/>
+<text x="58.2" y="124.2" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="start" font-weight="normal">44 mm</text>
+<text x="91.2" y="97.8" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="start" font-weight="normal">H</text>
+<text x="144.0" y="91.2" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="start" font-weight="normal">V</text>
+<text x="31.8" y="28.5" font-family="Arial, sans-serif" font-size="10" fill="#c2415b" text-anchor="start" font-weight="normal">Horizontal and vertical constraints keep the section square</text>
+</svg>

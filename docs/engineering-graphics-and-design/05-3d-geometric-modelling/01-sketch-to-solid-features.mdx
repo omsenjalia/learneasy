@@ -51,6 +51,11 @@ from, the model.
 4. Use **extrude** to give the outline a thickness. Extrusion pushes the outline straight
    along the plane's normal direction.
 
+![A fully constrained 70 by 42 mm rectangle drawn as a closed sketch](/img/engineering-graphics-and-design/05-3d-modelling/01-sketch-constraints.svg)
+
+*Figure 1 — A closed outline with dimensions and geometric constraints is ready to become a
+solid. If a corner is not joined, extrusion will fail.*
+
 ### 2. Choose the right modelling command
 
 | Command | What it does | Typical use |
@@ -68,6 +73,11 @@ from, the model.
 - **Chamfer** replaces an edge with a flat slope.
 - **Draft** slopes a face slightly so a casting can leave its mould.
 - **Shell** hollows a solid by keeping chosen faces and removing thickness from the rest.
+
+![A sharp edge compared with a 6 mm chamfer and an 8 mm fillet](/img/engineering-graphics-and-design/05-3d-modelling/04-fillet-chamfer.svg)
+
+*Figure 2 — A chamfer cuts a flat slope; a fillet rolls the corner into a curve. Both replace
+one sharp edge, so add them after the main shape is finished.*
 
 ### 4. Edit with pattern and mirror
 
@@ -107,6 +117,11 @@ base.
 **Step 6.** Check the three views: the front view shows an L shape, the top view shows a
 60 × 40 rectangle, and the side view shows the 45 mm height.
 
+![A rectangular 2D profile extruded into a 20 mm deep solid](/img/engineering-graphics-and-design/05-3d-modelling/02-extrude.svg)
+
+*Figure 3 — Extrusion gives every point of the closed profile the same straight movement. The
+resulting solid has flat parallel faces.*
+
 ### Example 2 — A cylinder by revolve
 
 **Task:** Make a solid cylinder of radius 20 mm and length 50 mm.
@@ -121,6 +136,11 @@ the finished cylinder has diameter 40 mm.
 **Step 4.** Check that the revolve did not leave a hole at the centre: the rectangle touched
 the axis, so the solid is filled.
 
+![A rectangle revolving about an axis to make a solid cylinder](/img/engineering-graphics-and-design/05-3d-modelling/03-revolve.svg)
+
+*Figure 4 — The distance from the axis becomes the radius. A 20 mm offset produces a 40 mm
+diameter cylinder.*
+
 ### Example 3 — Hollow the bracket with shell
 
 **Step 1.** Start from the bracket in Example 1.
@@ -132,6 +152,11 @@ wall.
 the faces that were not kept.
 
 **Step 4.** Check that the wall thickness is uniform and that no face was removed by mistake.
+
+![A hollowed bracket with a stiffening rib inside it](/img/engineering-graphics-and-design/05-3d-modelling/05-shell-rib.svg)
+
+*Figure 5 — Shell removes material from inside the kept outer faces. A rib adds a thin wall
+back where extra strength is needed.*
 
 ## See it
 

@@ -21,6 +21,9 @@ database. It is a static site, built with Docusaurus 3, and hosted for free on C
 | `src/` | Site code: home page, roadmap page, theme, reusable components, CSS. |
 | `plugins/topics/` | Reads topic front matter at build time for the home page and roadmap. |
 | `scripts/check-content.mjs` | Content checker. Fails if a published topic is incomplete. |
+| `scripts/generate-egd-figures.py` | Regenerates all Engineering Graphics SVG figures from explicit millimetre dimensions. |
+| `scripts/write-egd-practicals.py` | Regenerates the thirteen EGD practical pages from reviewed source text. |
+| `scripts/generate-translations.py` | Generates Hindi and Gujarati drafts from checked English topics. |
 | `static/` | Images, logo, favicon. |
 | `docusaurus.config.ts` | Main site settings. |
 | `sidebars.ts` | Sidebar is generated from the `docs/` folders. |
@@ -181,7 +184,9 @@ Subtract 3, then divide by 2. Answer: x = 4.
 ```
 
 **Images** — put files in `static/img/<subject-slug>/<topic-slug>/` and always write alt text:
-`![What the picture shows](/img/.../figure.svg)`.
+`![What the picture shows](/img/.../figure.svg)`. Engineering Graphics figures are generated,
+not hand-drawn: run `python scripts/generate-egd-figures.py` after changing a dimension in that
+script. The EGD practical pages come from `python scripts/write-egd-practicals.py`.
 
 ### 5. Run the checker and build
 
@@ -207,6 +212,9 @@ Then update `CONTENT_STATUS.md` and commit.
 - Menus and buttons are translated in `i18n/<locale>/code.json`,
   `i18n/<locale>/docusaurus-theme-classic/` and
   `i18n/<locale>/docusaurus-plugin-content-docs/current.json`.
+- Topic translations are drafts. Run `python scripts/generate-translations.py` after English
+  topics change. Every generated page has `translation_status: ai-draft` and must be proofread
+  before its status is changed to `checked`.
 
 ---
 

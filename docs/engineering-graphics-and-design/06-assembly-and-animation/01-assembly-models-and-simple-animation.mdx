@@ -35,6 +35,11 @@ In a **bottom-up** assembly, you make each part first and then bring the finishe
 file. You then join them with constraints. A constraint removes unwanted movement but leaves the
 movement the mechanism needs.
 
+![An exploded assembly showing a bracket, pin and washer in their assembly order](/img/engineering-graphics-and-design/06-assembly/01-exploded-assembly.svg)
+
+*Figure 1 — An exploded view separates the parts along the assembly axis. It is the fastest way
+to show which part goes where.*
+
 :::info[Definition]
 A **joint** is a constraint between two parts. A revolute joint allows rotation about one axis;
 a slider joint allows movement along one line; a fixed joint allows no relative movement.
@@ -56,6 +61,11 @@ a slider joint allows movement along one line; a fixed joint allows no relative 
 4. Repeat until every part is placed.
 5. Check for collisions: parts must not pass through each other.
 
+![Two examples of mates: coincident faces and concentric axes](/img/engineering-graphics-and-design/06-assembly/02-mates.svg)
+
+*Figure 2 — A mate lines up geometry. Coincident faces touch; concentric axes share one centre
+line. Each mate removes one unwanted movement.*
+
 ### 3. Choose the right joint
 
 | Joint | What it allows | Example |
@@ -73,6 +83,11 @@ a slider joint allows movement along one line; a fixed joint allows no relative 
 3. Set a short duration, long enough for the eye to follow.
 4. Preview the motion and check that stationary parts stay still.
 5. Render the result if a presentation image or video is required.
+
+![Four animation keyframes showing a part separating over three seconds](/img/engineering-graphics-and-design/06-assembly/03-animation-keyframes.svg)
+
+*Figure 3 — Keyframes record where the moving part is at chosen times. The computer fills in the
+movement between them.*
 
 :::tip[Shortcut]
 An exploded view is the simplest animation. Move each part along one axis away from the

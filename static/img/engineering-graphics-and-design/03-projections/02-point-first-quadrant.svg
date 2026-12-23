@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 350" width="398" height="350" role="img">
+<rect width="398" height="350" fill="#ffffff"/>
+<line x1="32.4" y1="161.6" x2="365.6" y2="161.6" stroke="#173b57" stroke-width="1.2"/>
+<line x1="236.4" y1="52.8" x2="236.4" y2="277.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="236.4" cy="93.6" rx="4.08" ry="4.08" fill="#173b57"/>
+<circle cx="236.4" cy="229.6" rx="4.08" ry="4.08" fill="#173b57"/>
+<text x="246.6" y="90.2" font-family="Arial, sans-serif" font-size="12" fill="#173b57" text-anchor="start" font-weight="normal">a′  front view</text>
+<text x="246.6" y="233.0" font-family="Arial, sans-serif" font-size="12" fill="#173b57" text-anchor="start" font-weight="normal">a   top view</text>
+<line x1="185.4" y1="161.6" x2="202.4" y2="161.6" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="185.4" y1="93.6" x2="202.4" y2="93.6" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="195.6" y1="161.6" x2="195.6" y2="93.6" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 195.6 161.6 l -3 6 h 6 z" fill="#2f6e5f"/>
+<path d="M 195.6 93.6 l -3 -6 h 6 z" fill="#2f6e5f"/>
+<text x="202.4" y="127.6" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="start" font-weight="normal">30 mm above HP</text>
+<line x1="301.0" y1="161.6" x2="318.0" y2="161.6" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="301.0" y1="229.6" x2="318.0" y2="229.6" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="311.2" y1="161.6" x2="311.2" y2="229.6" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 311.2 161.6 l -3 6 h 6 z" fill="#2f6e5f"/>
+<path d="M 311.2 229.6 l -3 -6 h 6 z" fill="#2f6e5f"/>
+<text x="318.0" y="195.6" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="start" font-weight="normal">20 mm in front of VP</text>
+<text x="39.2" y="39.2" font-family="Arial, sans-serif" font-size="11" fill="#c2415b" text-anchor="start" font-weight="normal">Point is above HP and in front of VP → first quadrant</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 309" width="432" height="309" role="img">
+<rect width="432" height="309" fill="#ffffff"/>
+<polyline points="141.2,222.8 344.37,340.1 344.37,187.1 141.2,69.8 141.2,222.8" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<polyline points="158.87,212.6 326.7,309.5 326.7,197.3 158.87,100.4 158.87,212.6" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="229.53,253.4 229.53,141.2 256.03,156.5 256.03,268.7 229.53,253.4" stroke="#c2415b" stroke-width="2.4" stroke-linejoin="round" fill="#e8f1f5"/>
+<text x="32.4" y="39.2" font-family="Arial, sans-serif" font-size="10" fill="#c2415b" text-anchor="start" font-weight="normal">Shell 4 mm makes the bracket hollow; a 6 mm rib stiffens it</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 453 307" width="453" height="307" role="img">
+<rect width="453" height="307" fill="#ffffff"/>
+<polyline points="130.8,210.0 302.27,309.0 302.27,180.3 130.8,81.3 130.8,210.0" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<polyline points="130.8,210.0 45.06,259.5" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="302.27,309.0 216.54,358.5" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="302.27,180.3 216.54,229.8" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="130.8,81.3 45.06,130.8" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="45.06,259.5 216.54,358.5 216.54,229.8 45.06,130.8 45.06,259.5" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+<line x1="58.2" y1="216.6" x2="58.2" y2="111.0" stroke="#2f6e5f" stroke-width="1"/>
+<text x="45.0" y="163.8" font-family="Arial, sans-serif" font-size="11" fill="#2f6e5f" text-anchor="middle" font-weight="normal">20 mm</text>
+<text x="31.8" y="38.4" font-family="Arial, sans-serif" font-size="11" fill="#c2415b" text-anchor="start" font-weight="normal">A closed 2D profile becomes a solid when it is extruded 20 mm</text>
+</svg>

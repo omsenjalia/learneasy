@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 290" width="444" height="290" role="img">
+<rect width="444" height="290" fill="#ffffff"/>
+<polyline points="89.0,54.0 334.0,54.0 334.0,201.0 89.0,201.0 89.0,54.0" stroke="#c2415b" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
+<circle cx="89.0" cy="54.0" rx="3.85" ry="3.85" fill="#173b57"/>
+<circle cx="334.0" cy="54.0" rx="3.85" ry="3.85" fill="#173b57"/>
+<circle cx="334.0" cy="201.0" rx="3.85" ry="3.85" fill="#173b57"/>
+<circle cx="89.0" cy="201.0" rx="3.85" ry="3.85" fill="#173b57"/>
+<text x="211.5" y="127.5" font-family="Arial, sans-serif" font-size="12" fill="#173b57" text-anchor="middle" font-weight="normal">fully constrained</text>
+<line x1="89.0" y1="215.0" x2="89.0" y2="243.0" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="334.0" y1="215.0" x2="334.0" y2="243.0" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="89.0" y1="236.0" x2="334.0" y2="236.0" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 89.0 236.0 l 6 -3 v 6 z" fill="#2f6e5f"/>
+<path d="M 334.0 236.0 l -6 -3 v 6 z" fill="#2f6e5f"/>
+<text x="211.5" y="229.0" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="middle" font-weight="normal">70 mm</text>
+<line x1="50.5" y1="54.0" x2="68.0" y2="54.0" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="50.5" y1="201.0" x2="68.0" y2="201.0" stroke="#2f6e5f" stroke-width="1"/>
+<line x1="61.0" y1="54.0" x2="61.0" y2="201.0" stroke="#2f6e5f" stroke-width="1"/>
+<path d="M 61.0 54.0 l -3 6 h 6 z" fill="#2f6e5f"/>
+<path d="M 61.0 201.0 l -3 -6 h 6 z" fill="#2f6e5f"/>
+<text x="68.0" y="127.5" font-family="Arial, sans-serif" font-size="12" fill="#2f6e5f" text-anchor="start" font-weight="normal">42 mm</text>
+<text x="33.0" y="33.0" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="start" font-weight="normal">green/blue constraint marks: horizontal, vertical, coincident, dimensions</text>
+</svg>

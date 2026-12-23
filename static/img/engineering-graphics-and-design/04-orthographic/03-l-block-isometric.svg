@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 404" width="398" height="404" role="img">
+<rect width="398" height="404" fill="#ffffff"/>
+<polyline points="182.0,216.0 78.35,275.84" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="370.45,324.8 266.8,384.64" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="370.45,188.8 266.8,248.64" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="252.67,120.8 149.02,180.64" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="252.67,12.0 149.02,71.84" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="182.0,-28.8 78.35,31.04" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+<polyline points="182.0,216.0 370.45,324.8 370.45,188.8 252.67,120.8 252.67,12.0 182.0,-28.8 182.0,216.0" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
+<polyline points="78.35,275.84 266.8,384.64 266.8,248.64 149.02,180.64 149.02,71.84 78.35,31.04 78.35,275.84" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+<text x="32.4" y="372.4" font-family="Arial, sans-serif" font-size="11" fill="#2f6e5f" text-anchor="start" font-weight="normal">L profile: 40 wide, 45 tall, 22 deep (mm)</text>
+</svg>

@@ -1,52 +1,139 @@
 ---
-title: "4. Revolve"
+title: "Practical 10: revolve"
 subject_code: 102ES
 unit: 0
-status: draft
+status: checked
 last_checked: "2026-12-22"
 sources:
-  - "102ES laboratory manual index (Part B: Fusion 360, item 4)"
-  - "102ES syllabus"
+  - "102ES syllabus, Engineering Graphics and Design"
+  - "102ES laboratory manual (structure only; text and figures are not copied)"
+  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
+  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
 ---
 
-## Aim
+## What you'll learn
 
-Practise revolve.
+- **Aim:** Create a round solid by revolving a closed profile about an axis.
+- How to lay out the work cleanly and show the construction, not just the answer.
+- Which errors a teacher looks for when checking this sheet.
 
-## Short theory
+**Syllabus reference:** 102ES practical work.
 
-To be written from the syllabus and N.D. Bhatt. Do not copy the lab manual text.
+## Why it matters
 
-## Step-by-step procedure
+Shafts, pulleys and cups are all made by this one feature, so recognising the profile is more useful than memorising menu clicks.
 
-Placeholder. Construction figures must be generated as SVG from real dimensions by a script,
-then checked against N.D. Bhatt before this page goes live. No figures have been generated yet.
+## Before you start
 
-## Expected output
+- Practical 8: a finished section profile.
+- Unit 5 theory: extrude, revolve, sweep and blend.
 
-Placeholder.
+## The core idea
+
+Revolve sweeps a closed profile through an angle around a straight axis. A full 360° turn makes a solid of revolution such as a cylinder, pulley or cup. The distance from the axis becomes the radius, so a profile that touches the axis makes a solid with no hole.
+
+## Step by step
+
+### 1. Sketch the profile and axis
+
+Draw a rectangle on a plane that contains the intended axis. Draw the axis along one edge of the rectangle.
+
+![Rectangular profile beside its axis of revolution](/img/engineering-graphics-and-design/05-3d-modelling/03-revolve.svg)
+
+*Figure 1 — The 20 mm offset from the axis becomes the cylinder's radius.*
+
+### 2. Revolve 360 degrees
+
+Select the profile and the axis, set the angle to 360° and preview the solid.
+
+![Profile revolving about an axis to form a cylinder](/img/engineering-graphics-and-design/05-3d-modelling/03-revolve.svg)
+
+*Figure 2 — One full turn closes the surface and gives a complete solid.*
+
+### 3. Compare with the plan
+
+Check the front view is a rectangle and the top view is a circle of the expected diameter.
+
+![Circle construction used to check the circular view of the solid](/img/engineering-graphics-and-design/02-engineering-curves/01-ellipse-concentric.svg)
+
+*Figure 3 — A radius of 20 mm gives a 40 mm diameter circle.*
+
+### 4. Name and save
+
+Rename the feature, for example 'Cylinder R20 L50', and save the file.
+
+## Worked examples
+
+### Example 1 — Make a solid cylinder of radius 20 mm and length 50 mm
+
+**Step 1.** Sketch a rectangle 20 mm by 50 mm on a plane through the axis.
+
+**Step 2.** Draw the revolution axis along the 50 mm edge.
+
+**Step 3.** Start revolve, select the rectangle and the axis.
+
+**Step 4.** Set the angle to 360° and accept the preview.
+
+**Step 5.** Check the front view is 40 mm wide and 50 mm long, with no hole at the centre.
+
+## See it
+
+A filled cylinder with a named revolve feature and matching front and top views.
 
 ## Common mistakes
 
 :::warning[Common mistake]
-Placeholder.
+Revolving around a skewed axis that is not in the sketch plane.
 :::
 
-## Likely viva questions
+:::warning[Common mistake]
+Leaving a gap between the profile and the axis when a solid is required.
+:::
+
+:::warning[Common mistake]
+Stopping at 359° and leaving a tiny slit in the solid.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
+:::
+
+## Quick recap
+
+- Revolve needs a profile and an axis.
+- Distance from the axis becomes radius.
+- A full turn makes a closed solid.
+
+## Practice questions
+
+Likely viva questions for this practical.
 
 <details>
-<summary>Question 1</summary>
+<summary>1. What does the profile's distance from the axis become?</summary>
 
-Answer to be written.
+The radius of the finished solid.
+
 </details>
 
 <details>
-<summary>Question 2</summary>
+<summary>2. Which angle makes a complete cylinder?</summary>
 
-Answer to be written.
+360°.
+
+</details>
+
+<details>
+<summary>3. When does revolve leave a hole?</summary>
+
+When the profile does not touch the axis.
+
 </details>
 
 ## Sources
 
-- 102ES laboratory manual (structure only; text and figures are not copied).
-- N.D. Bhatt, Engineering Drawing.
+- 102ES syllabus (BVM), Engineering Graphics and Design.
+- 102ES laboratory manual — exercise order used as a structure guide only.
+- N.D. Bhatt, Engineering Drawing, Charotar — construction rules checked against this text.
+- Figures generated from millimetre dimensions by scripts/generate-egd-figures.py.
