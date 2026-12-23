@@ -20,10 +20,18 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 - Mobile-first check: Playwright at 360 px confirmed no page-level horizontal scroll on the new
   maths topic, EGD curves and an EGD practical. `.katex-display` and `.markdown table` already
   scroll inside their own boxes, so long formulae never widen the page. Keep new maths this way.
-- Remaining maths (rank, eigenvalues, diagonalisation, Cayley-Hamilton), English Units 1–5 and
-  all eight Web Technology units still need source notes. Do not invent content.
+- **Placeholders:** the owner approved placeholders where no material exists. Hidden draft pages
+  were added for remaining Unit 1 matrix topics, Maths Units 2–4, English Units 1–5 and the
+  remaining language-skills topics. Web Technology already had eight draft placeholders. They
+  show as "coming soon" on the roadmap. Replace them when real notes arrive; do not invent
+  content.
 - The temporary demo topic and six component demos are still present; remove them only on the
   owner's instruction. Cloudflare automatic deploys and the owner's phone check are still open.
+- **Session close:** `npm run check:content`, `npm run typecheck` and the full three-locale
+  `npm run build` all pass (117 files, 99 live topic versions). Committed as `7f2c519` and pushed
+  to `main`. Deployed to Cloudflare as version `b3a0b634`; new English, Hindi and Gujarati URLs
+  returned 200. A local preview was left running at `http://localhost:3002/` for the owner.
+  Translation proofreading is still pending; all translated pages are `ai-draft`.
 
 
 **Repo:** https://github.com/omsenjalia/learneasy (private)
@@ -34,9 +42,9 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
-**Latest work:** content drafted from `ref/` (see Phase 3 section below), committed as
-`9d7c013` and `682b7c8`, and deployed to the live site. All new URLs were checked after a
-short propagation delay.
+**Latest work:** maths tutorial conversion, EGD figure library and practical pages, draft
+placeholders, and Hindi/Gujarati topic drafts. Committed as `7f2c519` and deployed as version
+`b3a0b634`. All new URLs were checked after a short propagation delay.
 
 ---
 
