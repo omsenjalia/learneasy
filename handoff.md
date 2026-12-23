@@ -4,10 +4,10 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 
 ## Latest update — 22 December 2026 (second session)
 
-- **Maths:** `ref/maths/tutorial/Basic of Module 1 & Tutorial 0.pdf` was converted into
-  `docs/mathematics-ii/01-matrices/02-matrix-operations-determinants-and-inverse.mdx`. All 14
-  worked examples are numbered step by step, including every part of Tutorial 0. The locked
-  Maths checker passes.
+- **Maths:** `ref/maths/tutorial/Basic of Module 1 & Tutorial 0.pdf` was converted into a topic
+  under its **own subject**, `docs/mathematics-ii-tutorials/01-matrices-tutorial/`
+  (`subjects.ts` entry slug `mathematics-ii-tutorials`). All 14 worked examples from that PDF
+  are numbered step by step, including every part of Tutorial 0. The locked Maths checker passes.
 - **EGD:** added `scripts/generate-egd-figures.py`. It now generates 32 SVG figures from
   explicit millimetre dimensions into `static/img/engineering-graphics-and-design/`. All six
   theory units embed several figures with alt text and captions. The thirteen practical pages
@@ -27,6 +27,13 @@ Read this file first. It tells you exactly where the work stands so any agent ca
   content.
 - The temporary demo topic and six component demos are still present; remove them only on the
   owner's instruction. Cloudflare automatic deploys and the owner's phone check are still open.
+- **Known gap for next session — Lecture 1 topic 1:** the checked topic
+  `docs/mathematics-ii/01-matrices/01-matrices-and-row-operations.mdx` does **not** currently
+  show every example from `ref/maths/matrix/note-day1.txt` as a fully worked, numbered example.
+  Exercise 1 lists seven REF/RREF matrices (A–G); only one similar case appears in Practice
+  questions. Next session, add all supplied Lecture 1 numericals as consecutive
+  `### Example N — ...` headings with complete step-by-step working, following the locked Maths
+  rule. Do not change any other maths wording without checking with the owner.
 - **Session close:** `npm run check:content`, `npm run typecheck` and the full three-locale
   `npm run build` all pass (117 files, 99 live topic versions). Committed as `7f2c519` and pushed
   to `main`. Deployed to Cloudflare as version `b3a0b634`; new English, Hindi and Gujarati URLs

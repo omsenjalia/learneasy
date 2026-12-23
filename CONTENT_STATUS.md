@@ -32,7 +32,7 @@ Last updated: 2026-12-22 (new maths tutorial topic, EGD figure library and pract
 | Unit | Topic | Status |
 | --- | --- | --- |
 | 1 | Matrices: definitions, types and row operations | checked |
-| 1 | Matrices: operations, transpose, determinant and inverse (Module 1 & Tutorial 0) | checked |
+| 1 | Matrices: operations, transpose, determinant and inverse — now in the separate **Mathematics-II Tutorials** subject | checked |
 | 1 | Matrices: rank, eigenvalues, diagonalisation, Cayley-Hamilton | drafted (placeholder) |
 | 2 | Ordinary differential equations of higher order | drafted (placeholder) |
 | 3 | Complex variable: differentiation | drafted (placeholder) |
@@ -43,6 +43,10 @@ symmetric/skew-symmetric, row operations, REF/RREF). The new topic covers the su
 notes and Tutorial No. 0: matrix operations, transpose identities, symmetric/skew split,
 orthogonality, determinants and the adjugate inverse. All 14 worked examples are numbered and
 solved step by step. Rank, eigenvalues, diagonalisation and Cayley-Hamilton still need notes.
+
+**Known gap:** the original Lecture 1 topic does not yet contain every worked example from
+`ref/maths/matrix/note-day1.txt` (Exercise 1 has seven REF/RREF matrices; only one similar case
+is present). This is recorded in `handoff.md` for the next session.
 
 ## Basic Electronics (113ES)
 

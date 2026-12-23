@@ -53,6 +53,19 @@ export const subjects: Subject[] = [
     ],
   },
   {
+    slug: 'mathematics-ii-tutorials',
+    name: 'Mathematics-II Tutorials',
+    code: '105BS',
+    blurb: 'Worked module notes and tutorial sheets for Mathematics-II.',
+    units: [
+      {
+        number: 1,
+        name: 'Matrices: module notes and tutorial sheets',
+        slug: 'matrices-tutorial',
+      },
+    ],
+  },
+  {
     slug: 'basic-electronics',
     name: 'Basic Electronics',
     code: '113ES',
