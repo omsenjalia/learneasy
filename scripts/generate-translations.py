@@ -72,6 +72,8 @@ PROTECT = re.compile(
     r"|(?P<tag><[^>\n]+>)"
     r"|(?P<img>!\[[^\]]*\]\([^)\n]+\))"
     r"|(?P<link>\[[^\]\n]+\]\([^)\n]+\))"
+    # Tutorial numbers must stay exactly as printed in the source PDF.
+    r"|(?P<qlabel>Q\d+(?:\([a-z]\))?)"
 )
 
 

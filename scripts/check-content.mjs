@@ -167,33 +167,78 @@ function checkImages(body, file) {
  * Locked owner rule for Mathematics-II (105BS):
  * every example/numerical sent by the owner must appear as its own numbered
  * heading, in order, with no skipped or merged examples, and must be solved
- * step by step. This fails the build rather than relying on memory.
+ * step by step. Tutorial questions keep the PDF's own Q1(a), Q2, Q3 labels.
+ * This fails the build rather than relying on memory.
  */
 function checkMathsExamples(body, data, file) {
   if (String(data.subject_code || '').trim() !== '105BS') return;
 
   const lines = body.split('\n');
-  const heading = /^###\s+Example\s+(\d+)\b/i;
+  const exampleHeading = /^###\s+Example\s+(\d+)\b/i;
+  const questionHeading = /^###\s+Q(\d+)(?:\(([a-z])\))?/i;
   const starts = [];
   lines.forEach((line, index) => {
-    const match = heading.exec(line);
-    if (match) starts.push({number: Number(match[1]), index});
+    const example = exampleHeading.exec(line);
+    const question = questionHeading.exec(line);
+    if (example) {
+      starts.push({kind: 'example', number: Number(example[1]), index});
+    } else if (question) {
+      starts.push({
+        kind: 'question',
+        number: Number(question[1]),
+        part: question[2] ? question[2].toLowerCase() : null,
+        index,
+      });
+    }
   });
+
+  const label = (item) => item.kind === 'example'
+    ? `Example ${item.number}`
+    : `Q${item.number}${item.part ? `(${item.part})` : ''}`;
 
   if (starts.length < 3) {
     errors.push(
-      `${rel(file)}: 105BS topic needs at least 3 numbered "### Example N — ..." headings (found ${starts.length})`,
+      `${rel(file)}: 105BS topic needs at least 3 numbered "### Example N — ..." or "### Q1(a) — ..." headings (found ${starts.length})`,
     );
   }
 
-  starts.forEach((item, position) => {
+  const examples = starts.filter((item) => item.kind === 'example');
+  examples.forEach((item, position) => {
     const expected = position + 1;
     if (item.number !== expected) {
       errors.push(
         `${rel(file)}: example numbers must start at 1 and run consecutively; found Example ${item.number} where Example ${expected} was expected`,
       );
     }
+  });
 
+  const questions = starts.filter((item) => item.kind === 'question');
+  let currentMajor = null;
+  let expectedMajor = 1;
+  let expectedPart = null;
+  questions.forEach((item) => {
+    if (currentMajor === null || item.number !== currentMajor) {
+      if (item.number !== expectedMajor) {
+        errors.push(
+          `${rel(file)}: question numbers must start at Q1 and run consecutively; found Q${item.number} where Q${expectedMajor} was expected`,
+        );
+      }
+      currentMajor = item.number;
+      expectedMajor = item.number + 1;
+      expectedPart = null;
+    }
+    if (item.part) {
+      if (expectedPart === null) expectedPart = 'a';
+      if (item.part !== expectedPart) {
+        errors.push(
+          `${rel(file)}: parts of Q${item.number} must run consecutively from (a); found Q${item.number}(${item.part}) where Q${item.number}(${expectedPart}) was expected`,
+        );
+      }
+      expectedPart = String.fromCharCode(expectedPart.charCodeAt(0) + 1);
+    }
+  });
+
+  starts.forEach((item, position) => {
     const end = starts[position + 1]?.index ?? lines.length;
     const section = lines.slice(item.index + 1, end);
     const stepNumbers = section
@@ -203,14 +248,14 @@ function checkMathsExamples(body, data, file) {
 
     if (stepNumbers.length === 0) {
       errors.push(
-        `${rel(file)}: Example ${item.number} has no step-by-step working (use "**Step 1.**" or "**Step 1:" ...)`,
+        `${rel(file)}: ${label(item)} has no step-by-step working (use "**Step 1.**" or "**Step 1:" ...)`,
       );
       return;
     }
     stepNumbers.forEach((step, index) => {
       if (step !== index + 1) {
         errors.push(
-          `${rel(file)}: Example ${item.number} skips or repeats steps; found Step ${step} where Step ${index + 1} was expected`,
+          `${rel(file)}: ${label(item)} skips or repeats steps; found Step ${step} where Step ${index + 1} was expected`,
         );
       }
     });

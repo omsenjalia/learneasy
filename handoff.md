@@ -16,13 +16,24 @@ Read this file first. It tells you exactly where the work stands so any agent ca
   returned 200. Mobile-width DOM check at 390 px found no page-level horizontal scroll in any
   of the three languages. Pending: owner proofreading of all translated pages, the owner's
   phone check, and Cloudflare automatic deploys.
+- **Tutorial numbering changed to match the PDF exactly.** In
+  `docs/mathematics-ii-tutorials/01-matrices-tutorial/01-matrix-operations-determinants-and-inverse.mdx`
+  the five theory examples stay as Example 1–5, and the nine Tutorial 0 questions now use the
+  printed labels `Q1(a)`–`Q1(g)`, `Q2`, `Q3` instead of Example 6–14. Hindi and Gujarati drafts
+  were updated the same way without retranslating the rest of those files. The content checker
+  now also enforces Q-number and Q-part order (tested by deliberately breaking Q1(b) to Q1(c),
+  which failed the build). `scripts/generate-translations.py` now protects Q labels from being
+  translated. Checker, typecheck and three-locale build pass. Deployed as version
+  `8646b067-6a2a-4465-a936-87102fda7439`; the English, Hindi and Gujarati tutorial URLs all
+  returned 200.
 
 ## Latest update — 22 December 2026 (second session)
 
 - **Maths:** `ref/maths/tutorial/Basic of Module 1 & Tutorial 0.pdf` was converted into a topic
   under its **own subject**, `docs/mathematics-ii-tutorials/01-matrices-tutorial/`
   (`subjects.ts` entry slug `mathematics-ii-tutorials`). All 14 worked examples from that PDF
-  are numbered step by step, including every part of Tutorial 0. The locked Maths checker passes.
+  are solved step by step, including every part of Tutorial 0. The numbering of the Tutorial 0
+  questions was changed on 23 December — see above. The locked Maths checker passes.
 - **EGD:** added `scripts/generate-egd-figures.py`. It now generates 32 SVG figures from
   explicit millimetre dimensions into `static/img/engineering-graphics-and-design/`. All six
   theory units embed several figures with alt text and captions. The thirteen practical pages

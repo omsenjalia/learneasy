@@ -41,8 +41,10 @@ Last updated: 2026-12-22 (new maths tutorial topic, EGD figure library and pract
 The first checked matrix topic covers **Lecture 1 only** (definitions, types,
 symmetric/skew-symmetric, row operations, REF/RREF). The new topic covers the supplied Module 1
 notes and Tutorial No. 0: matrix operations, transpose identities, symmetric/skew split,
-orthogonality, determinants and the adjugate inverse. All 14 worked examples are numbered and
-solved step by step. Rank, eigenvalues, diagonalisation and Cayley-Hamilton still need notes.
+orthogonality, determinants and the adjugate inverse. The five worked theory examples are
+numbered Example 1–5; the Tutorial 0 questions keep the PDF's own labels Q1(a)–Q1(g), Q2 and
+Q3. Every part is solved step by step. Rank, eigenvalues, diagonalisation and Cayley-Hamilton
+still need notes.
 
 **Lecture 1 examples complete:** the original Lecture 1 topic now contains all eight numericals
 from `ref/maths/matrix/note-day1.txt` — the row-operations example and all seven Exercise 1
