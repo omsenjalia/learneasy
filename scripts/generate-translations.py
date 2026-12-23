@@ -74,6 +74,9 @@ PROTECT = re.compile(
     r"|(?P<link>\[[^\]\n]+\]\([^)\n]+\))"
     # Tutorial numbers must stay exactly as printed in the source PDF.
     r"|(?P<qlabel>Q\d+(?:\([a-z]\))?)"
+    # Keep step markers at the start of the line instead of letting the
+    # translation service move them into the middle of a sentence.
+    r"|(?P<steplabel>\*\*Step\s+\d+[.:]\s*)"
 )
 
 

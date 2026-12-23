@@ -2,6 +2,8 @@
 
 Status values: **not started** → **drafted** → **checked** → **published**
 
+**23 December update:** the 7 temporary demo pages are hidden (`draft: true`) and no longer build. All 60 real translated files are still `ai-draft`. A structural audit found and repaired Hindi step markers and maths order in 15 topics; 11 Gujarati files still have minor maths-order/step-marker differences to finish. All 30 real live topics have both language drafts. Content checker, typecheck and the three-locale build pass.
+
 - **not started**: no file yet.
 - **drafted**: file exists, `status: draft` (not shown on the live site).
 - **checked**: content checked against the Easy Check, `status: checked` (live on the site).

@@ -4,6 +4,13 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 
 ## Latest update — 23 December 2026
 
+- **Final quick pass (same day).** The seven temporary demo pages are now `draft: true`, so
+  they are gone from the built site and from the roadmap. `scripts/generate-translations.py`
+  now protects Q labels and step markers, and the Hindi drafts of 15 topics were regenerated to
+  fix scrambled step markers and maths order. The Gujarati regeneration was cut short by time:
+  **11 Gujarati files still have minor maths-order or step-marker differences** (run the audit
+  and regenerate those files when there is time). All translations remain `ai-draft`. Content
+  checker, typecheck and the three-locale build pass.
 - **Lecture 1 example gap closed.** The checked topic
   `docs/mathematics-ii/01-matrices/01-matrices-and-row-operations.mdx` now has ten numbered,
   step-by-step examples. Examples 4–10 are the seven Exercise 1 matrices A–G from
