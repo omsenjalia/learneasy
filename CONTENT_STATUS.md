@@ -44,9 +44,10 @@ notes and Tutorial No. 0: matrix operations, transpose identities, symmetric/ske
 orthogonality, determinants and the adjugate inverse. All 14 worked examples are numbered and
 solved step by step. Rank, eigenvalues, diagonalisation and Cayley-Hamilton still need notes.
 
-**Known gap:** the original Lecture 1 topic does not yet contain every worked example from
-`ref/maths/matrix/note-day1.txt` (Exercise 1 has seven REF/RREF matrices; only one similar case
-is present). This is recorded in `handoff.md` for the next session.
+**Lecture 1 examples complete:** the original Lecture 1 topic now contains all eight numericals
+from `ref/maths/matrix/note-day1.txt` — the row-operations example and all seven Exercise 1
+REF/RREF matrices (A–G) — each as its own numbered, step-by-step example. The Hindi and
+Gujarati drafts for this topic were regenerated to match and are still `ai-draft`.
 
 ## Basic Electronics (113ES)
 

@@ -209,6 +209,129 @@ $$\operatorname{rref}(A)=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}=I_3$$
 **Check:** $\det(A)=1(4\cdot3-0\cdot1)-2(2\cdot3-0\cdot0)+1(2\cdot1-4\cdot0)=12-12+2=2\ne0$.
 A square matrix with non-zero determinant reduces to the identity, so the result is consistent.
 
+### Example 4 — Exercise 1(1): classify matrix $A$
+
+$$A=\begin{bmatrix}1&0&2\\0&1&3\\0&0&0\end{bmatrix}$$
+
+**Step 1. Find the leading entry of each row.** Row 1 starts with $1$ in column 1. Row 2
+starts with $1$ in column 2. Row 3 is entirely zero and has no leading entry.
+
+**Step 2. Test the three REF conditions.** The only zero row is at the bottom. The leading
+$1$ in row 2 (column 2) is to the right of the leading $1$ in row 1 (column 1). All three
+conditions hold, so $A$ is in REF.
+
+**Step 3. Test the fourth RREF condition.** Column 1 is $[1,0,0]^{T}$ and column 2 is
+$[0,1,0]^{T}$: each has zeros everywhere except at its leading 1. Column 3 has no leading 1,
+so the entries $2$ and $3$ in it are allowed.
+
+**Answer:** $A$ is in **RREF**.
+
+### Example 5 — Exercise 1(2): classify matrix $B$
+
+$$B=\begin{bmatrix}1&1&0\\0&1&0\\0&0&0\end{bmatrix}$$
+
+**Step 1. Find the leading entry of each row.** Row 1 starts with $1$ in column 1, row 2
+starts with $1$ in column 2, and row 3 is a zero row.
+
+**Step 2. Test the three REF conditions.** The zero row is at the bottom and the leading 1s
+move from column 1 to column 2. So $B$ is in REF.
+
+**Step 3. Test the fourth RREF condition.** The leading 1 of row 2 sits in column 2, but the
+entry above it in row 1 is $1$, not $0$. The fourth condition fails.
+
+**Step 4. See what would make it RREF.** Apply $R_1\rightarrow R_1-R_2$: the first row becomes
+$[1,0,0]$ and the matrix becomes $I_3$, which is in RREF.
+
+**Answer:** $B$ is in **REF but not RREF**.
+
+### Example 6 — Exercise 1(3): classify matrix $C$
+
+$$C=\begin{bmatrix}0&0&1&0&0&2&3\\0&0&0&0&1&4&5\\0&0&0&0&0&0&0\end{bmatrix}$$
+
+**Step 1. Find the leading entry of each row.** The first non-zero entry of row 1 is the $1$ in
+column 3. The first non-zero entry of row 2 is the $1$ in column 5. Row 3 is a zero row.
+Zeros to the left of a leading 1 are fine; only the first non-zero entry matters.
+
+**Step 2. Test the three REF conditions.** The zero row is at the bottom, and column 5 is to
+the right of column 3. So $C$ is in REF.
+
+**Step 3. Test the fourth RREF condition.** In column 3 the other entries are $0$ and $0$; in
+column 5 they are $0$ and $0$. The numbers $2,3,4,5$ sit in columns 6 and 7, which have no
+leading 1, so they do not affect the test.
+
+**Answer:** $C$ is in **RREF**.
+
+### Example 7 — Exercise 1(4): classify matrix $D$
+
+$$D=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}=I_3$$
+
+**Step 1. Find the leading entry of each row.** Rows 1, 2 and 3 have leading 1s in columns 1,
+2 and 3 respectively. There are no zero rows.
+
+**Step 2. Test REF.** The leading 1s step to the right as you go down, so the first three
+conditions hold.
+
+**Step 3. Test RREF.** Column 1 is $[1,0,0]^{T}$, column 2 is $[0,1,0]^{T}$ and column 3 is
+$[0,0,1]^{T}$. Each leading 1 is the only non-zero entry in its column.
+
+**Answer:** $D$ is in **RREF**. The identity matrix is the standard example of RREF.
+
+### Example 8 — Exercise 1(5): classify matrix $E$
+
+$$E=\begin{bmatrix}0&0&0\\0&0&0\\0&0&0\end{bmatrix}$$
+
+**Step 1. Look for leading entries.** Every row is a zero row, so there is no leading 1
+anywhere in the matrix.
+
+**Step 2. Test REF.** Rule 2 says zero rows must be grouped at the bottom. Here all rows are
+zero, so this holds. Rules 1 and 3 talk about non-zero rows; there are none, so they do not
+rule anything out.
+
+**Step 3. Test RREF.** Rule 4 talks about columns containing a leading 1. There are no such
+columns, so nothing can fail.
+
+**Answer:** $E$ is in **RREF**. The all-zero matrix is a valid (if unusual) RREF matrix.
+
+### Example 9 — Exercise 1(6): classify matrix $F$
+
+$$F=\begin{bmatrix}1&2&0&3&4\\0&0&0&1&2\\0&0&0&0&1\end{bmatrix}$$
+
+**Step 1. Find the leading entry of each row.** Row 1 has its leading 1 in column 1, row 2 in
+column 4, and row 3 in column 5. There are no zero rows.
+
+**Step 2. Test REF.** The positions $1<4<5$ move steadily to the right, so $F$ is in REF.
+
+**Step 3. Test the fourth RREF condition.** Column 4 has a $3$ above its leading 1 in row 2.
+Column 5 has a $4$ and a $2$ above its leading 1 in row 3. Both columns should contain zeros
+except at the leading 1, so the condition fails.
+
+**Step 4. Clear above the leading 1s if RREF is needed.** First use $R_2\rightarrow R_2-2R_3$
+and $R_1\rightarrow R_1-4R_3$, then $R_1\rightarrow R_1-3R_2$:
+
+$$\begin{bmatrix}1&2&0&0&0\\0&0&0&1&0\\0&0&0&0&1\end{bmatrix}$$
+
+**Answer:** $F$ as given is in **REF only**.
+
+### Example 10 — Exercise 1(7): classify matrix $G$
+
+$$G=\begin{bmatrix}1&0&0&5\\0&0&1&3\\0&1&0&4\end{bmatrix}$$
+
+**Step 1. Find the leading entry of each row.** Row 1 has its leading 1 in column 1, row 2 in
+column 3, and row 3 in column 2.
+
+**Step 2. Test the order of the leading 1s.** Moving down, the positions are $1$, then $3$,
+then $2$. The leading 1 in row 3 is **to the left** of the one in row 2, so rule 3 of REF is
+broken.
+
+**Step 3. Test RREF.** RREF requires REF first, so $G$ cannot be in RREF either. The extra
+condition is not even reached.
+
+**Step 4. Check the fix.** Swapping rows 2 and 3 gives
+$\begin{bmatrix}1&0&0&5\\0&1&0&4\\0&0&1&3\end{bmatrix}$, whose leading columns are unit columns. That new
+matrix is in RREF, but the original $G$ is not.
+
+**Answer:** $G$ is in **neither REF nor RREF**.
+
 ## See it
 
 ```mermaid

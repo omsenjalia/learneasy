@@ -2,6 +2,21 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Latest update — 23 December 2026
+
+- **Lecture 1 example gap closed.** The checked topic
+  `docs/mathematics-ii/01-matrices/01-matrices-and-row-operations.mdx` now has ten numbered,
+  step-by-step examples. Examples 4–10 are the seven Exercise 1 matrices A–G from
+  `ref/maths/matrix/note-day1.txt`, each classified against the REF and RREF rules with the
+  full working. No existing English maths wording was changed. The locked Maths checker, the
+  typecheck and the three-locale build pass. Hindi and Gujarati drafts for this one topic were
+  regenerated with `scripts/generate-translations.py` and remain `ai-draft`. `CONTENT_STATUS.md`
+  was updated. Deployed to Cloudflare as version
+  `7342554e-cda6-400e-ac8e-1807d2e2d7e2`; the English, Hindi and Gujarati topic URLs all
+  returned 200. Mobile-width DOM check at 390 px found no page-level horizontal scroll in any
+  of the three languages. Pending: owner proofreading of all translated pages, the owner's
+  phone check, and Cloudflare automatic deploys.
+
 ## Latest update — 22 December 2026 (second session)
 
 - **Maths:** `ref/maths/tutorial/Basic of Module 1 & Tutorial 0.pdf` was converted into a topic
@@ -27,13 +42,8 @@ Read this file first. It tells you exactly where the work stands so any agent ca
   content.
 - The temporary demo topic and six component demos are still present; remove them only on the
   owner's instruction. Cloudflare automatic deploys and the owner's phone check are still open.
-- **Known gap for next session — Lecture 1 topic 1:** the checked topic
-  `docs/mathematics-ii/01-matrices/01-matrices-and-row-operations.mdx` does **not** currently
-  show every example from `ref/maths/matrix/note-day1.txt` as a fully worked, numbered example.
-  Exercise 1 lists seven REF/RREF matrices (A–G); only one similar case appears in Practice
-  questions. Next session, add all supplied Lecture 1 numericals as consecutive
-  `### Example N — ...` headings with complete step-by-step working, following the locked Maths
-  rule. Do not change any other maths wording without checking with the owner.
+- **Known gap for next session — Lecture 1 topic 1:** RESOLVED on 23 December 2026 (see the
+  latest update above). This note is kept only as history; do not act on it again.
 - **Session close:** `npm run check:content`, `npm run typecheck` and the full three-locale
   `npm run build` all pass (117 files, 99 live topic versions). Committed as `7f2c519` and pushed
   to `main`. Deployed to Cloudflare as version `b3a0b634`; new English, Hindi and Gujarati URLs
@@ -49,9 +59,9 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
-**Latest work:** maths tutorial conversion, EGD figure library and practical pages, draft
-placeholders, and Hindi/Gujarati topic drafts. Committed as `7f2c519` and deployed as version
-`b3a0b634`. All new URLs were checked after a short propagation delay.
+**Latest work:** all seven Exercise 1 REF/RREF examples added to the Lecture 1 matrix topic,
+with matching Hindi/Gujarati drafts; trackers updated. Deployed as version
+`7342554e-cda6-400e-ac8e-1807d2e2d7e2` and all three language URLs checked.
 
 ---
 
