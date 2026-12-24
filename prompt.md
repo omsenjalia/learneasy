@@ -289,3 +289,12 @@ I will hand you finished topic files (see the Content handoff section). You plac
 
 **Phase 4: Offline and installable (approved)**
 Add to Home Screen, plus offline reading of pages already visited. Check the current Docusaurus support for this, make sure it works with the Hindi and Gujarati versions, and make sure an old cached copy can never trap students on outdated content (they must get updates). Starts when I say go.
+
+**Phase 5: Practice tests and insights (approved 24 December 2026)**
+AI-generated tests from checked topic material, stored in the site as a question bank. No live AI call, account or server. Show the score, a short summary, per-topic insight and the exact topics to revise. Save attempts only in the student's own browser.
+
+**Phase 6: End-semester paper practice (approved 24 December 2026)**
+A place for real BVM end-semester papers once the owner supplies the PDFs. Never invent papers. Until then the page shows which papers are expected and that the files are still coming.
+
+**Phase 7: Certificates, badges and remarks (approved 24 December 2026)**
+Practice-only subject certificates, proficiency badges and a printable test remark certificate, all generated in the student's own browser from local test attempts. Clearly label them as practice records, not official college documents. No account, no database, no personal data sent anywhere.

@@ -18,7 +18,9 @@ database. It is a static site, built with Docusaurus 3, and hosted for free on C
 | --- | --- |
 | `docs/` | All study topics, one `.mdx` file per topic. Folders become the sidebar. |
 | `i18n/hi/`, `i18n/gu/` | Hindi and Gujarati translations, plus translated menu/button text. |
-| `src/` | Site code: home page, roadmap page, theme, reusable components, CSS. |
+| `src/` | Site code: home page, roadmap page, tests, certificates, theme, reusable components, CSS. |
+| `src/data/questions/` | AI-prepared practice questions from checked topics, grouped by subject. |
+| `src/lib/progress.ts` | Browser-only progress store for attempts, badges and certificate eligibility. |
 | `plugins/topics/` | Reads topic front matter at build time for the home page and roadmap. |
 | `scripts/check-content.mjs` | Content checker. Fails if a published topic is incomplete. |
 | `scripts/generate-egd-figures.py` | Regenerates all Engineering Graphics SVG figures from explicit millimetre dimensions. |
@@ -237,6 +239,24 @@ To try the full precache on a normal browser, open any page with `?offlineMode=t
 of the address (for example `/?offlineMode=true`). Turn off the internet afterwards and the
 whole site still opens. The app icons and banner are generated only in production builds, so
 test with `npm run build` then `npm run serve`, not `npm start`.
+
+---
+
+## Practice tests, badges and certificates
+
+The **Tests** page gives short multiple-choice tests from a question bank prepared in advance
+from checked notes. There is no live AI call, account, server or database. Results, badges and
+practice certificates are generated in the student's own browser and stay on that device.
+Questions stay in English because the exams are in English; the buttons and instructions are
+available in English, Hindi and Gujarati.
+
+The **Exam papers** page lists the BVM papers named in `ref/Exam Papers.pdf`. The actual paper
+PDFs have not been supplied, so each row says the PDF is still coming. No paper content is
+invented.
+
+Certificates and remarks are clearly marked **practice only**, not official college documents.
+To add more questions, edit the files in `src/data/questions/` and rebuild. Badges unlock when
+every unit with questions has been attempted; a certificate needs an average of at least 70%.
 
 ---
 

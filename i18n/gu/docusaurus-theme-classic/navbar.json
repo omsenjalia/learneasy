@@ -15,6 +15,18 @@
     "message": "રોડમેપ",
     "description": "Navbar item with label Roadmap"
   },
+  "item.label.Tests": {
+    "message": "ટેસ્ટ",
+    "description": "Navbar item with label Tests"
+  },
+  "item.label.Exam papers": {
+    "message": "પરીક્ષા પેપર",
+    "description": "Navbar item with label Exam papers"
+  },
+  "item.label.Certificates": {
+    "message": "પ્રમાણપત્ર",
+    "description": "Navbar item with label Certificates"
+  },
   "item.label.Subjects": {
     "message": "વિષયો",
     "description": "Navbar item with label Subjects"

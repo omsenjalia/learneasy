@@ -406,5 +406,155 @@
   "theme.tags.tagsPageTitle": {
     "message": "टैग",
     "description": "The title of the tag list page"
+  },
+  "tests.title": {
+    "message": "अभ्यास परीक्षण"
+  },
+  "tests.intro": {
+    "message": "एक विषय चुनें और दस प्रश्नों के उत्तर दें। आपका परिणाम इस ब्राउज़र में ही रहता है."
+  },
+  "tests.englishNote": {
+    "message": "प्रश्न अंग्रेजी में हैं क्योंकि आपकी परीक्षाएं अंग्रेजी में हैं। किसी इंटरनेट या लॉगिन की आवश्यकता नहीं है."
+  },
+  "tests.setupTitle": {
+    "message": "अपना परीक्षण सेट करें"
+  },
+  "tests.subject": {
+    "message": "विषय"
+  },
+  "tests.unit": {
+    "message": "इकाई"
+  },
+  "tests.allUnits": {
+    "message": "सभी उपलब्ध इकाइयाँ"
+  },
+  "tests.unitNumber": {
+    "message": "यूनिट {n}"
+  },
+  "tests.aiNote": {
+    "message": "एआई द्वारा जांचे गए नोट्स से प्रश्न पहले से तैयार किए जाते हैं। कोई लाइव AI कॉल नहीं है."
+  },
+  "tests.start": {
+    "message": "परीक्षण प्रारंभ करें"
+  },
+  "tests.questionCount": {
+    "message": "{total} का प्रश्न {current}"
+  },
+  "tests.back": {
+    "message": "पीछे"
+  },
+  "tests.finish": {
+    "message": "खत्म करना"
+  },
+  "tests.next": {
+    "message": "अगला"
+  },
+  "tests.resultTitle": {
+    "message": "आपका परिणाम"
+  },
+  "tests.summaryTitle": {
+    "message": "सारांश"
+  },
+  "tests.summaryStrong": {
+    "message": "मजबूत काम. आपने अधिकांश प्रश्नों का सही उत्तर दिया."
+  },
+  "tests.summaryMiddle": {
+    "message": "आप सही रास्ते पर हैं। नीचे दिए गए विषयों को संशोधित करें और पुनः प्रयास करें।"
+  },
+  "tests.summaryWeak": {
+    "message": "नीचे दिए गए पुनरीक्षण लिंक से शुरुआत करें, फिर एक छोटी इकाई परीक्षा दें।"
+  },
+  "tests.insightTitle": {
+    "message": "इनसाइट्स"
+  },
+  "tests.noWeak": {
+    "message": "इस परीक्षा में कोई कमजोर विषय नहीं. तैयार रहने के लिए अभ्यास करते रहें।"
+  },
+  "tests.revise": {
+    "message": "इस टॉपिक को रिवाइज करें"
+  },
+  "tests.badgeStatus": {
+    "message": "बैज: {tier}. प्रयास की गई इकाइयाँ: {total} का {count}।"
+  },
+  "tests.certificateReady": {
+    "message": "अब आप अभ्यास प्रमाणपत्र प्रिंट कर सकते हैं."
+  },
+  "tests.certificateNotReady": {
+    "message": "प्रत्येक इकाई के कम से कम 70% के औसत के साथ प्रयास करने के बाद प्रमाणपत्र खुलते हैं।"
+  },
+  "tests.retake": {
+    "message": "एक और परीक्षा लें"
+  },
+  "tests.openCertificates": {
+    "message": "प्रमाणपत्र खोलें"
+  },
+  "certificates.title": {
+    "message": "प्रमाणपत्र और बैज"
+  },
+  "certificates.intro": {
+    "message": "ये आपके द्वारा इस उपकरण पर लिए गए परीक्षणों के अभ्यास रिकॉर्ड हैं। वे आधिकारिक कॉलेज दस्तावेज़ नहीं हैं."
+  },
+  "certificates.nameTitle": {
+    "message": "प्रमाणपत्र के लिए आपका नाम"
+  },
+  "certificates.nameLabel": {
+    "message": "नाम"
+  },
+  "certificates.nameNote": {
+    "message": "नाम इस ब्राउज़र में रहता है. इसे कभी भी कहीं नहीं भेजा जाता."
+  },
+  "certificates.badgeLine": {
+    "message": "बैज: {tier}. प्रयास की गई इकाइयाँ: {total} का {count}।"
+  },
+  "certificates.eligible": {
+    "message": "अभ्यास प्रमाणपत्र अनलॉक किया गया."
+  },
+  "certificates.notEligible": {
+    "message": "प्रत्येक इकाई का प्रयास करें और इसे अनलॉक करने के लिए औसत 70% या अधिक रखें।"
+  },
+  "certificates.print": {
+    "message": "प्रमाणपत्र प्रिंट करें"
+  },
+  "certificates.printRemark": {
+    "message": "परीक्षण टिप्पणी प्रिंट करें"
+  },
+  "certificates.sheetTitle": {
+    "message": "अभ्यास प्रमाणपत्र"
+  },
+  "certificates.sheetAward": {
+    "message": "यह अभ्यास रिकॉर्ड प्रदान किया जाता है"
+  },
+  "certificates.sheetBody": {
+    "message": "{tier} अभ्यास बैज के साथ {subject} ({code}) की सभी इकाइयों को पूरा करने के लिए।"
+  },
+  "certificates.sheetFoot": {
+    "message": "केवल अभ्यास करें · आधिकारिक कॉलेज प्रमाणपत्र नहीं"
+  },
+  "certificates.remarkTitle": {
+    "message": "परीक्षण टिप्पणी"
+  },
+  "certificates.remarkBody": {
+    "message": "{subject}: इस डिवाइस पर एक अभ्यास परीक्षण में {score}% ({correct}/{total})।"
+  },
+  "certificates.takeTest": {
+    "message": "एक अभ्यास परीक्षा लें"
+  },
+  "exams.title": {
+    "message": "परीक्षा पेपर अभ्यास"
+  },
+  "exams.intro": {
+    "message": "ये बीवीएम इंडेक्स में सूचीबद्ध अंतिम सेमेस्टर के पेपर हैं। प्रश्नपत्र स्वयं अभी तक उपलब्ध नहीं कराये गये हैं।"
+  },
+  "exams.note": {
+    "message": "यहां कुछ भी आविष्कार नहीं हुआ है. जब वास्तविक पीडीएफ़ आएँगे, तो प्रत्येक पंक्ति वास्तविक पेपर खोलेगी।"
+  },
+  "exams.listTitle": {
+    "message": "2015-16 से पेपर सूची"
+  },
+  "exams.paperSoon": {
+    "message": "पीडीएफ जल्द ही आ रहा है"
+  },
+  "exams.takeTest": {
+    "message": "इसके बजाय उत्पन्न परीक्षणों के साथ अभ्यास करें"
   }
 }

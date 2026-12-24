@@ -37,20 +37,30 @@ Read this file first. It tells you exactly where the work stands so any agent ca
   `http://localhost:3003/` and on the live site after deploy. Deployed to Cloudflare as version
   `83d3f214-a5b1-49ee-a5cf-0fc9675a09e3`.
 
-**Website suggestions received — NOT built yet**
-AI-generated tests; AI-generated test summary and insights; practice based on end-semester papers;
-subject certifications; proficiency badges; test-based remark certificate generation.
-`prompt.md` says never add features that are not in it, so these are recorded here only. An
-untracked `src/lib/progress.ts` file already contains localStorage helpers for attempts, badges
-and certificate eligibility; it is not imported anywhere and was left untouched. Ask the owner
-before adding any of these features to the master plan.
+**Website suggestions — owner said “all”**
+All six were added to `prompt.md` as approved Phases 5–7 and built in this session:
+- `/tests`: subject and unit selection, ten-question tests, answer review flow, score, summary,
+  weak-topic insights with revision links, badge status and certificate link.
+- `/certificates`: practice-only subject certificates, proficiency badges and a printable test
+  remark sheet. Student name stays in localStorage; no data is sent anywhere.
+- `/exam-practice`: the 22 papers named in `ref/Exam Papers.pdf`, each marked “PDF coming soon”.
+  No paper content was invented.
+- Question bank: 40 pre-generated questions in `src/data/questions/` across 105BS, 113ES,
+  102ES, 101HS and 116ES. No live AI call and no backend.
+- The previously untracked `src/lib/progress.ts` is now used and tracked.
+- Navbar links and English/Hindi/Gujarati UI strings added for all three new pages.
+- `npm run check:content`, `npm run typecheck` and the three-locale `npm run build` pass. The new
+  English, Hindi and Gujarati URLs returned 200 on the local preview and on the live site after
+  deploy. A screenshot tool was not available in this session, so no visual phone screenshot was
+  captured. Deployed as version `7d3d9fd2-6390-4aaf-b8ba-fd375acc7e58`.
 
 **Next decisions needed from the owner**
-1. Which of the six suggested features should be added to `prompt.md` and in what order?
-2. Should the eight Web Technology placeholders now be written from W3Schools, and should the
+1. Should the eight Web Technology placeholders now be written from W3Schools, and should the
    Basic Electronics examples now be reworked from V.K. Mehta?
-3. Actual end-semester paper PDFs are needed for paper-based practice; the supplied PDF is only a
+2. Actual end-semester paper PDFs are needed for paper-based practice; the supplied PDF is only a
    list of exam names.
+3. More questions should be added as new checked topics arrive, especially Web Technology and
+   the remaining Maths units.
 
 ## Latest update — 23 December 2026
 
@@ -127,9 +137,10 @@ before adding any of these features to the master plan.
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
-**Latest work:** English class notes added to the business-letter topic and a new checked
-`Practical 1: Autobiography` page created, with Hindi/Gujarati drafts. Source rules for Web
-Technology and Basic Electronics recorded. Content checker, typecheck and three-locale build pass.
+**Latest work:** English class notes and the Autobiography practical were added, source rules
+recorded, and all six approved website suggestions were built: tests, insights, paper-practice
+scaffold, badges, certificates and printable remarks. Deployed as version
+`7d3d9fd2-6390-4aaf-b8ba-fd375acc7e58`.
 
 ---
 

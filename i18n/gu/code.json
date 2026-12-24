@@ -406,5 +406,155 @@
   "theme.tags.tagsPageTitle": {
     "message": "Tags",
     "description": "The title of the tag list page"
+  },
+  "tests.title": {
+    "message": "પ્રેક્ટિસ પરીક્ષણો"
+  },
+  "tests.intro": {
+    "message": "એક વિષય પસંદ કરો અને દસ પ્રશ્નોના જવાબ આપો. તમારું પરિણામ ફક્ત આ બ્રાઉઝરમાં જ રહે છે."
+  },
+  "tests.englishNote": {
+    "message": "પ્રશ્નો અંગ્રેજીમાં છે કારણ કે તમારી પરીક્ષાઓ અંગ્રેજીમાં છે. કોઈ ઇન્ટરનેટ અથવા લોગિન જરૂરી નથી."
+  },
+  "tests.setupTitle": {
+    "message": "તમારી કસોટી સેટ કરો"
+  },
+  "tests.subject": {
+    "message": "વિષય"
+  },
+  "tests.unit": {
+    "message": "એકમ"
+  },
+  "tests.allUnits": {
+    "message": "બધા ઉપલબ્ધ એકમો"
+  },
+  "tests.unitNumber": {
+    "message": "એકમ {n}"
+  },
+  "tests.aiNote": {
+    "message": "AI દ્વારા ચેક કરેલી નોંધોમાંથી પ્રશ્નો અગાઉથી તૈયાર કરવામાં આવે છે. કોઈ જીવંત AI કૉલ નથી."
+  },
+  "tests.start": {
+    "message": "પરીક્ષણ શરૂ કરો"
+  },
+  "tests.questionCount": {
+    "message": "{total} નો પ્રશ્ન {current}"
+  },
+  "tests.back": {
+    "message": "પાછળ"
+  },
+  "tests.finish": {
+    "message": "સમાપ્ત કરો"
+  },
+  "tests.next": {
+    "message": "આગળ"
+  },
+  "tests.resultTitle": {
+    "message": "તમારું પરિણામ"
+  },
+  "tests.summaryTitle": {
+    "message": "સારાંશ"
+  },
+  "tests.summaryStrong": {
+    "message": "મજબૂત કામ. તમે મોટાભાગના પ્રશ્નોના સાચા જવાબ આપ્યા છે."
+  },
+  "tests.summaryMiddle": {
+    "message": "તમે સાચા ટ્રેક પર છો. નીચેના વિષયોનું પુનરાવર્તન કરો અને ફરી પ્રયાસ કરો."
+  },
+  "tests.summaryWeak": {
+    "message": "નીચેની પુનરાવર્તન લિંક્સથી પ્રારંભ કરો, પછી ટૂંકી એકમ કસોટી લો."
+  },
+  "tests.insightTitle": {
+    "message": "આંતરદૃષ્ટિ"
+  },
+  "tests.noWeak": {
+    "message": "આ કસોટીમાં કોઈ નબળા વિષય નથી. તૈયાર રહેવા માટે પ્રેક્ટિસ કરતા રહો."
+  },
+  "tests.revise": {
+    "message": "આ વિષયનું પુનરાવર્તન કરો"
+  },
+  "tests.badgeStatus": {
+    "message": "બેજ: {tier}. પ્રયાસ કરેલ એકમો: {total} ના {count}."
+  },
+  "tests.certificateReady": {
+    "message": "તમે હવે પ્રેક્ટિસ સર્ટિફિકેટ પ્રિન્ટ કરી શકો છો."
+  },
+  "tests.certificateNotReady": {
+    "message": "ઓછામાં ઓછા 70% ની સરેરાશ સાથે દરેક એકમ પ્રયાસ કર્યા પછી પ્રમાણપત્રો ખુલે છે."
+  },
+  "tests.retake": {
+    "message": "બીજી કસોટી લો"
+  },
+  "tests.openCertificates": {
+    "message": "પ્રમાણપત્રો ખોલો"
+  },
+  "certificates.title": {
+    "message": "પ્રમાણપત્રો અને બેજ"
+  },
+  "certificates.intro": {
+    "message": "આ તમે આ ઉપકરણ પર લીધેલા પરીક્ષણોના પ્રેક્ટિસ રેકોર્ડ્સ છે. તેઓ અધિકૃત કોલેજ દસ્તાવેજો નથી."
+  },
+  "certificates.nameTitle": {
+    "message": "પ્રમાણપત્ર માટે તમારું નામ"
+  },
+  "certificates.nameLabel": {
+    "message": "નામ"
+  },
+  "certificates.nameNote": {
+    "message": "નામ આ બ્રાઉઝરમાં રહે છે. તે ક્યારેય ક્યાંય મોકલવામાં આવતો નથી."
+  },
+  "certificates.badgeLine": {
+    "message": "બેજ: {tier}. પ્રયાસ કરેલ એકમો: {total} ના {count}."
+  },
+  "certificates.eligible": {
+    "message": "પ્રેક્ટિસ પ્રમાણપત્ર અનલૉક કર્યું."
+  },
+  "certificates.notEligible": {
+    "message": "દરેક એકમનો પ્રયાસ કરો અને તેને અનલૉક કરવા માટે સરેરાશ 70% અથવા વધુ રાખો."
+  },
+  "certificates.print": {
+    "message": "પ્રમાણપત્ર છાપો"
+  },
+  "certificates.printRemark": {
+    "message": "પરીક્ષણ ટિપ્પણી છાપો"
+  },
+  "certificates.sheetTitle": {
+    "message": "પ્રેક્ટિસ પ્રમાણપત્ર"
+  },
+  "certificates.sheetAward": {
+    "message": "આ પ્રેક્ટિસ રેકોર્ડને એનાયત કરવામાં આવે છે"
+  },
+  "certificates.sheetBody": {
+    "message": "{subject} ({code}) ના તમામ એકમો {tier} પ્રેક્ટિસ બેજ સાથે પૂર્ણ કરવા માટે."
+  },
+  "certificates.sheetFoot": {
+    "message": "માત્ર પ્રેક્ટિસ કરો · સત્તાવાર કૉલેજ પ્રમાણપત્ર નથી"
+  },
+  "certificates.remarkTitle": {
+    "message": "પરીક્ષણ ટિપ્પણી"
+  },
+  "certificates.remarkBody": {
+    "message": "{subject}: {score}% ({correct}/{total}) આ ઉપકરણ પર પ્રેક્ટિસ ટેસ્ટમાં."
+  },
+  "certificates.takeTest": {
+    "message": "પ્રેક્ટિસ ટેસ્ટ લો"
+  },
+  "exams.title": {
+    "message": "પરીક્ષા પેપર પ્રેક્ટિસ"
+  },
+  "exams.intro": {
+    "message": "આ BVM ઇન્ડેક્સમાં સૂચિબદ્ધ અંતિમ-સેમેસ્ટર પેપર છે. પ્રશ્નપત્રો પોતે હજુ સુધી પૂરા પાડવામાં આવ્યા નથી."
+  },
+  "exams.note": {
+    "message": "અહીં કંઈપણ શોધાયેલ નથી. જ્યારે વાસ્તવિક પીડીએફ આવશે, ત્યારે દરેક પંક્તિ વાસ્તવિક કાગળ ખોલશે."
+  },
+  "exams.listTitle": {
+    "message": "2015-16 થી પેપર યાદી"
+  },
+  "exams.paperSoon": {
+    "message": "પીડીએફ ટૂંક સમયમાં આવી રહ્યું છે"
+  },
+  "exams.takeTest": {
+    "message": "તેના બદલે જનરેટ કરેલ પરીક્ષણો સાથે પ્રેક્ટિસ કરો"
   }
 }

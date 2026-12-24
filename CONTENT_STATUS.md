@@ -2,7 +2,9 @@
 
 Status values: **not started** → **drafted** → **checked** → **published**
 
-**24 December update:** the new English class notes were added to the business-letter topic (three-paragraph body, correct date and enclosures) and a new checked practical page, `Practical 1: Autobiography`, was created. Hindi and Gujarati drafts were regenerated for both. Source rules were recorded: W3Schools for Web Technology content, Bhargava for Basic Electronics theory and V.K. Mehta for its numericals. The 7 temporary demo pages remain hidden. All real translated files are still `ai-draft`. Content checker and typecheck pass; the three-locale build was re-run after these changes.
+**24 December update:** the new English class notes were added to the business-letter topic (three-paragraph body, correct date and enclosures) and a new checked practical page, `Practical 1: Autobiography`, was created. Hindi and Gujarati drafts were regenerated for both. Source rules were recorded: W3Schools for Web Technology content, Bhargava for Basic Electronics theory and V.K. Mehta for its numericals. The owner approved all six website suggestions, so practice tests, results and insights, badges, certificates, printable remarks and an exam-paper scaffold were added. The 7 temporary demo pages remain hidden. All real translated files are still `ai-draft`. Content checker, typecheck and the three-locale build pass.
+
+**Practice feature status:** the question bank starts with 40 questions across Mathematics-II, Basic Electronics, EGD, English and Seminar. It grows as more topics are checked. The exam-paper page only lists the papers named in `ref/Exam Papers.pdf`; the real paper PDFs are still needed.
 
 - **not started**: no file yet.
 - **drafted**: file exists, `status: draft` (not shown on the live site).

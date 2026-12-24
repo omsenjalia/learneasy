@@ -117,6 +117,21 @@ const config: Config = {
           position: 'right',
         },
         {
+          to: '/tests',
+          label: 'Tests',
+          position: 'right',
+        },
+        {
+          to: '/exam-practice',
+          label: 'Exam papers',
+          position: 'right',
+        },
+        {
+          to: '/certificates',
+          label: 'Certificates',
+          position: 'right',
+        },
+        {
           type: 'docSidebar',
           sidebarId: 'subjectsSidebar',
           label: 'Subjects',
