@@ -2,6 +2,56 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Latest update — 24 December 2026
+
+**New material found in `ref/`**
+- `ref/english/new topic.txt` — class notes for the business-letter body (correct date,
+  three-paragraph plan, phone/email placement, enclosures) and **E-P-1 Autobiography**
+  (definition and four-paragraph blueprint).
+- `ref/B.E/N.N. Bhargava- Basic Electronics and linear circuits - For Theory.pdf` replaced the old
+  single Bhargava PDF.
+- `ref/B.E/Electronics-VK-Mehta - For Numericals.pdf` added. It is a large scanned book with no
+  text layer, so extracting examples needs OCR; no numerical was changed in this session.
+- `ref/Exam Papers.pdf` is only an **index** of BVM exam papers from 2015-16 to 2025-26. It does
+  **not** contain the question papers themselves. Ask the owner for the actual paper PDFs before
+  building paper-based practice.
+
+**Source rules given by the owner (recorded in `prompt.md` and `CONTENT_STATUS.md`)**
+- Web Technology: follow the 112SB syllabus for the topics and use **W3Schools** as the content
+  reference. Write original explanations; do not copy W3Schools word for word. Every topic keeps
+  `<LiveCode>`. No Web Technology placeholder was rewritten yet — wait for the owner's go-ahead.
+- Basic Electronics: **Bhargava for theory, V.K. Mehta for numericals**. Existing examples must be
+  audited against V.K. Mehta when B.E is revised; no example wording was changed in this session.
+
+**Work completed this session**
+- Business-letter topic updated with the class notes: full date example, the three-paragraph body
+  table, an `Enclosures:` subsection, a fourth worked example and extra practice/recap lines.
+- New checked practical page: `Practical 1: Autobiography`, built from the E-P-1 blueprint with
+  aim, four steps, worked examples, do/don't table, viva alert and answers. No real personal data
+  was invented; placeholders such as `[Your Name]` are used.
+- Hindi and Gujarati `ai-draft` versions regenerated for both changed English pages.
+- Five `_category_.json` files got unique sidebar `key` values. The English practical made two
+  categories both labelled "Practicals"; without unique keys the hi/gu build failed. This is fixed.
+- Trackers updated. `npm run check:content`, `npm run typecheck` and the full three-locale
+  `npm run build` pass. All four new/changed URLs returned HTTP 200 on a local preview at
+  `http://localhost:3003/` and on the live site after deploy. Deployed to Cloudflare as version
+  `83d3f214-a5b1-49ee-a5cf-0fc9675a09e3`.
+
+**Website suggestions received — NOT built yet**
+AI-generated tests; AI-generated test summary and insights; practice based on end-semester papers;
+subject certifications; proficiency badges; test-based remark certificate generation.
+`prompt.md` says never add features that are not in it, so these are recorded here only. An
+untracked `src/lib/progress.ts` file already contains localStorage helpers for attempts, badges
+and certificate eligibility; it is not imported anywhere and was left untouched. Ask the owner
+before adding any of these features to the master plan.
+
+**Next decisions needed from the owner**
+1. Which of the six suggested features should be added to `prompt.md` and in what order?
+2. Should the eight Web Technology placeholders now be written from W3Schools, and should the
+   Basic Electronics examples now be reworked from V.K. Mehta?
+3. Actual end-semester paper PDFs are needed for paper-based practice; the supplied PDF is only a
+   list of exam names.
+
 ## Latest update — 23 December 2026
 
 - **Final quick pass (same day).** The seven temporary demo pages are now `draft: true`, so
@@ -77,9 +127,9 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
-**Latest work:** all seven Exercise 1 REF/RREF examples added to the Lecture 1 matrix topic,
-with matching Hindi/Gujarati drafts; trackers updated. Deployed as version
-`7342554e-cda6-400e-ac8e-1807d2e2d7e2` and all three language URLs checked.
+**Latest work:** English class notes added to the business-letter topic and a new checked
+`Practical 1: Autobiography` page created, with Hindi/Gujarati drafts. Source rules for Web
+Technology and Basic Electronics recorded. Content checker, typecheck and three-locale build pass.
 
 ---
 
@@ -273,7 +323,9 @@ Sources used:
 - `ref/EGD/ENGINEERING DRAWING BY N.D BHATT.pdf` — construction rules checked against the
   extracted text; not copied word for word.
 - `ref/EGD/practical/102ES_Laboratory Manual.pdf` — index/structure only, not copied.
-- `ref/B.E/N.N. Bhargava- Basic Electronics and linear circuits.pdf` — Units 1, 2 and 4.
+- `ref/B.E/N.N. Bhargava- Basic Electronics and linear circuits - For Theory.pdf` — theory source.
+- `ref/B.E/Electronics-VK-Mehta - For Numericals.pdf` — numerical source (scanned; OCR needed).
+- `ref/Exam Papers.pdf` — index of BVM exam papers only, not the papers themselves.
 - `ref/english/…Indeed.com Canada.pdf` was damaged; the Indeed article was read from the URL
   the owner supplied (updated 19 November 2025).
 

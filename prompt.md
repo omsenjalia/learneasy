@@ -179,9 +179,9 @@ Sections, in this order:
 **Subject-specific extras**
 
 - Maths-II: numbered steps for each method; check the final answer by substituting back.
-- Basic Electronics: always include the circuit diagram, key formulas in a table, and a waveform graph where relevant.
+- Basic Electronics: always include the circuit diagram, key formulas in a table, and a waveform graph where relevant. **Source rule (24 December 2026): use N.N. Bhargava for theory and V.K. Mehta for numericals.**
 - EGD: drawing procedures as numbered steps with one figure per step.
-- Web Technology: every topic has an editable live example.
+- Web Technology: every topic has an editable live example. **Source rule (24 December 2026): follow the 112SB syllabus for the topic list and use W3Schools as the content reference. Write original explanations; do not copy W3Schools pages word for word.**
 - English: do/don't tables and example sentences.
 
 ---

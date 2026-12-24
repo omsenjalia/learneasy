@@ -2,7 +2,7 @@
 
 Status values: **not started** → **drafted** → **checked** → **published**
 
-**23 December update:** the 7 temporary demo pages are hidden (`draft: true`) and no longer build. All 60 real translated files are still `ai-draft`. A structural audit found and repaired Hindi step markers and maths order in 15 topics; 11 Gujarati files still have minor maths-order/step-marker differences to finish. All 30 real live topics have both language drafts. Content checker, typecheck and the three-locale build pass.
+**24 December update:** the new English class notes were added to the business-letter topic (three-paragraph body, correct date and enclosures) and a new checked practical page, `Practical 1: Autobiography`, was created. Hindi and Gujarati drafts were regenerated for both. Source rules were recorded: W3Schools for Web Technology content, Bhargava for Basic Electronics theory and V.K. Mehta for its numericals. The 7 temporary demo pages remain hidden. All real translated files are still `ai-draft`. Content checker and typecheck pass; the three-locale build was re-run after these changes.
 
 - **not started**: no file yet.
 - **drafted**: file exists, `status: draft` (not shown on the live site).
@@ -11,7 +11,7 @@ Status values: **not started** → **drafted** → **checked** → **published**
 
 This file lists syllabus units. Individual topic rows are added as topic files arrive.
 
-Last updated: 2026-12-22 (new maths tutorial topic, EGD figure library and practical pages, and machine-translated Hindi/Gujarati drafts)
+Last updated: 2026-12-24 (English class notes, Autobiography practical and source-rule decisions)
 
 ---
 
@@ -69,6 +69,11 @@ Units 1–4 cover the midsemester portion from the Bhargava textbook and the 113
 Units 5–7 use Bhargava for BJT; op-amp and communication facts were checked against the
 datasheets and formula references listed in each topic.
 
+From 24 December, the owner's source rule is: **Bhargava for theory, V.K. Mehta for numericals**.
+The single Bhargava PDF was replaced in `ref/B.E/` by a theory-only file and a separate V.K. Mehta
+numericals file. Existing examples must be audited against that rule when the B.E topics are next
+revised; no numerical wording was changed in this session.
+
 ## Engineering Graphics and Design (102ES)
 
 | Unit | Topic | Status |
@@ -107,8 +112,10 @@ All six theory units also carry multiple dimension-derived figures with alt text
 
 ## Web Technology (112SB)
 
-All eight units are **drafted** placeholders (hidden). No lecture material has arrived yet.
-Each placeholder lists the syllabus subtopics for that unit.
+All eight units are **drafted** placeholders (hidden). Each placeholder lists the syllabus
+subtopics for that unit. On 24 December the owner said to use **W3Schools** as the content
+reference, with the 112SB syllabus as the topic list. No Web Technology topic was rewritten in
+this session; wait for the owner's go-ahead before drafting them.
 
 | Unit | Topic | Status |
 | --- | --- | --- |
@@ -130,8 +137,13 @@ Each placeholder lists the syllabus subtopics for that unit.
 | 3 | Identifying common errors | drafted (placeholder) |
 | 4 | Nature and style of sensible writing | drafted (placeholder) |
 | 5 | Writing practices | drafted (placeholder) |
-| 6 | Language skills — business letter formats | checked |
+| 6 | Language skills — business letter formats | checked (updated 24 Dec with class notes) |
 | 6 | Language skills — other letter types, listening and speaking labs | drafted (placeholder) |
+| Practical | E-P-1: Autobiography | checked |
+
+The business-letter page now includes the class note's three-paragraph body plan, correct date
+and `Enclosures:` line. The new Autobiography practical uses the E-P-1 blueprint from
+`ref/english/new topic.txt`.
 
 ## Seminar (116ES)
 
