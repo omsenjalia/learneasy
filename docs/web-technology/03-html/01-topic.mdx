@@ -1,69 +1,414 @@
 ---
-title: "HTML"
+title: "HTML: page structure, links, tables and forms"
 subject_code: 112SB
 unit: 3
-status: draft
-last_checked: "2026-12-22"
+status: checked
+last_checked: "2026-12-24"
 sources:
   - "112SB syllabus, Unit 3 (HTML)"
+  - "W3Schools, HTML Tutorial — https://www.w3schools.com/html/"
+  - "W3Schools, HTML Basic — https://www.w3schools.com/html/html_basic.asp"
+  - "W3Schools, HTML Introduction and Elements — https://www.w3schools.com/html/html_intro.asp, https://www.w3schools.com/html/html_elements.asp"
+  - "W3Schools, Attributes, Links, Lists, Tables, Images and Forms — https://www.w3schools.com/html/html_attributes.asp, https://www.w3schools.com/html/html_links.asp, https://www.w3schools.com/html/html_lists.asp, https://www.w3schools.com/html/html_tables.asp, https://www.w3schools.com/html/html_images.asp, https://www.w3schools.com/html/html_forms.asp"
+  - "W3Schools, head elements, entities, XHTML and iframes — https://www.w3schools.com/html/html_head.asp, https://www.w3schools.com/html/html_entities.asp, https://www.w3schools.com/html/html_xhtml.asp, https://www.w3schools.com/html/html_iframe.asp"
 ---
 
 ## What you'll learn
 
-- Basic tags, formatting and comments
-- Links, lists, tables, images and forms
-- XHTML, meta tags, character entities and frames
+- How an HTML page is built from elements, tags and attributes.
+- How to add headings, formatting, comments, colours, links, lists, images, tables and forms.
+- What meta tags, character entities, XHTML and iframes do.
+- How a browser turns HTML into the page you see, and how folders affect links.
 
-**Syllabus reference:** 112SB, Unit 3. No lecture material has been supplied for this unit yet.
+**Syllabus reference:** 112SB, Unit 3 — HTML. The explanations here are original; W3Schools is used
+as the reference tutorial.
 
 ## Why it matters
 
-Content will be added when class material for this unit arrives.
+Every web page starts as HTML. CSS changes how it looks and JavaScript makes it react, but both
+need HTML underneath. If you know which tag does which job, you can read any page source, fix a
+broken layout and build the practicals in this subject.
 
 ## Before you start
 
-- Nothing yet.
+- You can open a text editor and save a file as `page.html`.
+- Unit 1 introduced HTTP: the browser asks a server for a page and the server sends it back.
+- No programming experience is needed. HTML marks up content; it does not run steps like a program.
 
 ## The core idea
 
-Placeholder only. This page is hidden from the live site until it is written and checked.
+HTML means **Hyper Text Markup Language**. "Markup" means labels around content. A label tells the
+browser what a piece of content is: a heading, a paragraph, a link, an image and so on.
+
+:::info[Definition]
+An **HTML element** is a start tag, its content and an end tag, for example
+`<p>This is a paragraph.</p>`. Some elements are empty, such as `<img>`, so they have no end tag.
+:::
+
+A **tag** is the name inside angle brackets. An **attribute** gives extra information inside the
+start tag, for example `href="about.html"` on a link. The browser does not show the tags; it uses
+them to decide what to display.
 
 ## Step by step
 
-Placeholder.
+### 1. Start with the page skeleton
+
+Every page begins with a document type and has a root element:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My first page</title>
+</head>
+<body>
+  <h1>Hello, BVM!</h1>
+  <p>This is my first paragraph.</p>
+</body>
+</html>
+```
+
+- `<!DOCTYPE html>` says this is an HTML5 page. It appears once, at the very top.
+- `<html>` is the root element. `lang="en"` tells browsers and search engines the page language.
+- `<head>` holds information **about** the page. Nothing in it appears as page text.
+- `<title>` names the browser tab and search result.
+- `<body>` holds everything the visitor sees.
+
+### 2. Add headings, paragraphs, formatting and comments
+
+| Tag | Job | Example result |
+| --- | --- | --- |
+| `<h1>` to `<h6>` | Headings, from most to least important | Page title, section title |
+| `<p>` | A paragraph | A block of text |
+| `<strong>` | Important text, usually bold | **Important** |
+| `<em>` | Emphasised text, usually italic | *Emphasis* |
+| `<br>` | A line break inside text | Next line |
+| `<hr>` | A horizontal rule | A dividing line |
+| `<!-- ... -->` | A comment hidden from the page | A note for the writer |
+
+:::tip[Shortcut]
+Use only one `<h1>` for the main title, then `<h2>` for sections. The old `<font>` tag is not used
+in modern HTML. For fonts and colour, use CSS with the `style` attribute or a style sheet.
+:::
+
+### 3. Use attributes correctly
+
+Attributes sit in the start tag and usually look like `name="value"`.
+
+| Attribute | Used on | What it does |
+| --- | --- | --- |
+| `href` | `<a>` | Gives the link destination |
+| `src` | `<img>`, `<iframe>` | Gives the file to load |
+| `alt` | `<img>` | Gives text when the image cannot load |
+| `width`, `height` | `<img>` | Reserves space so the page does not jump |
+| `style` | any element | Adds CSS, for example `style="color: #0d6e5c;"` |
+| `lang` | `<html>` | Declares the page language |
+| `title` | any element | Gives a tooltip and helps screen readers |
+
+### 4. Make links
+
+The `<a>` tag makes a hyperlink. The `href` attribute says where it goes.
+
+```html
+<a href="about.html">About our club</a>
+<a href="https://www.w3schools.com/">W3Schools</a>
+<a href="mailto:club@bvm.example.edu">Email the club</a>
+```
+
+- A **relative URL** such as `about.html` points to a file on the same site.
+- An **absolute URL** such as `https://www.w3schools.com/` points to another website.
+- `target="_blank"` opens the link in a new tab. Use it only when it really helps.
+
+### 5. Make lists
+
+| List type | Tags | When to use |
+| --- | --- | --- |
+| Unordered | `<ul>` and `<li>` | Steps or items with no fixed order |
+| Ordered | `<ol>` and `<li>` | Ranked or numbered items |
+| Description | `<dl>`, `<dt>`, `<dd>` | A term followed by its meaning |
+
+Use `<li>` only inside a list. Do not put text directly inside `<ul>` or `<ol>`.
+
+### 6. Add images
+
+```html
+<img src="images/college.png" alt="BVM Engineering College entrance" width="320" height="180">
+```
+
+- `src` may be relative (`images/college.png`) or a full web address.
+- `alt` is required. It helps a screen reader and appears if the image fails to load.
+- Always give `width` and `height` so the browser reserves the right space.
+
+### 7. Build tables
+
+A table arranges data in rows and columns.
+
+```html
+<table>
+  <caption>Subject codes</caption>
+  <tr>
+    <th>Subject</th>
+    <th>Code</th>
+  </tr>
+  <tr>
+    <td>Mathematics-II</td>
+    <td>105BS</td>
+  </tr>
+</table>
+```
+
+- `<table>` is the container.
+- `<tr>` makes a row.
+- `<th>` makes a header cell.
+- `<td>` makes a normal data cell.
+- Keep the same number of cells in every row.
+
+### 8. Collect input with forms
+
+A form collects data. `<form>` is the container; `<input>` creates the fields.
+
+```html
+<form action="thankyou.html" method="post">
+  <label for="name">Name:</label>
+  <input id="name" name="name" type="text">
+
+  <label for="year">Year:</label>
+  <input id="year" name="year" type="number">
+
+  <input type="checkbox" id="agree" name="agree">
+  <label for="agree">I agree</label>
+
+  <input type="submit" value="Send">
+</form>
+```
+
+- `type="text"` gives one line of text.
+- `type="radio"` allows one choice from several.
+- `type="checkbox"` allows zero or more choices.
+- `type="submit"` sends the form.
+- A `<label>` with `for` matching the input's `id` is easier to tap and read aloud.
+- `action` names the page that receives the data. `method="get"` puts data in the URL;
+  `method="post"` puts it in the request body. Use POST for personal information.
+
+### 9. Use head elements and meta tags
+
+The `<head>` stores metadata: data about the page.
+
+- `<meta charset="utf-8">` lets all characters display correctly.
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0">` makes the page fit a phone.
+- `<meta name="description" content="...">` gives a short summary for search results.
+- `<title>` gives each page its own name in the tab and in search results.
+
+Students never see these on the page, but browsers and search engines do.
+
+### 10. Write special characters with entities
+
+Some characters have a special meaning in HTML. Use an entity when you want to show the character
+itself.
+
+| To show | Write | Meaning |
+| --- | --- | --- |
+| `<` | `&lt;` | Less than |
+| `>` | `&gt;` | Greater than |
+| `&` | `&amp;` | Ampersand |
+| `"` | `&quot;` | Double quote |
+| `'` | `&apos;` | Single quote |
+| A fixed space | `&nbsp;` | Non-breaking space |
+
+Entity names are case sensitive: `&lt;` works, `&LT;` does not.
+
+### 11. Know XHTML rules
+
+**XHTML** is a stricter, XML-based form of HTML. Modern sites use HTML5, but exams may ask for the
+difference.
+
+| HTML allows | XHTML requires |
+| --- | --- |
+| Uppercase tags such as `<P>` | Lowercase tags such as `<p>` |
+| Skipping some end tags | Closing every element |
+| Unquoted attribute values | Quoted values, such as `id="main"` |
+| Loose nesting | Correct nesting: `<b><i>text</i></b>` |
+| No namespace | `xmlns` on `<html>` |
+
+### 12. Understand frames and iframes
+
+Old "frameset" pages split a browser window into several HTML documents. They are not used in new
+sites. The modern tag is `<iframe>`, which embeds one document inside another.
+
+```html
+<iframe src="timetable.html" title="Class timetable" width="360" height="240"></iframe>
+```
+
+The `title` attribute tells screen readers what the frame contains. A link can open inside a named
+iframe by using `target="frame-name"`.
+
+### 13. Follow the page from browser to screen
+
+```mermaid
+flowchart LR
+    A[Browser asks server] --> B[Server sends HTML]
+    B --> C[Browser reads tags]
+    C --> D[Browser fetches CSS, JS and images]
+    D --> E[Page is shown]
+```
+
+A website is a folder of files. `index.html` is the usual home page. Images may sit in an
+`images/` folder. A relative link such as `images/logo.png` works because it is measured from the
+current file's folder. If you move the HTML file without moving the images, the link breaks.
 
 ## Worked examples
 
-Placeholder.
+### Example 1 — A complete small page
+
+**Step 1.** Start with `<!DOCTYPE html>` and `<html lang="en">`.
+
+**Step 2.** Put metadata in `<head>` and visible content in `<body>`.
+
+**Step 3.** Use one heading and one paragraph. Tap Run to see the result.
+
+<LiveCode
+  html={'<h1>Hello, BVM!</h1>\n<p>HTML labels this text as a heading and a paragraph.</p>\n<!-- This comment is hidden in the page. -->'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\nh1 { color: #0d6e5c; }'}
+  js={''}
+  height={220}
+/>
+
+### Example 2 — Links, list and table
+
+**Step 1.** Use `<a href>` for a link.
+
+**Step 2.** Put list items inside `<ul>` and `<li>`.
+
+**Step 3.** Build a table with `<tr>`, `<th>` and `<td>`.
+
+<LiveCode
+  html={'<h2>Useful links</h2>\n<ul>\n  <li><a href="#subjects">Jump to subjects</a></li>\n  <li><a href="https://www.w3schools.com/">W3Schools</a></li>\n</ul>\n<h2 id="subjects">Subject codes</h2>\n<table>\n  <tr><th>Subject</th><th>Code</th></tr>\n  <tr><td>Web Technology</td><td>112SB</td></tr>\n</table>'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\ntable { border-collapse: collapse; }\nth, td { border: 1px solid #777; padding: 6px; }\na { color: #0d6e5c; }'}
+  js={''}
+  height={260}
+/>
+
+### Example 3 — A form with labels
+
+**Step 1.** Wrap the fields in `<form>`.
+
+**Step 2.** Match each `<label for>` to an input `id`.
+
+**Step 3.** Use a submit button. The small script only shows the value on this page; a real form needs a server.
+
+<LiveCode
+  html={'<form>\n  <label for="name">Your name:</label>\n  <input id="name" type="text">\n  <p><label for="year">Year:</label>\n  <input id="year" type="number"></p>\n  <input type="submit" value="Send">\n</form>\n<p id="out"></p>'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\nlabel { display: inline-block; min-width: 70px; }\ninput { min-height: 32px; }'}
+  js={'const form = document.querySelector("form");\nform.addEventListener("submit", (e) => {\n  e.preventDefault();\n  document.getElementById("out").textContent = "Form ready to send: " + document.getElementById("name").value;\n});'}
+  height={260}
+/>
+
+### Example 4 — Character entities in text
+
+**Step 1.** Write the mathematical sign as an entity so the browser does not read it as a tag.
+
+**Step 2.** Use `&nbsp;` when two words must stay together on one line.
+
+```html
+<p>5 &lt; 10 and 10 &gt; 5</p>
+<p>Room&nbsp;IT-204 stays together.</p>
+```
+
+The page shows `5 < 10 and 10 > 5`. The `&lt;` and `&gt;` signs are not treated as tags.
 
 ## See it
 
-Placeholder. Use `<LiveCode>` for an editable example when this topic is written.
+The three LiveCode boxes above are editable. Change one tag, tap **Run**, and compare the preview.
+The diagram below shows how elements nest inside a page.
+
+```mermaid
+flowchart TD
+    A[html] --> B[head]
+    A --> C[body]
+    B --> D[title and meta]
+    C --> E[h1]
+    C --> F[p]
+    C --> G[table or form]
+```
 
 ## Common mistakes
 
+| Don't | Do |
+| --- | --- |
+| Start coding without `<!DOCTYPE html>`. | Put the declaration on the first line. |
+| Write `<img>` without `alt`. | Describe the image in a few words. |
+| Use `<font>` to change fonts. | Use CSS in a `style` attribute or style sheet. |
+| Put `<li>` directly on the page. | Put it inside `<ul>` or `<ol>`. |
+| Use GET for personal data. | Use `method="post"` in the form. |
+| Write raw `<` in visible text. | Write `&lt;`. |
+| Use a full web address for a local image. | Use a relative path such as `images/logo.png`. |
+
 :::warning[Common mistake]
-Placeholder.
+A missing `alt` on an image is the most common mark lost in a basic HTML exercise. The image may
+still appear, but the element is incomplete and screen readers cannot use it.
 :::
 
 ## Exam alert
 
 :::danger[Exam alert]
-Placeholder.
+Expect questions on the difference between a tag, an element and an attribute; the job of `<head>`
+and `<body>`; the tags for links, lists, tables, images and forms; GET versus POST; XHTML rules;
+meta tags; character entities; and iframe versus old framesets. Practical exams often ask you to
+write a short page with a heading, a table and a form. Check every closing tag before you submit.
 :::
 
 ## Quick recap
 
-- Placeholder.
+- HTML labels content; CSS styles it; JavaScript makes it react.
+- A page starts with `<!DOCTYPE html>`, then `<html>`, `<head>` and `<body>`.
+- Attributes give extra information inside a start tag.
+- `<a>`, `<img>`, `<ul>`, `<ol>`, `<table>` and `<form>` build most basic pages.
+- `<label for>` must match the input's `id`.
+- Meta tags live in `<head>` and are not shown as page text.
+- Entities display reserved characters; XHTML is stricter than HTML5.
+- `<iframe>` embeds another page; old framesets are not used in new sites.
 
 ## Practice questions
 
 <details>
-<summary>Placeholder question</summary>
+<summary>1. What is the difference between a tag and an element?</summary>
 
-Placeholder answer.
+A tag is the name in angle brackets, such as `<p>`. The element is the start tag, its content and the end tag: `<p>Text</p>`.
+</details>
+
+<details>
+<summary>2. Where do meta tags go?</summary>
+
+Inside the `<head>` section. They are not shown as page text.
+</details>
+
+<details>
+<summary>3. Why does an image need an alt attribute?</summary>
+
+It gives text when the image cannot load and lets a screen reader describe the image.
+</details>
+
+<details>
+<summary>4. Which form method should carry personal information?</summary>
+
+POST. GET puts the data in the URL where it can be seen.
+</details>
+
+<details>
+<summary>5. How do you write a less-than sign as visible text?</summary>
+
+Use the entity `&lt;`. Writing a raw `<` may be read as the start of a tag.
 </details>
 
 ## Sources
 
-- 112SB syllabus, Unit 3.
+- BVM syllabus 112SB, Unit 3: HTML.
+- W3Schools HTML Tutorial: https://www.w3schools.com/html/
+- W3Schools HTML Basic and Introduction: https://www.w3schools.com/html/html_basic.asp and https://www.w3schools.com/html/html_intro.asp
+- W3Schools HTML Elements and Attributes: https://www.w3schools.com/html/html_elements.asp and https://www.w3schools.com/html/html_attributes.asp
+- W3Schools HTML Links, Lists, Tables, Images and Forms: https://www.w3schools.com/html/html_links.asp, https://www.w3schools.com/html/html_lists.asp, https://www.w3schools.com/html/html_tables.asp, https://www.w3schools.com/html/html_images.asp and https://www.w3schools.com/html/html_forms.asp
+- W3Schools HTML head Elements, Character Entities, XHTML and Iframes: https://www.w3schools.com/html/html_head.asp, https://www.w3schools.com/html/html_entities.asp, https://www.w3schools.com/html/html_xhtml.asp and https://www.w3schools.com/html/html_iframe.asp
+
+All explanations and examples here are written originally for LearnEasy; W3Schools is used as the reference tutorial.

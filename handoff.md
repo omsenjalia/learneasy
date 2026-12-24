@@ -2,6 +2,30 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Latest update — 24 December 2026 (Web Technology HTML, session interrupted)
+
+- The owner said “go” for the next phase: write Web Technology Unit 3 from W3Schools, starting
+  with HTML.
+- The placeholder at `docs/web-technology/03-html/01-topic.mdx` was replaced with a **checked**
+  topic, `HTML: page structure, links, tables and forms`. It follows the 112SB Unit 3 syllabus and
+  uses W3Schools as the reference. Explanations are original, not copied.
+- The topic covers document structure, tags/elements/attributes, headings, formatting, comments,
+  colour through CSS, links, lists, images, tables, forms, head/meta tags, character entities,
+  XHTML, iframes/old framesets, browser flow and site folder structure. It has four worked
+  examples, three editable `<LiveCode>` boxes, a do/don't table, exam alert, recap and five practice
+  questions. Sources list the W3Schools pages used.
+- `npm run check:content`, `npm run typecheck` and the full three-locale `npm run build` passed
+  after the English topic was written (94 live topics).
+- A Hindi `ai-draft` translation was generated at
+  `i18n/hi/docusaurus-plugin-content-docs/current/web-technology/03-html/01-topic.mdx`.
+- **Gujarati translation is not finished.** `scripts/generate-translations.py` was interrupted twice
+  while generating Gujarati; no Gujarati Web Technology HTML file exists yet. Rerun
+  `python scripts/generate-translations.py docs/web-technology/03-html/01-topic.mdx` and then
+  rebuild before any deploy.
+- **Not deployed.** No Web Technology questions were added to the practice question bank yet.
+- This work is being committed and pushed at the owner's request. Do not continue building in this
+  session; the owner left.
+
 ## Latest update — 24 December 2026
 
 **New material found in `ref/`**
