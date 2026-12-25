@@ -2,6 +2,14 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Matrices restructure (25 December 2026, branch `restructure`)
+
+- Matrices is now 4 topics and 10 subtopic pages, with blue LearnEasy boxes. See `AGENTS.md`.
+- Examples 1-14 moved unchanged. KaTeX pinned to match the renderer.
+- Old hi/gu Matrices chapter pages removed; those languages need regenerating for the new pages.
+- Not deployed.
+- Blue LearnEasy boxes added to 31 finished lessons in the other subjects (English only). Full plain-words rewrite of those lessons is still to do.
+
 ## Latest update — 25 December 2026 (second session — Mathematics-II matrices topic extended, deployed)
 
 - The owner updated `ref/maths/matrix/note-day1.txt` with new Lecture 1 pages (ex 05 RREF conversion,

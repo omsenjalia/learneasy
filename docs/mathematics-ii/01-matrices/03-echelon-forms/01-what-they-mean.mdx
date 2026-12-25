@@ -1,0 +1,49 @@
+---
+title: "What REF and RREF mean"
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "105BS syllabus, Unit 1 (Matrices)"
+  - "Lecture 1 notes (ref/maths/matrix/note-day1.txt)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Picture stairs going down to the right. Each step starts with a 1. That shape is REF.
+:::
+
+We tidy a matrix into a **staircase** so it is easy to read. REF is the staircase. RREF is the staircase fully cleaned.
+
+## How to do it
+
+:::info[LearnEasy:]
+RREF is the same stairs after sweeping: above and below every step's 1 there is only 0.
+:::
+
+The first non-zero number in a row is its **leading entry**.
+
+**REF** (row echelon form) needs three things:
+
+1. Every leading entry is 1.
+2. Rows of all zeros are at the bottom.
+3. Each leading 1 is further right than the one above it.
+
+**RREF** (reduced row echelon form) needs one more:
+
+4. In a column with a leading 1, every other number is 0.
+
+$$
+\text{REF: } \begin{bmatrix}1&5&2\\0&1&4\\0&0&1\end{bmatrix}
+$$
+
+$$
+\text{RREF: } \begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}
+$$
+
+## Remember
+
+REF: staircase. RREF: staircase, plus zeros above each leading 1 too.
