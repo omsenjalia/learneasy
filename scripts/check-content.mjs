@@ -16,6 +16,15 @@ import path from 'node:path';
 import process from 'node:process';
 import yaml from 'js-yaml';
 import katex from 'katex';
+import {createRequire} from 'node:module';
+
+// The KaTeX stylesheet (top-level package) must match the renderer used by rehype-katex.
+const requireHere = createRequire(import.meta.url);
+const renderer = createRequire(requireHere.resolve('rehype-katex'))('katex').version;
+if (renderer !== katex.version) {
+  console.error(`KaTeX version mismatch: stylesheet ${katex.version}, renderer ${renderer}.`);
+  process.exit(1);
+}
 
 const ROOT = process.cwd();
 const DOCS_DIR = path.join(ROOT, 'docs');
