@@ -1,0 +1,48 @@
+---
+title: "Canvas and drag and drop"
+subject_code: 112SB
+unit: 4
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 4 (HTML5)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Canvas is a blank drawing sheet. Drag and drop is picking up a toy and putting it in a box.
+:::
+
+`<canvas>` is an area you draw on with JavaScript.
+
+## How to do it
+
+:::info[LearnEasy:]
+Take a sheet, pick up a brush, paint.
+:::
+
+<LiveCode code={`<canvas id="c" width="200" height="100"></canvas>
+<script>
+  const pen = document.getElementById("c").getContext("2d");
+  pen.fillStyle = "blue";
+  pen.fillRect(20, 20, 100, 50);
+</script>`} />
+
+**Drag and drop:**
+
+1. Give the item `draggable="true"`.
+2. On `dragstart`, save what is being dragged.
+3. On `dragover`, call `preventDefault()` to allow dropping.
+4. On `drop`, move the item.
+
+## Try it
+
+Which step allows the drop?
+
+<details><summary>Answer</summary>Calling `preventDefault()` on `dragover`.</details>
+
+## Remember
+
+Canvas draws with script. Drag and drop needs `draggable` and three events.

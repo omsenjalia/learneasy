@@ -1,0 +1,53 @@
+---
+title: "Audio and video"
+subject_code: 112SB
+unit: 4
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 4 (HTML5)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+The page now has its own music player and TV built in.
+:::
+
+`<audio>` plays sound and `<video>` plays film, with no plug-in.
+
+## How to do it
+
+:::info[LearnEasy:]
+Put in the disc and add the buttons.
+:::
+
+```html
+<video controls width="320">
+  <source src="lesson.mp4" type="video/mp4">
+  Your browser cannot play this video.
+</video>
+
+<audio controls>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+```
+
+| Attribute | Does |
+|---|---|
+| `controls` | Shows play and volume buttons |
+| `autoplay` | Starts by itself (browsers often block it unless muted) |
+| `loop` | Repeats |
+| `muted` | No sound at start |
+| `poster` | Picture shown before a video plays |
+
+## Try it
+
+How do you show the play button?
+
+<details><summary>Answer</summary>Add `controls`.</details>
+
+## Remember
+
+Use `controls`, and give a `source` with its type.

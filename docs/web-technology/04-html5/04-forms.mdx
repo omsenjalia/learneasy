@@ -1,0 +1,50 @@
+---
+title: "New input types, form elements and attributes"
+subject_code: 112SB
+unit: 4
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 4 (HTML5)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A form with the right slot for each thing stops you putting a coin in the letter box.
+:::
+
+HTML5 forms can check many mistakes before anything is sent.
+
+## How to do it
+
+:::info[LearnEasy:]
+Choose the right slot, then add the rules.
+:::
+
+| Kind | Examples |
+|---|---|
+| Input types | `email`, `url`, `tel`, `number`, `range`, `date`, `time`, `color`, `search` |
+| Form elements | `<datalist>` (suggestions), `<output>` (a result) |
+| Attributes | `required`, `placeholder`, `pattern`, `min`, `max`, `autofocus`, `autocomplete`, `multiple` |
+
+<LiveCode code={`<form>
+  <input type="email" placeholder="Email" required>
+  <input type="number" min="1" max="8" placeholder="Semester">
+  <input list="branch" placeholder="Branch">
+  <datalist id="branch"><option value="IT"><option value="Civil"></datalist>
+  <button>Check</button>
+</form>`} />
+
+The server must still check the data, because browser checks can be bypassed.
+
+## Try it
+
+Which attribute stops an empty field being sent?
+
+<details><summary>Answer</summary>`required`</details>
+
+## Remember
+
+Right type, right rules, and check again on the server.
