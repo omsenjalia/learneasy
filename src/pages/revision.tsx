@@ -51,6 +51,9 @@ export default function Revision(): React.JSX.Element {
         <h1>
           <Translate id="revision.title">Revision sheets</Translate>
         </h1>
+        <p>
+          <Link to={`${base}/formulas`}>Formulas only sheets</Link>
+        </p>
         <div className={styles.controls}>
           <select
             aria-label="Subject"

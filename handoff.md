@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## Formula sheets and BE quiz (25 December 2026, pushed to main at the owner's request)
+
+- New `/formulas` page (data in `src/data/formulas.ts`), linked from Revision sheets. 8 new BE quiz questions.
+- Still needed: more subjects' sheets, BE videos and hi/gu pages; check BE pages against sir's original notes.
+
 ## Basic Electronics class notes (25 December 2026, pushed to main at the owner's request)
 
 - Sir's notes for Units 1 and 2 added as 8 subtopic pages (English). Full chapter pages kept below them.
