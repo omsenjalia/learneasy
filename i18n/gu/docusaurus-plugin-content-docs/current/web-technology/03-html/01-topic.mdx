@@ -1,0 +1,415 @@
+---
+title: "HTML: પૃષ્ઠ માળખું, લિંક્સ, કોષ્ટકો અને સ્વરૂપો"
+subject_code: 112SB
+unit: 3
+status: checked
+last_checked: "2026-12-24"
+sources:
+  - "112SB syllabus, Unit 3 (HTML)"
+  - "W3Schools, HTML Tutorial — https://www.w3schools.com/html/"
+  - "W3Schools, HTML Basic — https://www.w3schools.com/html/html_basic.asp"
+  - "W3Schools, HTML Introduction and Elements — https://www.w3schools.com/html/html_intro.asp, https://www.w3schools.com/html/html_elements.asp"
+  - "W3Schools, Attributes, Links, Lists, Tables, Images and Forms — https://www.w3schools.com/html/html_attributes.asp, https://www.w3schools.com/html/html_links.asp, https://www.w3schools.com/html/html_lists.asp, https://www.w3schools.com/html/html_tables.asp, https://www.w3schools.com/html/html_images.asp, https://www.w3schools.com/html/html_forms.asp"
+  - "W3Schools, head elements, entities, XHTML and iframes — https://www.w3schools.com/html/html_head.asp, https://www.w3schools.com/html/html_entities.asp, https://www.w3schools.com/html/html_xhtml.asp, https://www.w3schools.com/html/html_iframe.asp"
+translation_status: ai-draft
+---
+
+## તમે શું શીખશો
+
+- તત્વો, ટૅગ્સ અને વિશેષતાઓમાંથી HTML પૃષ્ઠ કેવી રીતે બને છે.
+- હેડિંગ, ફોર્મેટિંગ, ટિપ્પણીઓ, રંગો, લિંક્સ, સૂચિઓ, છબીઓ, કોષ્ટકો અને ફોર્મ્સ કેવી રીતે ઉમેરવું.
+- મેટા ટૅગ્સ, કેરેક્ટર એન્ટિટીઝ, XHTML અને iframes શું કરે છે.
+- તમે જુઓ છો તે પૃષ્ઠમાં બ્રાઉઝર HTML કેવી રીતે ફેરવે છે અને ફોલ્ડર્સ લિંક્સને કેવી રીતે અસર કરે છે.
+
+**સિલેબસ સંદર્ભ:** 112SB, યુનિટ 3 — HTML. અહીં સ્પષ્ટતાઓ મૂળ છે; W3Schools નો ઉપયોગ થાય છે
+સંદર્ભ ટ્યુટોરીયલ તરીકે.
+
+## આ કેમ મહત્વનું છે
+
+દરેક વેબ પેજ HTML તરીકે શરૂ થાય છે. CSS તે કેવી રીતે દેખાય છે તે બદલે છે અને JavaScript તેને પ્રતિક્રિયા આપે છે, પરંતુ
+બંનેને નીચે HTML ની ​​જરૂર છે. જો તમને ખબર હોય કે કયો ટેગ કયું કામ કરે છે, તો તમે કોઈપણ પૃષ્ઠ સ્રોત વાંચી શકો છો,
+તૂટેલા લેઆઉટને ઠીક કરી શકો છો અને આ વિષયમાં પ્રેક્ટિકલ બનાવી શકો છો.
+
+## શરૂ કરતાં પહેલાં
+
+- તમે ટેક્સ્ટ એડિટર ખોલી શકો છો અને ફાઇલને `page.html`તરીકે સાચવી શકો છો.
+- યુનિટ 1એ HTTP રજૂ કર્યું: બ્રાઉઝર સર્વરને પૃષ્ઠ માટે પૂછે છે અને સર્વર તેને પાછું મોકલે છે.
+- કોઈ પ્રોગ્રામિંગ અનુભવની જરૂર નથી. HTML સામગ્રીને માર્કઅપ કરે છે; તે પ્રોગ્રામ જેવા પગલાઓ ચલાવતું નથી.
+
+## મુખ્ય વિચાર
+
+HTML નો અર્થ છે **હાયપર ટેક્સ્ટ માર્કઅપ લેંગ્વેજ**. "માર્કઅપ" એટલે સામગ્રીની આસપાસના લેબલ. એક લેબલ
+બ્રાઉઝરને જણાવે છે કે સામગ્રીનો ભાગ શું છે: એક મથાળું, એક ફકરો, એક લિંક, એક છબી અને તેથી વધુ.
+
+:::info[વ્યાખ્યા]
+ઉદાહરણ તરીકે **HTML એલિમેન્ટ** એ સ્ટાર્ટ ટેગ, તેની સામગ્રી અને એન્ડ ટેગ છે
+`<p>This is a paragraph.</p>`. કેટલાક ઘટકો ખાલી છે, જેમ કે `<img>`, તેથી તેમની પાસે કોઈ અંતિમ ટૅગ નથી.
+:::
+
+A **ટેગ** એ કોણ કૌંસની અંદરનું નામ છે. એક **લક્ષણ** અંદર વધારાની માહિતી આપે છે
+સ્ટાર્ટ ટેગ, ઉદાહરણ તરીકે `href="about.html"` એક લિંક પર. બ્રાઉઝર ટૅગ્સ બતાવતું નથી; તે વાપરે છે
+શું પ્રદર્શિત કરવું તે તેઓ નક્કી કરે છે.
+
+## પગલું પગલું
+
+### 1. પૃષ્ઠ હાડપિંજર સાથે પ્રારંભ કરો
+
+દરેક પૃષ્ઠ દસ્તાવેજના પ્રકારથી શરૂ થાય છે અને તેમાં રુટ ઘટક છે:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My first page</title>
+</head>
+<body>
+  <h1>Hello, BVM!</h1>
+  <p>This is my first paragraph.</p>
+</body>
+</html>
+```
+
+- `<!DOCTYPE html>` કહે છે કે આ એક HTML5 પૃષ્ઠ છે. તે ખૂબ જ ટોચ પર, એકવાર દેખાય છે.
+- `<html>` એ મૂળ તત્વ છે. `lang="en"` બ્રાઉઝર અને સર્ચ એન્જિનને પેજની ભાષા કહે છે.
+- `<head>` પૃષ્ઠ વિશે** માહિતી ધરાવે છે. તેમાં કંઈપણ પેજ ટેક્સ્ટ તરીકે દેખાતું નથી.
+- `<title>` બ્રાઉઝર ટેબ અને શોધ પરિણામને નામ આપે છે.
+- `<body>` મુલાકાતી જુએ છે તે બધું ધરાવે છે.
+
+### 2. હેડિંગ, ફકરા, ફોર્મેટિંગ અને ટિપ્પણીઓ ઉમેરો
+
+| ટૅગ કરો | જોબ | ઉદાહરણ પરિણામ |
+| --- | --- | --- |
+| `<h1>` થી `<h6>` | મથાળાઓ, સૌથી ઓછા મહત્વપૂર્ણ | પૃષ્ઠ શીર્ષક, વિભાગનું શીર્ષક |
+| `<p>` | એક ફકરો | ટેક્સ્ટનો એક બ્લોક |
+| `<strong>` | મહત્વપૂર્ણ ટેક્સ્ટ, સામાન્ય રીતે બોલ્ડ | **મહત્વપૂર્ણ** |
+| `<em>` | ભાર મૂકેલ ટેક્સ્ટ, સામાન્ય રીતે ઇટાલિક | *ભાર* |
+| `<br>` | ટેક્સ્ટની અંદર એક લીટી વિરામ | આગલી લાઇન |
+| `<hr>` | એક આડો નિયમ | એક વિભાજન રેખા |
+| `<!-- ... -->` | પૃષ્ઠ પરથી છુપાયેલ ટિપ્પણી | લેખક માટે એક નોંધ |
+
+:::tip[શોર્ટકટ]
+ફક્ત એકનો ઉપયોગ કરો `<h1>` મુખ્ય શીર્ષક માટે, પછી `<h2>` વિભાગો માટે. જૂના `<font>` ટેગનો ઉપયોગ થતો નથી
+આધુનિક HTML માં. ફોન્ટ અને રંગ માટે, સાથે CSS નો ઉપયોગ કરો `style` લક્ષણ અથવા સ્ટાઇલ શીટ.
+:::
+
+### 3. વિશેષતાઓનો યોગ્ય રીતે ઉપયોગ કરો
+
+એટ્રિબ્યુટ્સ સ્ટાર્ટ ટેગમાં બેસે છે અને સામાન્ય રીતે `name="value"`તરીકે સાચવી શકો છો.
+
+| એટ્રિબ્યુટ | જેવો દેખાય છે | પર વપરાય છે તે શું કરે છે |
+| --- | --- | --- |
+| `href` | `<a>` | લિંક ડેસ્ટિનેશન આપે છે |
+| `src` | `<img>`, `<iframe>` | ફાઇલ લોડ કરવા માટે આપે છે |
+| `alt` | `<img>` | જ્યારે ઈમેજ લોડ ન થઈ શકે ત્યારે ટેક્સ્ટ આપે છે |
+| `width`, `height` | `<img>` | જગ્યા અનામત રાખે છે જેથી પૃષ્ઠ કૂદી ન જાય |
+| `style` | કોઈપણ તત્વ | CSS ઉમેરે છે, ઉદાહરણ તરીકે `style="color: #0d6e5c;"` |
+| `lang` | `<html>` | પૃષ્ઠની ભાષા જાહેર કરે છે |
+| `title` | કોઈપણ તત્વ | ટૂલટિપ આપે છે અને સ્ક્રીન રીડર્સને મદદ કરે છે |
+
+### 4. લિંક્સ બનાવો
+
+આ `<a>` ટેગ હાઇપરલિંક બનાવે છે. આ `href` લક્ષણ કહે છે કે તે ક્યાં જાય છે.
+
+```html
+<a href="about.html">About our club</a>
+<a href="https://www.w3schools.com/">W3Schools</a>
+<a href="mailto:club@bvm.example.edu">Email the club</a>
+```
+
+- એક **સંબંધિત URL** જેમ કે `about.html` સમાન સાઇટ પરની ફાઇલ તરફ નિર્દેશ કરે છે.
+- એક **સંપૂર્ણ URL** જેમ કે `https://www.w3schools.com/` બીજી વેબસાઇટ તરફ નિર્દેશ કરે છે.
+- `target="_blank"` લિંકને નવા ટેબમાં ખોલે છે. જ્યારે તે ખરેખર મદદ કરે ત્યારે જ તેનો ઉપયોગ કરો.
+
+### 5. યાદીઓ બનાવો
+
+| સૂચિ પ્રકાર | ટૅગ્સ | ક્યારે વાપરવું |
+| --- | --- | --- |
+| અવ્યવસ્થિત | `<ul>` અને `<li>` | કોઈ નિશ્ચિત ક્રમ વગરના પગલાં અથવા વસ્તુઓ |
+| આદેશ આપ્યો | `<ol>` અને `<li>` | ક્રમાંકિત અથવા ક્રમાંકિત વસ્તુઓ |
+| વર્ણન | `<dl>`, `<dt>`, `<dd>` | તેનો અર્થ અનુસરતો શબ્દ |
+
+ઉપયોગ કરો `<li>` ફક્ત સૂચિની અંદર. ટેક્સ્ટને સીધું અંદર ન મૂકો `<ul>` અથવા `<ol>`તરીકે સાચવી શકો છો.
+
+### 6. છબીઓ ઉમેરો
+
+```html
+<img src="images/college.png" alt="BVM Engineering College entrance" width="320" height="180">
+```
+
+- `src` સંબંધિત હોઈ શકે છે (`images/college.png`) અથવા સંપૂર્ણ વેબ સરનામું.
+- `alt` જરૂરી છે. તે સ્ક્રીન રીડરને મદદ કરે છે અને જો ઈમેજ લોડ થવામાં નિષ્ફળ જાય તો દેખાય છે.
+- હંમેશા આપો `width` અને `height` તેથી બ્રાઉઝર યોગ્ય જગ્યા અનામત રાખે છે.
+
+### 7. કોષ્ટકો બનાવો
+
+કોષ્ટક પંક્તિઓ અને કૉલમમાં ડેટા ગોઠવે છે.
+
+```html
+<table>
+  <caption>Subject codes</caption>
+  <tr>
+    <th>Subject</th>
+    <th>Code</th>
+  </tr>
+  <tr>
+    <td>Mathematics-II</td>
+    <td>105BS</td>
+  </tr>
+</table>
+```
+
+- `<table>` કન્ટેનર છે.
+- `<tr>` એક પંક્તિ બનાવે છે.
+- `<th>` હેડર સેલ બનાવે છે.
+- `<td>` સામાન્ય ડેટા સેલ બનાવે છે.
+- દરેક હરોળમાં સમાન સંખ્યામાં કોષો રાખો.
+
+### 8. ફોર્મ સાથે ઇનપુટ એકત્રિત કરો
+
+એ ફોર્મ ડેટા એકત્રિત કરે છે. `<form>` એ કન્ટેનર છે; `<input>` ક્ષેત્રો બનાવે છે.
+
+```html
+<form action="thankyou.html" method="post">
+  <label for="name">Name:</label>
+  <input id="name" name="name" type="text">
+
+  <label for="year">Year:</label>
+  <input id="year" name="year" type="number">
+
+  <input type="checkbox" id="agree" name="agree">
+  <label for="agree">I agree</label>
+
+  <input type="submit" value="Send">
+</form>
+```
+
+- `type="text"` ટેક્સ્ટની એક લાઇન આપે છે.
+- `type="radio"` અનેકમાંથી એક પસંદગીની મંજૂરી આપે છે.
+- `type="checkbox"` શૂન્ય અથવા વધુ પસંદગીઓને મંજૂરી આપે છે.
+- `type="submit"` ફોર્મ મોકલે છે.
+- `<label>` ઇનપુટ સાથે મેળ ખાતી `for` સાથે `id` ટેપ કરવું અને મોટેથી વાંચવું સરળ છે.
+- `action` એ પેજને નામ આપે છે જે ડેટા મેળવે છે. `method="get"` URL માં ડેટા મૂકે છે;
+  `method="post"` તેને વિનંતીના મુખ્ય ભાગમાં મૂકે છે. વ્યક્તિગત માહિતી માટે POST નો ઉપયોગ કરો.
+
+### 9. હેડ એલિમેન્ટ્સ અને મેટા ટૅગ્સનો ઉપયોગ કરો
+
+આ `<head>` મેટાડેટા સંગ્રહિત કરે છે: પૃષ્ઠ વિશેનો ડેટા.
+
+- `<meta charset="utf-8">` બધા અક્ષરોને યોગ્ય રીતે પ્રદર્શિત કરવા દે છે.
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0">` પૃષ્ઠને ફોન માટે યોગ્ય બનાવે છે.
+- `<meta name="description" content="...">` શોધ પરિણામો માટે ટૂંકો સારાંશ આપે છે.
+- `<title>` દરેક પૃષ્ઠને ટેબમાં અને શોધ પરિણામોમાં તેનું પોતાનું નામ આપે છે.
+
+વિદ્યાર્થીઓ આ પૃષ્ઠ પર ક્યારેય જોતા નથી, પરંતુ બ્રાઉઝર્સ અને સર્ચ એન્જિન કરે છે.
+
+### 10. એકમો સાથે વિશિષ્ટ અક્ષરો લખો
+
+HTML માં કેટલાક અક્ષરોનો વિશેષ અર્થ હોય છે. જ્યારે તમે પાત્ર બતાવવા માંગતા હોવ ત્યારે એન્ટિટીનો ઉપયોગ કરો
+પોતે
+
+| બતાવવા માટે | લખો | અર્થ |
+| --- | --- | --- |
+| `<` | `&lt;` | કરતાં ઓછી છે |
+| `>` | `&gt;` | કરતાં વધુ |
+| `&` | `&amp;` | એમ્પરસેન્ડ |
+| `"` | `&quot;` | ડબલ ક્વોટ |
+| `'` | `&apos;` | એક અવતરણ |
+| એક નિશ્ચિત જગ્યા | `&nbsp;` | નોન-બ્રેકિંગ જગ્યા |
+
+એન્ટિટીના નામ કેસ સંવેદનશીલ છે: `&lt;` કામ કરે છે `&LT;` કરતું નથી.
+
+### 11. XHTML નિયમો જાણો
+
+**XHTML** એ HTMLનું કડક, XML-આધારિત સ્વરૂપ છે. આધુનિક સાઇટ્સ HTML5 નો ઉપયોગ કરે છે, પરંતુ પરીક્ષાઓ
+તફાવત માટે પૂછી શકે છે.
+
+| HTML પરવાનગી આપે છે | XHTML ને |
+| --- | --- |
+| અપરકેસ ટૅગની જરૂર છે જેમ કે `<P>` | લોઅરકેસ ટૅગ્સ જેમ કે `<p>` |
+| કેટલાક અંતિમ ટૅગ્સ છોડવા માટે | દરેક તત્વ બંધ |
+| અવતરિત વિશેષતા મૂલ્યો | અવતરણ કરેલ મૂલ્યો, જેમ કે `id="main"` |
+| છૂટક માળો | યોગ્ય માળખું: `<b><i>text</i></b>` |
+| કોઈ નેમસ્પેસ નથી | `xmlns` ચાલુ `<html>` |
+
+### 12. ફ્રેમ્સ અને આઈફ્રેમ્સ સમજો
+
+જૂના "ફ્રેમસેટ" પૃષ્ઠો બ્રાઉઝર વિન્ડોને કેટલાક HTML દસ્તાવેજોમાં વિભાજિત કરે છે. તેઓ નવા ઉપયોગમાં લેવાતા નથી
+સાઇટ્સ આધુનિક ટેગ `<iframe>`છે, જે એક દસ્તાવેજને બીજામાં એમ્બેડ કરે છે.
+
+```html
+<iframe src="timetable.html" title="Class timetable" width="360" height="240"></iframe>
+```
+
+આ `title` એટ્રિબ્યુટ સ્ક્રીન રીડર્સને કહે છે કે ફ્રેમમાં શું છે.
+નો ઉપયોગ કરીને નામના `target="frame-name"`તરીકે સાચવી શકો છો.
+
+### 13. બ્રાઉઝરથી સ્ક્રીન પર પૃષ્ઠને અનુસરો
+
+```mermaid
+flowchart LR
+    A[Browser asks server] --> B[Server sends HTML]
+    B --> C[Browser reads tags]
+    C --> D[Browser fetches CSS, JS and images]
+    D --> E[Page is shown]
+```
+
+iframe ની અંદર એક લિંક ખુલી શકે છે વેબસાઇટ એ ફાઇલોનું ફોલ્ડર છે. `index.html` એ સામાન્ય હોમ પેજ છે. છબીઓ
+`images/` ફોલ્ડરમાં બેસી શકે છે. સંબંધિત લિંક જેમ કે `images/logo.png` કામ કરે છે કારણ કે તે માંથી માપવામાં આવે છે
+વર્તમાન ફાઇલનું ફોલ્ડર. જો તમે ઈમેજીસને ખસેડ્યા વગર HTML ફાઈલ ખસેડો છો, તો લિંક તૂટી જાય છે.
+
+## ઉકેલેલા ઉદાહરણો
+
+### Example 1 — એક સંપૂર્ણ નાનું પાનું
+
+**Step 1.** સાથે શરૂ કરો `<!DOCTYPE html>` અને `<html lang="en">`તરીકે સાચવી શકો છો.
+
+**Step 2.** મેટાડેટા મૂકો `<head>` અને માં દૃશ્યમાન સામગ્રી `<body>`તરીકે સાચવી શકો છો.
+
+**Step 3.** એક મથાળા અને એક ફકરાનો ઉપયોગ કરો. પરિણામ જોવા માટે રન પર ટૅપ કરો.
+
+<LiveCode
+  html={'<h1>Hello, BVM!</h1>\n<p>HTML labels this text as a heading and a paragraph.</p>\n<!-- This comment is hidden in the page. -->'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\nh1 { color: #0d6e5c; }'}
+  js={''}
+  height={220}
+/>
+
+### Example 2 — લિંક્સ, સૂચિ અને ટેબલ
+
+**Step 1.** ઉપયોગ કરો `<a href>` લિંક માટે.
+
+**Step 2.** યાદી વસ્તુઓ અંદર મૂકો `<ul>` અને `<li>`તરીકે સાચવી શકો છો.
+
+**Step 3.** સાથે ટેબલ બનાવો `<tr>`, `<th>` અને `<td>`તરીકે સાચવી શકો છો.
+
+<LiveCode
+  html={'<h2>Useful links</h2>\n<ul>\n  <li><a href="#subjects">Jump to subjects</a></li>\n  <li><a href="https://www.w3schools.com/">W3Schools</a></li>\n</ul>\n<h2 id="subjects">Subject codes</h2>\n<table>\n  <tr><th>Subject</th><th>Code</th></tr>\n  <tr><td>Web Technology</td><td>112SB</td></tr>\n</table>'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\ntable { border-collapse: collapse; }\nth, td { border: 1px solid #777; padding: 6px; }\na { color: #0d6e5c; }'}
+  js={''}
+  height={260}
+/>
+
+### Example 3 — લેબલ્સ સાથેનું ફોર્મ
+
+**Step 1.** ક્ષેત્રોને અંદર લપેટી `<form>`તરીકે સાચવી શકો છો.
+
+**Step 2.** દરેક મેચ `<label for>` ઇનપુટ માટે `id`તરીકે સાચવી શકો છો.
+
+**Step 3.** સબમિટ બટનનો ઉપયોગ કરો. નાની સ્ક્રિપ્ટ ફક્ત આ પૃષ્ઠ પરની કિંમત દર્શાવે છે; વાસ્તવિક સ્વરૂપને સર્વરની જરૂર છે.
+
+<LiveCode
+  html={'<form>\n  <label for="name">Your name:</label>\n  <input id="name" type="text">\n  <p><label for="year">Year:</label>\n  <input id="year" type="number"></p>\n  <input type="submit" value="Send">\n</form>\n<p id="out"></p>'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\nlabel { display: inline-block; min-width: 70px; }\ninput { min-height: 32px; }'}
+  js={'const form = document.querySelector("form");\nform.addEventListener("submit", (e) => {\n  e.preventDefault();\n  document.getElementById("out").textContent = "Form ready to send: " + document.getElementById("name").value;\n});'}
+  height={260}
+/>
+
+### Example 4 — ટેક્સ્ટમાં અક્ષરોની સંસ્થાઓ
+
+**Step 1.** એક એન્ટિટી તરીકે ગાણિતિક ચિહ્ન લખો જેથી બ્રાઉઝર તેને ટેગ તરીકે વાંચી ન શકે.
+
+**Step 2.** ઉપયોગ કરો `&nbsp;` જ્યારે બે શબ્દો એક લીટી પર એકસાથે રહેવા જોઈએ.
+
+```html
+<p>5 &lt; 10 and 10 &gt; 5</p>
+<p>Room&nbsp;IT-204 stays together.</p>
+```
+
+પૃષ્ઠ બતાવે છે `5 < 10 and 10 > 5`. આ `&lt;` અને `&gt;` ચિહ્નોને ટેગ તરીકે ગણવામાં આવતા નથી.
+
+## તેને જુઓ
+
+ઉપરના ત્રણ LiveCode બોક્સ સંપાદનયોગ્ય છે. એક ટૅગ બદલો, **ચલાવો** પર ટૅપ કરો અને પ્રીવ્યૂની સરખામણી કરો.
+નીચેનો આકૃતિ બતાવે છે કે તત્વો પૃષ્ઠની અંદર કેવી રીતે માળખું ધરાવે છે.
+
+```mermaid
+flowchart TD
+    A[html] --> B[head]
+    A --> C[body]
+    B --> D[title and meta]
+    C --> E[h1]
+    C --> F[p]
+    C --> G[table or form]
+```
+
+## સામાન્ય ભૂલો
+
+| ના કરો | કરો |
+| --- | --- |
+| વગર કોડિંગ શરૂ કરો `<!DOCTYPE html>`તરીકે સાચવી શકો છો. | પ્રથમ લાઇન પર ઘોષણા મૂકો. |
+| લખો `<img>` વગર `alt`તરીકે સાચવી શકો છો. | થોડા શબ્દોમાં ચિત્રનું વર્ણન કરો. |
+| ઉપયોગ કરો `<font>` ફોન્ટ બદલવા માટે. | એમાં CSS નો ઉપયોગ કરો `style` લક્ષણ અથવા શૈલી શીટ. |
+| મૂકો `<li>` સીધા પૃષ્ઠ પર. | અંદર મૂકો `<ul>` અથવા `<ol>`તરીકે સાચવી શકો છો. |
+| વ્યક્તિગત ડેટા માટે GET નો ઉપયોગ કરો. | ઉપયોગ કરો `method="post"` ફોર્મમાં |
+| દૃશ્યમાન ટેક્સ્ટમાં કાચો `<` લખો. | લખો `&lt;`તરીકે સાચવી શકો છો. |
+| સ્થાનિક છબી માટે સંપૂર્ણ વેબ સરનામાંનો ઉપયોગ કરો. | સંબંધિત પાથનો ઉપયોગ કરો જેમ કે `images/logo.png`તરીકે સાચવી શકો છો. |
+
+:::warning[સામાન્ય ભૂલ]
+એક છબી પર ગુમ થયેલ `alt` એ મૂળભૂત HTML કવાયતમાં ખોવાયેલો સૌથી સામાન્ય ચિહ્ન છે. છબી હોઈ શકે છે
+હજુ પણ દેખાય છે, પરંતુ તત્વ અપૂર્ણ છે અને સ્ક્રીન રીડર્સ તેનો ઉપયોગ કરી શકતા નથી.
+:::
+
+## પરીક્ષા ચેતવણી
+
+:::danger[પરીક્ષા ચેતવણી]
+ટૅગ, એલિમેન્ટ અને એટ્રિબ્યુટ વચ્ચેના તફાવત પર પ્રશ્નોની અપેક્ષા રાખો; `<head>`
+અને `<body>`ની નોકરી; લિંક્સ, યાદીઓ, કોષ્ટકો, છબીઓ અને સ્વરૂપો માટેના ટૅગ્સ; પોસ્ટ વિરુદ્ધ મેળવો; XHTML નિયમો;
+મેટા ટૅગ્સ; પાત્ર સંસ્થાઓ; અને જૂના ફ્રેમસેટ્સ વિરુદ્ધ iframe. પ્રેક્ટિકલ પરીક્ષાઓ તમને વારંવાર પૂછે છે
+હેડિંગ, ટેબલ અને ફોર્મ સાથે એક નાનું પાનું લખો. તમે સબમિટ કરો તે પહેલાં દરેક બંધ ટેગ તપાસો.
+:::
+
+## ઝડપી પુનરાવર્તન
+
+- HTML લેબલ સામગ્રી; CSS તેને સ્ટાઇલ કરે છે; JavaScript તેને પ્રતિક્રિયા આપે છે.
+- પૃષ્ઠ `<!DOCTYPE html>`થી શરૂ થાય છે, પછી `<html>`, `<head>` અને `<body>`તરીકે સાચવી શકો છો.
+- વિશેષતાઓ સ્ટાર્ટ ટેગની અંદર વધારાની માહિતી આપે છે.
+- `<a>`, `<img>`, `<ul>`, `<ol>`, `<table>` અને `<form>` મોટાભાગના મૂળભૂત પૃષ્ઠો બનાવો.
+- `<label for>` ઇનપુટના `id`તરીકે સાચવી શકો છો.
+સાથે મેળ ખાતું હોવું જોઈએ - મેટા ટૅગ્સ લાઇવ ઇન `<head>` અને પૃષ્ઠ ટેક્સ્ટ તરીકે બતાવવામાં આવતું નથી.
+- સંસ્થાઓ આરક્ષિત અક્ષરો દર્શાવે છે; XHTML HTML5 કરતાં વધુ કડક છે.
+- `<iframe>` બીજા પૃષ્ઠને એમ્બેડ કરે છે; નવી સાઇટ્સમાં જૂના ફ્રેમસેટ્સનો ઉપયોગ થતો નથી.
+
+## અભ્યાસ પ્રશ્નો
+
+<details>
+<summary>1. ટેગ અને તત્વ વચ્ચે શું તફાવત છે?</summary>
+
+ટૅગ એ કોણ કૌંસમાંનું નામ છે, જેમ કે `<p>`. તત્વ એ સ્ટાર્ટ ટેગ, તેની સામગ્રી અને અંતિમ ટેગ છે: `<p>Text</p>`તરીકે સાચવી શકો છો.
+</details>
+
+<details>
+<summary>2. મેટા ટૅગ્સ ક્યાં જાય છે?</summary>
+
+અંદર `<head>` વિભાગ તેઓ પૃષ્ઠ ટેક્સ્ટ તરીકે બતાવવામાં આવતા નથી.
+</details>
+
+<details>
+<summary>3. શા માટે ઇમેજને Alt એટ્રિબ્યુટની જરૂર છે?</summary>
+
+જ્યારે ઈમેજ લોડ થઈ શકતી નથી ત્યારે તે ટેક્સ્ટ આપે છે અને સ્ક્રીન રીડરને ઈમેજનું વર્ણન કરવા દે છે.
+</details>
+
+<details>
+<summary>4. કઈ ફોર્મ પદ્ધતિમાં વ્યક્તિગત માહિતી હોવી જોઈએ?</summary>
+
+પોસ્ટ. GET ડેટાને URL માં મૂકે છે જ્યાં તે જોઈ શકાય છે.
+</details>
+
+<details>
+<summary>5. તમે દૃશ્યમાન ટેક્સ્ટ તરીકે ઓછા-થી ઓછા ચિહ્નને કેવી રીતે લખો છો?</summary>
+
+એન્ટિટીનો ઉપયોગ કરો `&lt;`. કાચું લખવું `<` ટેગની શરૂઆત તરીકે વાંચી શકાય છે.
+</details>
+
+## સ્રોત
+
+- BVM syllabus 112SB, Unit 3: HTML.
+- W3Schools HTML Tutorial: https://www.w3schools.com/html/
+- W3Schools HTML Basic and Introduction: https://www.w3schools.com/html/html_basic.asp and https://www.w3schools.com/html/html_intro.asp
+- W3Schools HTML Elements and Attributes: https://www.w3schools.com/html/html_elements.asp and https://www.w3schools.com/html/html_attributes.asp
+- W3Schools HTML Links, Lists, Tables, Images and Forms: https://www.w3schools.com/html/html_links.asp, https://www.w3schools.com/html/html_lists.asp, https://www.w3schools.com/html/html_tables.asp, https://www.w3schools.com/html/html_images.asp and https://www.w3schools.com/html/html_forms.asp
+- W3Schools HTML head Elements, Character Entities, XHTML and Iframes: https://www.w3schools.com/html/html_head.asp, https://www.w3schools.com/html/html_entities.asp, https://www.w3schools.com/html/html_xhtml.asp and https://www.w3schools.com/html/html_iframe.asp
+
+અહીંના તમામ ખુલાસાઓ અને ઉદાહરણો મૂળરૂપે LearnEasy માટે લખવામાં આવ્યા છે; W3Schools નો સંદર્ભ ટ્યુટોરીયલ તરીકે ઉપયોગ થાય છે.

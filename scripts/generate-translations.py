@@ -72,11 +72,15 @@ PROTECT = re.compile(
     r"|(?P<tag><[^>\n]+>)"
     r"|(?P<img>!\[[^\]]*\]\([^)\n]+\))"
     r"|(?P<link>\[[^\]\n]+\]\([^)\n]+\))"
+    # Bare URLs must survive verbatim; the service sometimes drops them from
+    # long citation lines.
+    r"|(?P<url>https?://[^\s)]+)"
     # Tutorial numbers must stay exactly as printed in the source PDF.
     r"|(?P<qlabel>Q\d+(?:\([a-z]\))?)"
     # Keep step markers at the start of the line instead of letting the
     # translation service move them into the middle of a sentence.
-    r"|(?P<steplabel>\*\*Step\s+\d+[.:]\s*)"
+    # The closing ** is part of the marker so it cannot be relocated.
+    r"|(?P<steplabel>\*\*Step\s+\d+(?:\.\*\*|[:.])\s*)"
 )
 
 
@@ -105,7 +109,9 @@ class Translator:
                     text = "".join(data)
                 parts = text.split(SEP)
                 if len(parts) == len(chunks):
-                    return [part.strip() for part in parts]
+                    # A stray newline inside a segment would split a table row
+                    # or a paragraph; flatten it to a space.
+                    return [part.strip().replace("\n", " ") for part in parts]
             except Exception as exc:  # noqa: BLE001 - network retry
                 if attempt == 3:
                     raise RuntimeError(f"translation request failed: {exc}") from exc
@@ -131,7 +137,10 @@ class Translator:
         current: list[str] = []
         size = 0
         for item in items:
-            if current and (size + len(item) > 800 or len(current) >= 20):
+            # Small batches: the translation service occasionally drops or
+            # shifts segments in a large batch, which corrupts headings and
+            # tables. Small batches keep any such error to a few lines.
+            if current and (size + len(item) > 400 or len(current) >= 8):
                 batches.append(current)
                 current, size = [], 0
             current.append(item)
@@ -146,6 +155,9 @@ class Translator:
             if len(translated) != len(batch):
                 translated = [self.fetch([item])[0] for item in batch]
             for original, value in zip(batch, translated):
+                if not value.strip():
+                    # The batch response dropped this segment; fetch it alone.
+                    value = self.fetch([original])[0]
                 self.results[self.pending[original]] = value.strip()
         print(f"  {self.locale}: translated {len(items)} distinct text segment(s)", flush=True)
 
@@ -191,6 +203,8 @@ def protected(line: str, locale: str, tr: Translator) -> str:
     stash = tr.stash
 
     def protect_match(match: re.Match[str]) -> str:
+        if match.group("url"):
+            return stash(match.group(0))
         if match.group("link"):
             whole = match.group(0)
             label = match.group("link")[1:whole.index("](")]
@@ -218,6 +232,26 @@ def protected(line: str, locale: str, tr: Translator) -> str:
     return leading + body
 
 
+def translate_table_row(line: str, locale: str, tr: Translator) -> str:
+    """Translate a markdown table row one cell at a time.
+
+    The cells are split and rejoined here, so the pipe structure of the row
+    cannot be corrupted even when the translation service mangles a long
+    segment. The separator row and empty border cells are kept as they are.
+    """
+    stripped = line.lstrip()
+    leading = line[: len(line) - len(stripped)]
+    cells = stripped.split("|")
+    out: list[str] = []
+    for cell in cells:
+        core = cell.strip()
+        if core == "" or set(core) <= {"-", " ", ":"}:
+            out.append(cell)
+        else:
+            out.append(" " + protected(core, locale, tr) + " ")
+    return leading + "|".join(out)
+
+
 def translate_file(source: Path, locale: str, tr: Translator) -> str:
     raw = source.read_text(encoding="utf-8")
     end = raw.index("\n---", 3)
@@ -228,7 +262,7 @@ def translate_file(source: Path, locale: str, tr: Translator) -> str:
     for line in front:
         if line.startswith("title:"):
             title = line.split(":", 1)[1].strip().strip('"')
-            out.append('title: "' + tr.translate(title).replace('"', "'") + '"')
+            out.append('title: "' + tr.fetch([title])[0].strip().replace('"', "'") + '"')
         elif line.startswith("sources:"):
             out.append(line)
         else:
@@ -240,6 +274,7 @@ def translate_file(source: Path, locale: str, tr: Translator) -> str:
     i = 0
     in_code = False
     in_math = False
+    in_sources = False
     while i < len(lines):
         line = lines[i]
         if line.strip().startswith("```"):
@@ -250,6 +285,35 @@ def translate_file(source: Path, locale: str, tr: Translator) -> str:
         if in_code:
             result.append(line)
             i += 1
+            continue
+        if in_sources:
+            # Citation bullets stay exactly as checked; any other prose that
+            # follows the list is still translated. Only the heading itself
+            # was translated above.
+            if not line.strip() or line.lstrip().startswith("- "):
+                result.append(line)
+            else:
+                result.append(protected(line, locale, tr))
+            i += 1
+            continue
+        # A multi-line MDX component (<LiveCode ... />, <Graph ... />) is
+        # stashed as one block so its tag name, attribute names and code props
+        # are never translated; a translated component or prop breaks the MDX
+        # build or the component itself.
+        if (
+            not in_math
+            and re.match(r"^\s*<[A-Z][A-Za-z0-9]*(?:\s|$)", line)
+            and not line.rstrip().endswith(">")
+        ):
+            block = [line]
+            j = i + 1
+            while j < len(lines) and j - i < 80:
+                block.append(lines[j])
+                if lines[j].strip().endswith("/>"):
+                    break
+                j += 1
+            result.append(tr.stash("\n".join(block)))
+            i = j + 1
             continue
         dollars = line.count("$$")
         if in_math:
@@ -273,7 +337,32 @@ def translate_file(source: Path, locale: str, tr: Translator) -> str:
         if line.startswith("## "):
             heading = line[3:].strip()
             mapped = REQUIRED[locale].get(heading)
-            result.append("## " + (mapped or tr.translate(heading)))
+            if heading == "Sources":
+                in_sources = True
+            # Headings are the most visible text on the page, so they are
+            # fetched one request at a time: the batched endpoint sometimes
+            # merges or shifts short segments.
+            translated_heading = mapped or tr.fetch([heading])[0].strip()
+            result.append("## " + translated_heading)
+            i += 1
+            continue
+        if line.startswith("### "):
+            # Keep worked-example and numbered-step prefixes exactly as they
+            # are in the English topic; only the title text is translated.
+            heading = line[4:].strip()
+            m = re.match(r"^(Example\s+\d+\s*[-—–]\s*)(.+)$", heading)
+            if not m:
+                m = re.match(r"^(\d+\.\s+)(.+)$", heading)
+            if m:
+                tail = m.group(2).strip()
+                # Same single-request rule as level-2 headings.
+                result.append("### " + m.group(1) + (tr.fetch([tail])[0].strip() if tail else ""))
+            else:
+                result.append(protected(line, locale, tr))
+            i += 1
+            continue
+        if line.lstrip().startswith("|"):
+            result.append(translate_table_row(line, locale, tr))
             i += 1
             continue
         result.append(protected(line, locale, tr))
@@ -285,6 +374,9 @@ def translate_file(source: Path, locale: str, tr: Translator) -> str:
 def main():
     args = sys.argv[1:]
     locales = list(LOCALES)
+    single = "--single" in args
+    if single:
+        del args[args.index("--single")]
     if "--locale" in args:
         index = args.index("--locale")
         locales = [args[index + 1]]
@@ -296,7 +388,7 @@ def main():
                          if "demo" not in p.parts and "components" not in p.parts)
     print(f"Generating translations for {len(sources)} English topic(s).", flush=True)
     for locale in locales:
-        tr = Translator(locale)
+        tr = Translator(locale, single=single)
         planned = []
         for source in sources:
             raw = source.read_text(encoding="utf-8")
