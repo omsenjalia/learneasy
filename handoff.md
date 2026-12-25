@@ -3,7 +3,7 @@
 ## Basic Electronics class notes (25 December 2026, pushed to main at the owner's request)
 
 - Sir's notes for Units 1 and 2 added as 8 subtopic pages (English). Full chapter pages kept below them.
-- Owner to confirm with sir: meaning of the I/P and O/P table; whether Example 2.3 is 1.5 A or 1.5 mA.
+- Owner to confirm with sir: meaning of the I/P and O/P table; (Example 2.3 confirmed as 1.5 mA).
 - Still needed: videos and hi/gu drafts for these pages.
 
 ## EGD in Maths-II format (25 December 2026, pushed to main at the owner's request)
@@ -571,3 +571,4 @@ For each file received:
   translates table rows cell by cell, copies Sources citations verbatim and fetches the title and
   headings one request at a time. If a translated file is ever hand-edited, never translate component
   tags, prop names or the code inside the components.
+nts.
