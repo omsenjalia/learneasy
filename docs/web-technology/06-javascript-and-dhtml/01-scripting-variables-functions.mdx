@@ -1,0 +1,47 @@
+---
+title: "Client-side scripting, variables and functions"
+subject_code: 112SB
+unit: 6
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 6 (JavaScript and DHTML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A variable is a labelled jar. A function is a recipe you can use again.
+:::
+
+**JavaScript** runs inside the browser (**client-side scripting**), so the page can react without asking the server.
+
+## How to do it
+
+:::info[LearnEasy:]
+Fill a jar, write a recipe, then cook.
+:::
+
+Add it with `<script>...</script>` or `<script src="app.js"></script>`.
+
+- `let` makes a variable that can change.
+- `const` makes one that cannot be reassigned.
+- `var` is the older way.
+
+<LiveCode code={`<p id="out"></p>
+<script>
+  const price = 50;
+  function total(qty) { return price * qty; }
+  document.getElementById("out").textContent = total(3);
+</script>`} />
+
+## Try it
+
+What shows if you call `total(4)`?
+
+<details><summary>Answer</summary>200</details>
+
+## Remember
+
+Variables store, functions do.

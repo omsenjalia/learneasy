@@ -1,0 +1,44 @@
+---
+title: "The DOM and the browser"
+subject_code: 112SB
+unit: 6
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 6 (JavaScript and DHTML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+The page is a family tree. JavaScript can visit any member and change them.
+:::
+
+The **DOM** (Document Object Model) is the page as a tree of objects.
+
+## How to do it
+
+:::info[LearnEasy:]
+Find the thing, then change it.
+:::
+
+| Task | Code |
+|---|---|
+| Find | `document.getElementById("a")`, `document.querySelector(".b")` |
+| Change text | `el.textContent = "Hi"` |
+| Change style | `el.style.color = "red"` |
+| Add | `document.createElement("li")`, then `list.appendChild(item)` |
+| Remove | `el.remove()` |
+
+The **browser environment** also gives `window` (the tab), `location` (the address), `history` (back and forward) and `navigator` (browser details).
+
+## Try it
+
+Which object holds the page address?
+
+<details><summary>Answer</summary>`location`</details>
+
+## Remember
+
+Select first, then change.

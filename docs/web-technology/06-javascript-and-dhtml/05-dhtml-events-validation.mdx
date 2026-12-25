@@ -1,0 +1,52 @@
+---
+title: "DHTML, events, buttons and form validation"
+subject_code: 112SB
+unit: 6
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 6 (JavaScript and DHTML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A doorbell does something only when pressed. That press is an event.
+:::
+
+**DHTML** (Dynamic HTML) means using HTML, CSS and JavaScript together to change a page while you view it.
+
+## How to do it
+
+:::info[LearnEasy:]
+Wait for the press, check, then reply.
+:::
+
+Common **events**: `click`, `input`, `change`, `submit`, `mouseover`, `keydown`, `load`.
+
+**Validation** means checking input before using it.
+
+<LiveCode code={`<style> .bad { color: red; } .ok { color: green; } </style>
+<input id="age" placeholder="Age">
+<button id="go">Check</button>
+<p id="msg"></p>
+<script>
+  document.getElementById("go").addEventListener("click", function () {
+    const age = document.getElementById("age").value.trim();
+    const msg = document.getElementById("msg");
+    const good = age !== "" && Number(age) >= 17;
+    msg.textContent = good ? "Accepted" : "Enter an age of 17 or more";
+    msg.className = good ? "ok" : "bad";
+  });
+</script>`} />
+
+## Try it
+
+Which three languages make DHTML?
+
+<details><summary>Answer</summary>HTML, CSS and JavaScript.</details>
+
+## Remember
+
+Events start the code. Validate in the browser and again on the server.

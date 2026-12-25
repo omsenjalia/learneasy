@@ -5,7 +5,7 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 ## Web Technology Unit 1 written (25 December 2026)
 
 - Placeholder replaced by 3 subtopic pages, English only, from the syllabus and standard HTTP knowledge (no class notes). Owner to proofread.
-- Still needed: videos for these pages, hi/gu drafts, Units 6-8 (Units 2, 4 and 5 written; Unit 2 written as 4 subtopic pages, same day, English only). BE notes were not received.
+- Still needed: videos for these pages, hi/gu drafts, Units 7-8 (Units 2 and 4-6 written; Unit 2 written as 4 subtopic pages, same day, English only). BE notes were not received.
 
 ## Maths formatting and videos (25 December 2026, pushed to main at the owner's request)
 

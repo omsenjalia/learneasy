@@ -1,0 +1,48 @@
+---
+title: "Objects, built-in and your own"
+subject_code: 112SB
+unit: 6
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 6 (JavaScript and DHTML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A car has facts (colour) and actions (start). An object keeps both together.
+:::
+
+An **object** holds **properties** (data) and **methods** (functions inside it).
+
+## How to do it
+
+:::info[LearnEasy:]
+Name the thing, list its facts, list what it can do.
+:::
+
+<LiveCode code={`<p id="out"></p>
+<script>
+  class Student {
+    constructor(name, marks) { this.name = name; this.marks = marks; }
+    result() { return this.marks >= 40 ? "Pass" : "Fail"; }
+  }
+  const s = new Student("Asha", 72);
+  document.getElementById("out").textContent = s.name + ": " + s.result();
+</script>`} />
+
+A single object can also be written as `{ name: "Asha", marks: 72 }`.
+
+**Built-in objects:** `Math` (`Math.round(4.6)` is 5), `Date`, `String`, `Array`.
+
+## Try it
+
+What is a function inside an object called?
+
+<details><summary>Answer</summary>A method.</details>
+
+## Remember
+
+Properties are facts, methods are actions.

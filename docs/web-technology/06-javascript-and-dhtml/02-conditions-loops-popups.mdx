@@ -1,0 +1,54 @@
+---
+title: "Conditions, loops and pop-up boxes"
+subject_code: 112SB
+unit: 6
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 6 (JavaScript and DHTML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+If it rains, take an umbrella. A loop is doing push-ups until you reach ten.
+:::
+
+A **condition** chooses. A **loop** repeats.
+
+## How to do it
+
+:::info[LearnEasy:]
+Ask a yes or no question, or count while you repeat.
+:::
+
+<LiveCode code={`<p id="out"></p>
+<script>
+  let text = "";
+  for (let i = 1; i <= 5; i++) {
+    if (i % 2 === 0) { text += i + " even. "; }
+    else { text += i + " odd. "; }
+  }
+  document.getElementById("out").textContent = text;
+</script>`} />
+
+Other loops: `while` checks first. `do...while` runs at least once.
+
+**Pop-up boxes** (they are blocked in the demo boxes here, so try them in your own file):
+
+```js
+alert("Saved");                         // message, OK
+const sure = confirm("Delete?");        // true or false
+const name = prompt("Your name?");      // typed text, or null
+```
+
+## Try it
+
+Which box returns `true` or `false`?
+
+<details><summary>Answer</summary>`confirm`</details>
+
+## Remember
+
+`if` chooses, `for` and `while` repeat.
