@@ -13,6 +13,17 @@ and the code inside the LiveCode boxes, which would have broken the Gujarati pag
 (122 files, 96 live topics), typecheck and the three-locale build pass. Deployed to Cloudflare as version
 `7acb8024-fef4-4504-b041-95e3c54107d1`; the English, Hindi and Gujarati topic URLs returned 200.
 
+**25 December update (second):** the Mathematics-II matrices topic was extended with the owner's 24 December
+lecture-notes update — strictly additive, nothing existing was replaced. Added: Step-by-step section 6
+(augmented matrices, AX=B, consistent vs inconsistent, Gauss elimination and Gauss-Jordan), Examples 11-14
+(the printed ex 05, ex. 2, homework and system 0.8, each solved step by step and re-verified), a second
+See-it diagram, extra common-mistake and exam-alert blocks, recap lines, practice questions 5-7 and a source
+line. The translation generator was improved again (it translates the word "Example", translates old-style
+step-label descriptions and keeps the markers intact); Hindi and Gujarati drafts were regenerated for both
+this topic and the Web Technology HTML topic. Content checker (122 files, 96 live topics), typecheck and the
+three-locale build pass. Deployed as version `8f2f0791-2301-43d5-ab83-3056ad98dca0`; the English, Hindi and
+Gujarati URLs of both topics returned 200.
+
 **Practice feature status:** the question bank starts with 40 questions across Mathematics-II, Basic Electronics, EGD, English and Seminar. It grows as more topics are checked. The exam-paper page only lists the papers named in `ref/Exam Papers.pdf`; the real paper PDFs are still needed.
 
 - **not started**: no file yet.
@@ -44,7 +55,7 @@ Last updated: 2026-12-25 (Web Technology HTML topic live in English, Hindi and G
 
 | Unit | Topic | Status |
 | --- | --- | --- |
-| 1 | Matrices: definitions, types and row operations | checked |
+| 1 | Matrices: definitions, types, row operations and solving linear systems | checked (extended 25 Dec with the 24 Dec lecture-notes update: augmented matrices, Gauss elimination, Gauss-Jordan, Examples 11-14) |
 | 1 | Matrices: operations, transpose, determinant and inverse — now in the separate **Mathematics-II Tutorials** subject | checked |
 | 1 | Matrices: rank, eigenvalues, diagonalisation, Cayley-Hamilton | drafted (placeholder) |
 | 2 | Ordinary differential equations of higher order | drafted (placeholder) |

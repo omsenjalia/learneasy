@@ -2,6 +2,38 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Latest update — 25 December 2026 (second session — Mathematics-II matrices topic extended, deployed)
+
+- The owner updated `ref/maths/matrix/note-day1.txt` with new Lecture 1 pages (ex 05 RREF conversion,
+  ex. 2 REF conversion, the homework RREF with printed solution, the linear-system theory pages and
+  worked system 0.8) and said to add it to the existing content with nothing replaced. The file now
+  holds only these new pages; the earlier definition/types/Exercise-1 pages remain in git history and
+  are fully covered by the live topic already.
+- `docs/mathematics-ii/01-matrices/01-matrices-and-row-operations.mdx` was extended strictly additively
+  (269 insertions; the only changed line is the `last_checked` metadata): new Step-by-step section 6
+  (augmented matrix $[A:B]$, $AX=B$, consistent vs inconsistent, Gauss elimination vs Gauss-Jordan),
+  Examples 11-14 with full step-by-step working (all arithmetic re-verified against the notes), a second
+  See-it Mermaid diagram, one extra common-mistake and one extra exam-alert block, recap bullets,
+  practice questions 5-7, a source line. Examples 1-10 and every existing section are untouched.
+- The build caught two KaTeX problems in the new formulas that the content checker's regex misses:
+  a closing `$$` on the same line as a matrix, and a row separator `\\` at the end of a line inside a
+  multi-line display (the math parser splits the formula there). Both fixed; see the updated gotcha below.
+- `scripts/generate-translations.py` improved again: the word "Example" in headings is now translated
+  (site-wide convention), old-style step labels keep their marker while the description inside the bold
+  label translates, and the opening marker protection was folded into `protected()`. Hindi and Gujarati
+  drafts were regenerated for the maths topic and refreshed for the Web Technology HTML topic (content
+  unchanged there, convention fix only).
+- Both topics' translations passed structural audits (formulas verbatim including the fixed displays,
+  examples numbered 1-14 with translated heading word, step labels well-formed, tables intact). Known
+  ai-draft prose artifacts for the teacher's proofreading pass: three lines across the four files have a
+  misplaced closing `**` in translated prose (cosmetic bold-scrambling from the batch translator).
+- `npm run check:content` (122 files, 96 live topics), `npm run typecheck` and the three-locale build
+  pass. Deployed as version `8f2f0791-2301-43d5-ab83-3056ad98dca0`. Live checks returned 200 with the
+  new content for the maths topic in en/hi/gu and the refreshed HTML topic in en/hi/gu.
+- **Still pending (unchanged):** Web Technology practice questions (owner decision); the other seven
+  Web Technology units; teacher proofreading of all ai-draft translations; the owner's phone check;
+  Cloudflare automatic deploys on push.
+
 ## Latest update — 25 December 2026 (Web Technology HTML translations finished, deployed)
 
 - The interrupted Gujarati translation of the Web Technology HTML topic is done, and the topic is now
@@ -191,9 +223,10 @@ All six were added to `prompt.md` as approved Phases 5–7 and built in this ses
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
-**Latest work:** Web Technology Unit 3 (HTML) is live in English, Hindi and Gujarati. The translation
-generator was hardened after it corrupted `<LiveCode>` component blocks, headings, tables and source
-URLs in the machine drafts. Deployed as version `7acb8024-fef4-4504-b041-95e3c54107d1`.
+**Latest work:** Mathematics-II matrices topic extended with the 24 December lecture-notes update
+(augmented matrices, Gauss elimination and Gauss-Jordan, Examples 11-14) — strictly additive, nothing
+replaced. Deployed as version `8f2f0791-2301-43d5-ab83-3056ad98dca0`. Earlier the same day: Web
+Technology Unit 3 (HTML) went live in all three languages after the translation generator was hardened.
 
 ---
 
@@ -471,7 +504,10 @@ For each file received:
 ## Known gotchas
 
 - Display maths must put `$$` alone on its own line before and after the formula. A closing
-  `$$` on the same line as the formula breaks the strict KaTeX build plugin.
+  `$$` on the same line as the formula breaks the strict KaTeX build plugin. A row separator `\\`
+  at the end of a line inside a multi-line display also breaks it (the math parser splits the formula
+  there) — keep long matrices on a single content line. The content checker's regex catches neither
+  case; only the build does.
 - `plugins/topics/index.js` reproduces Docusaurus's number-prefix parser, including the
   exception for names like `05-3d-geometric-modelling` (kept as-is). Change both together or
   home/roadmap links break.
