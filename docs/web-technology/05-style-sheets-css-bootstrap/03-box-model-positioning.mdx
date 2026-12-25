@@ -1,0 +1,49 @@
+---
+title: "Box model and positioning"
+subject_code: 112SB
+unit: 5
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 5 (Style sheets)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A gift has the item, bubble wrap, a box, and space between it and other boxes.
+:::
+
+Every element is a box: **content**, **padding** (space inside), **border**, **margin** (space outside).
+
+## How to do it
+
+:::info[LearnEasy:]
+Wrap the gift, then decide where to put it.
+:::
+
+<LiveCode code={`<style>
+  div { width: 120px; padding: 20px; border: 4px solid teal;
+        margin: 10px; border-radius: 8px; }
+</style>
+<div>Box one</div>
+<div>Box two</div>`} />
+
+| `position` | Meaning |
+|---|---|
+| `static` | Normal place (default) |
+| `relative` | Moved from its normal place |
+| `absolute` | Placed against the nearest positioned parent |
+| `fixed` | Stays put on the screen while scrolling |
+| `sticky` | Scrolls, then sticks |
+
+## Try it
+
+With the default box sizing, how wide is a box with width 120px, padding 20px and border 4px?
+
+<details><summary>Answer</summary>120 + 20 + 20 + 4 + 4 = 168px.</details>
+
+## Remember
+
+Padding is inside the border. Margin is outside.

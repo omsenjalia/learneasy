@@ -1,0 +1,51 @@
+---
+title: "Colours, backgrounds, text, fonts and lists"
+subject_code: 112SB
+unit: 5
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 5 (Style sheets)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+It is like colouring a poster and choosing your handwriting.
+:::
+
+CSS controls colour, pictures behind content, and the look of text.
+
+## How to do it
+
+:::info[LearnEasy:]
+Pick the paint, then pick the pen.
+:::
+
+| Property | Does |
+|---|---|
+| `color` | Text colour (`red`, `#ff0000`, `rgb(255,0,0)`) |
+| `background-color`, `background-image` | Colour or picture behind |
+| `font-family`, `font-size`, `font-weight` | Which font, how big, how bold |
+| `text-align`, `text-decoration`, `line-height` | Alignment, underline, line spacing |
+| `list-style-type` | Bullet or number style |
+
+<LiveCode code={`<style>
+  h2 { color: white; background-color: teal; text-align: center; }
+  p { font-family: Georgia, serif; line-height: 1.8; }
+  ul { list-style-type: square; }
+</style>
+<h2>My notes</h2>
+<p>Change the colours and watch.</p>
+<ul><li>HTML</li><li>CSS</li></ul>`} />
+
+## Try it
+
+Which property changes text colour?
+
+<details><summary>Answer</summary>`color`</details>
+
+## Remember
+
+`color` is for text, `background-color` is for behind it.

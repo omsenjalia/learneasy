@@ -1,0 +1,48 @@
+---
+title: "Why CSS, its syntax and how to use it"
+subject_code: 112SB
+unit: 5
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 5 (Style sheets)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+HTML is the body. CSS is the clothes.
+:::
+
+**CSS** (Cascading Style Sheets) sets how a page looks. One file can style every page, so changes are quick.
+
+## How to do it
+
+:::info[LearnEasy:]
+Say who, then what to change, then to what.
+:::
+
+```css
+p { color: blue; font-size: 18px; }
+```
+
+`p` is the **selector** (who). `color` is a **property** (what). `blue` is its **value**.
+
+| Way to add CSS | Where it goes |
+|---|---|
+| Inline | `style="color: red"` on one element |
+| Internal | `<style>` in the page's head |
+| External | A `.css` file joined with `<link rel="stylesheet" href="style.css">` |
+
+Selectors: `p` (tag), `.note` (class), `#top` (one id). When rules clash, the more specific one wins (id beats class, class beats tag). If equal, the later one wins.
+
+## Try it
+
+Which way is best for many pages?
+
+<details><summary>Answer</summary>An external file.</details>
+
+## Remember
+
+Selector, property, value.

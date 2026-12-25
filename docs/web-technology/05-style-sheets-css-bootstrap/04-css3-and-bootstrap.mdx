@@ -1,0 +1,52 @@
+---
+title: "CSS2, CSS3 and Bootstrap"
+subject_code: 112SB
+unit: 5
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 5 (Style sheets)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Bootstrap is a box of ready-made building blocks.
+:::
+
+**CSS2** added positioning and media types. **CSS3** is split into modules and adds more effects. **Bootstrap** is a free library of ready-made CSS and JavaScript.
+
+## How to do it
+
+:::info[LearnEasy:]
+Do not carve each brick. Pick one and place it.
+:::
+
+**CSS3 features:** rounded corners, shadows, gradients, transitions, animations, flexbox, grid and media queries.
+
+**Using Bootstrap:** link its CSS file in the head, then add its class names.
+
+```html
+<link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-6"><button class="btn btn-primary">Save</button></div>
+    <div class="col-md-6">Second column</div>
+  </div>
+</div>
+```
+
+The grid has **12 columns**. `col-md-6` takes half the row on medium and larger screens, and the columns stack on small ones.
+
+## Try it
+
+How many `col-md-4` boxes fit in one row?
+
+<details><summary>Answer</summary>Three, because 12 ÷ 4 = 3.</details>
+
+## Remember
+
+CSS3 adds effects and layout tools. Bootstrap saves time.
