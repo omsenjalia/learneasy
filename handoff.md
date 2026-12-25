@@ -2,7 +2,7 @@
 
 ## Formula sheets and BE quiz (25 December 2026, pushed to main at the owner's request)
 
-- New `/formulas` page (data in `src/data/formulas.ts`), linked from Revision sheets. 8 new BE quiz questions.
+- New `/formulas` page (data in `src/data/formulas.ts`), linked from Revision sheets. 8 new BE quiz questions; Maths matrices sheet.
 - Still needed: more subjects' sheets, BE videos and hi/gu pages; check BE pages against sir's original notes.
 
 ## Basic Electronics class notes (25 December 2026, pushed to main at the owner's request)

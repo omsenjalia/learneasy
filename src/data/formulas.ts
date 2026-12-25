@@ -21,4 +21,15 @@ export const formulaSheets: Record<string, FormulaGroup[]> = {
       ['Resonance', String.raw`f_0=\frac{1}{2\pi\sqrt{LC}}`],
     ]},
   ],
+  'mathematics-ii': [
+    {title: 'Unit 1: Matrices', formulas: [
+      ['Order', String.raw`m\times n\ (\text{rows}\times\text{columns})`],
+      ['Addition', String.raw`(A+B)_{ij}=a_{ij}+b_{ij}\ (\text{same order})`],
+      ['Product', String.raw`A_{m\times n}B_{n\times p}=C_{m\times p}`],
+      ['Symmetric', String.raw`A^T=A`],
+      ['Skew-symmetric', String.raw`A^T=-A`],
+      ['Linear system', String.raw`AX=B,\quad [A:B]`],
+      ['Row moves', String.raw`R_i\leftrightarrow R_j,\ \ R_i\to kR_i\,(k\ne0),\ \ R_i\to R_i+kR_j`],
+    ]},
+  ],
 };
