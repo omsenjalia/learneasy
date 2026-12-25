@@ -20,6 +20,9 @@ Front matter includes `layout: subtopic`. Sections, in order:
 4. `## Try it` (answers hidden in `<details>`)
 5. `## Remember`
 
+Every subtopic page also has one related video: `### Watch it` with `<YouTube id="..." title="..." />`,
+after the explanation and before the examples. Use only video IDs you found on a real page.
+
 ## The LearnEasy box (required)
 Every explanation section (`In plain words` and `How to do it`) starts with a blue box that
 explains the idea as if to a five-year-old, using an everyday comparison:

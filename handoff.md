@@ -2,6 +2,13 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Maths formatting and videos (25 December 2026, pushed to main at the owner's request)
+
+- Smaller page and section titles (site-wide), accent bar on example headings, narrower video box.
+- One video on each of the 10 Matrices subtopics; two on the Matrices tutorial (en/hi/gu).
+- Video IDs came from search results; nobody has watched them yet. The owner should tap through them.
+- Next, in order: Basic Electronics (owner to share sir's notes), Web Technology, EGD.
+
 ## Subject card link fix (25 December 2026)
 
 - Mathematics-II and its Tutorials share code 105BS, so the home card opened a tutorial and the roadmap

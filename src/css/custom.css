@@ -249,9 +249,30 @@ h6 {
 /* ---------- Doc reading column ---------- */
 .theme-doc-markdown,
 .theme-doc-toc-desktop {
-  --ifm-h1-font-size: clamp(1.65rem, 5.5vw, 2.1rem);
-  --ifm-h2-font-size: clamp(1.3rem, 4.4vw, 1.6rem);
-  --ifm-h3-font-size: 1.15rem;
+  --ifm-h1-font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+  --ifm-h2-font-size: clamp(1.12rem, 3.8vw, 1.3rem);
+  --ifm-h3-font-size: 1.05rem;
+}
+
+/* Docusaurus sets header sizes with its own variables, so override both */
+.markdown > header h1,
+.markdown h1:first-child {
+  --ifm-h1-font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+  margin-bottom: 1rem;
+}
+
+.markdown > h2 {
+  --ifm-h2-font-size: clamp(1.12rem, 3.8vw, 1.3rem);
+}
+
+.markdown > h3 {
+  --ifm-h3-font-size: 1.05rem;
+}
+
+/* Worked examples stand out without bigger text */
+.markdown > h3[id^='example'] {
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--ifm-color-primary);
 }
 
 .markdown {
@@ -260,7 +281,7 @@ h6 {
 }
 
 .markdown > h2 {
-  margin-top: 2.25rem;
+  margin-top: 1.9rem;
   padding-bottom: 0.3rem;
   border-bottom: 1px solid var(--le-border);
 }
