@@ -1,7 +1,7 @@
 # LearnEasy
 
 LearnEasy is a free study website for one class: BVM Engineering College (Birla Vishvakarma
-Mahavidyalaya), B.Tech IT, Semester 2, Division 10.
+Mahavidyalaya), B.Tech IT, Semester 2, Division 10..
 
 It works like a textbook that lives on a phone. No sign-up, no login, no tracking, no ads, no
 database. It is a static site, built with Docusaurus 3, and hosted for free on Cloudflare.
