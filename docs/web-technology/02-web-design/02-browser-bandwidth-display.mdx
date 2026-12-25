@@ -1,0 +1,50 @@
+---
+title: "Browser, bandwidth, cache and screen size"
+subject_code: 112SB
+unit: 2
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 2 (Web Design)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Water must fit any glass. A web page must fit any screen.
+:::
+
+Visitors use different browsers, internet speeds and screens.
+
+## How to do it
+
+:::info[LearnEasy:]
+Pack a light bag that fits in any car.
+:::
+
+| Issue | Problem | Fix |
+|---|---|---|
+| Browser | Pages can look different | Use standard code and test several browsers |
+| Bandwidth (data per second) | Big files load slowly | Compress images, remove unused code |
+| Cache (saved copy) | Old files may be shown | Set expiry rules or rename changed files |
+| Display resolution (pixels on screen) | Page too wide or too small | Use responsive design |
+
+**Responsive design** means the layout changes to suit the screen:
+
+```css
+img { max-width: 100%; }
+@media (max-width: 600px) {
+  .menu { flex-direction: column; }
+}
+```
+
+## Try it
+
+Your page scrolls sideways on a phone because of a large photo. What helps?
+
+<details><summary>Answer</summary>Give images `max-width: 100%`.</details>
+
+## Remember
+
+Test browsers, keep files small, make layouts flexible.
