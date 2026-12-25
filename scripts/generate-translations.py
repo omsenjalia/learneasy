@@ -53,6 +53,8 @@ REQUIRED = {
     },
 }
 
+EXAMPLE_WORD = {"hi": "उदाहरण", "gu": "ઉદાહરણ"}
+
 LABELS = {
     "hi": {
         "Definition": "परिभाषा", "Exam alert": "परीक्षा अलर्ट",
@@ -77,10 +79,6 @@ PROTECT = re.compile(
     r"|(?P<url>https?://[^\s)]+)"
     # Tutorial numbers must stay exactly as printed in the source PDF.
     r"|(?P<qlabel>Q\d+(?:\([a-z]\))?)"
-    # Keep step markers at the start of the line instead of letting the
-    # translation service move them into the middle of a sentence.
-    # The closing ** is part of the marker so it cannot be relocated.
-    r"|(?P<steplabel>\*\*Step\s+\d+(?:\.\*\*|[:.])\s*)"
 )
 
 
@@ -218,6 +216,22 @@ def protected(line: str, locale: str, tr: Translator) -> str:
         return stash(match.group(0))
 
     work = PROTECT.sub(protect_match, line)
+    # Step labels open the line in two printed styles. Keep the marker in
+    # place and translate only the prose around it:
+    #   **Step 1.** Description          (marker is self-contained)
+    #   **Step 1. Description.** Rest    (description sits inside the label)
+    m = re.match(r"^(\s*)(\*\*Step\s+\d+\.\*\*\s*)(.*)$", work)
+    if m:
+        tail = m.group(3)
+        return m.group(1) + m.group(2) + (tr.translate_line(tail) if tail.strip() else tail)
+    m = re.match(r"^(\s*)(\*\*Step\s+\d+[.:]\s*)([^*]+?)(\*\*)(.*)$", work)
+    if m:
+        desc = tr.translate_line(m.group(3))
+        rest = m.group(5)
+        return (
+            m.group(1) + m.group(2) + desc + m.group(4)
+            + (tr.translate_line(rest) if rest.strip() else rest)
+        )
     # Admonition labels: keep the keyword, translate the bracketed label.
     def adm(match: re.Match[str]) -> str:
         keyword, label = match.group(1), match.group(2)
@@ -347,18 +361,22 @@ def translate_file(source: Path, locale: str, tr: Translator) -> str:
             i += 1
             continue
         if line.startswith("### "):
-            # Keep worked-example and numbered-step prefixes exactly as they
-            # are in the English topic; only the title text is translated.
+            # Keep worked-example and numbered-step numbering exactly as in
+            # the English topic. The word "Example" is translated like the
+            # rest of the site; titles are fetched one request at a time.
             heading = line[4:].strip()
-            m = re.match(r"^(Example\s+\d+\s*[-—–]\s*)(.+)$", heading)
-            if not m:
-                m = re.match(r"^(\d+\.\s+)(.+)$", heading)
+            m = re.match(r"^Example\s+(\d+)\s*[-—–]\s*(.+)$", heading)
             if m:
+                prefix = f"{EXAMPLE_WORD.get(locale, 'Example')} {m.group(1)} — "
                 tail = m.group(2).strip()
-                # Same single-request rule as level-2 headings.
-                result.append("### " + m.group(1) + (tr.fetch([tail])[0].strip() if tail else ""))
+                result.append("### " + prefix + (tr.fetch([tail])[0].strip() if tail else ""))
             else:
-                result.append(protected(line, locale, tr))
+                m = re.match(r"^(\d+\.\s+)(.+)$", heading)
+                if m:
+                    tail = m.group(2).strip()
+                    result.append("### " + m.group(1) + (tr.fetch([tail])[0].strip() if tail else ""))
+                else:
+                    result.append(protected(line, locale, tr))
             i += 1
             continue
         if line.lstrip().startswith("|"):

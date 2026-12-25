@@ -3,10 +3,11 @@ title: "Matrices: definitions, types and row operations"
 subject_code: 105BS
 unit: 1
 status: checked
-last_checked: "2026-12-22"
+last_checked: "2026-12-25"
 sources:
   - "105BS syllabus, Unit 1 (Matrices)"
   - "Lecture 1 notes, 22 December 2026 (ref/maths/matrix/note-day1.txt)"
+  - "Lecture 1 notes update, 24 December 2026 (ref/maths/matrix/note-day1.txt): worked REF and RREF conversions, the homework solution, and solving linear systems by Gauss elimination and Gauss-Jordan"
 ---
 
 ## What you'll learn
@@ -14,6 +15,9 @@ sources:
 - What a matrix is, and how to name its size.
 - The common types of matrices.
 - The three row operations, and how to use them to reach row echelon form.
+- How a system of linear equations is written as one augmented matrix.
+- How Gauss elimination and Gauss-Jordan reduce that matrix to a solution, and how to tell a
+  consistent system from an inconsistent one.
 
 **Syllabus reference:** 105BS, Unit 1 — Matrices (first lecture).
 
@@ -111,6 +115,37 @@ one above it.
 
 **Reduced row echelon form (RREF)** has one more rule: each column containing a leading 1 has
 zeros everywhere else in that column.
+
+### 6. Solve a linear system with an augmented matrix
+
+A system of linear equations can be written as $AX=B$: $A$ holds the coefficients of the
+unknowns, $X$ is the column of unknowns and $B$ is the column of constants.
+
+$$AX=B,
+\qquad
+[A:B]=\begin{bmatrix}a_{11}&\dots&a_{1n}&b_1\\ a_{21}&\dots&a_{2n}&b_2\\ \vdots&\ddots&\vdots&\vdots\\ a_{m1}&\dots&a_{mn}&b_m\end{bmatrix}
+$$
+
+Copying the coefficients and the constants into one matrix gives the **augmented matrix**
+$[A:B]$, written with a vertical line between the last coefficient column and the constants.
+
+:::info[Definition]
+A system is **consistent** if it has at least one solution (either one solution or infinitely
+many). It is **inconsistent** if it has no solution.
+:::
+
+Two methods finish the job from the augmented matrix:
+
+1. **Gauss elimination method:** reduce $[A:B]$ to REF, decide consistency, rewrite the rows as
+   equations and solve by **back substitution** — start from the last non-zero row and work
+   upwards.
+2. **Gauss-Jordan method:** exactly the same steps, but the reduction continues to RREF. The
+   solution can then be read straight out of the matrix.
+
+:::warning[Common mistake]
+A reduced row that reads $[0\;0\;\dots\;0\mid c]$ with $c\ne 0$ says $0=c$, which is impossible.
+The system is inconsistent: stop and report that there is no solution instead of substituting.
+:::
 
 ## Worked examples
 
@@ -332,6 +367,195 @@ matrix is in RREF, but the original $G$ is not.
 
 **Answer:** $G$ is in **neither REF nor RREF**.
 
+### Example 11 — Convert a 3×3 matrix to RREF
+
+Reduce $A=\begin{bmatrix}-1&3&2\\1&2&-3\\2&1&-2\end{bmatrix}$ to reduced row echelon form.
+
+**Step 1.** Start with a leading 1 in the top left. Swap rows 1 and 2 ($R_1\leftrightarrow R_2$):
+
+$$\begin{bmatrix}-1&3&2\\1&2&-3\\2&1&-2\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}1&2&-3\\-1&3&2\\2&1&-2\end{bmatrix}
+$$
+
+**Step 2.** Clear the rest of column 1 with $R_2\rightarrow R_2+R_1$ and $R_3\rightarrow R_3-2R_1$:
+
+$$R_2+R_1=[-1,3,2]+[1,2,-3]=[0,5,-1],\qquad
+R_3-2R_1=[2,1,-2]-[2,4,-6]=[0,-3,4]
+$$
+
+$$\begin{bmatrix}1&2&-3\\0&5&-1\\0&-3&4\end{bmatrix}$$
+
+**Step 3.** Make the leading entry of row 2 equal to 1 with $\tfrac{1}{5}R_2$:
+
+$$\begin{bmatrix}1&2&-3\\0&1&-1/5\\0&-3&4\end{bmatrix}$$
+
+**Step 4.** Clear column 2 above and below the leading 1 with $R_1\rightarrow R_1-2R_2$ and
+$R_3\rightarrow R_3+3R_2$:
+
+$$R_1-2R_2=[1,2,-3]-[0,2,-2/5]=[1,0,-13/5],\qquad
+R_3+3R_2=[0,-3,4]+[0,3,-3/5]=[0,0,17/5]
+$$
+
+$$\begin{bmatrix}1&0&-13/5\\0&1&-1/5\\0&0&17/5\end{bmatrix}$$
+
+**Step 5.** Make the leading entry of row 3 equal to 1 with $\tfrac{5}{17}R_3$, then clear column 3
+above it with $R_1\rightarrow R_1+\tfrac{13}{5}R_3$ and $R_2\rightarrow R_2+\tfrac{1}{5}R_3$:
+
+$$R_1+\tfrac{13}{5}R_3=\left[1,0,-\tfrac{13}{5}\right]+\left[0,0,\tfrac{13}{5}\right]=[1,0,0]$$
+
+$$R_2+\tfrac{1}{5}R_3=\left[0,1,-\tfrac{1}{5}\right]+\left[0,0,\tfrac{1}{5}\right]=[0,1,0]$$
+
+$$\operatorname{rref}(A)=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}=I_3$$
+
+**Answer:** The matrix reduces to the identity $I_3$, which is in RREF. (Printed as ex 05 in the
+lecture notes.)
+
+### Example 12 — Convert a 4×6 matrix to REF
+
+Reduce $A=\begin{bmatrix}1&4&5&2&5&9\\0&2&6&4&3&9\\1&6&2&2&4&5\\5&3&7&2&2&2\end{bmatrix}$ to row
+echelon form.
+
+**Step 1.** Row 1 already has a leading 1. Clear column 1 below it with $R_3\rightarrow R_3-R_1$
+and $R_4\rightarrow R_4-5R_1$:
+
+$$R_3-R_1=[1,6,2,2,4,5]-[1,4,5,2,5,9]=[0,2,-3,0,-1,-4]$$
+
+$$R_4-5R_1=[5,3,7,2,2,2]-[5,20,25,10,25,45]=[0,-17,-18,-8,-23,-43]$$
+
+$$\begin{bmatrix}1&4&5&2&5&9\\0&2&6&4&3&9\\0&2&-3&0&-1&-4\\0&-17&-18&-8&-23&-43\end{bmatrix}$$
+
+**Step 2.** Make the leading entry of row 2 equal to 1 with $\tfrac{1}{2}R_2$, then clear column 2
+below it with $R_3\rightarrow R_3-2R_2$ and $R_4\rightarrow R_4+17R_2$:
+
+$$\tfrac{1}{2}R_2=[0,1,3,2,\tfrac{3}{2},\tfrac{9}{2}]$$
+
+$$R_3-2R_2=[0,2,-3,0,-1,-4]-[0,2,6,4,3,9]=[0,0,-9,-4,-4,-13]$$
+
+$$R_4+17R_2=[0,-17,-18,-8,-23,-43]+[0,17,51,34,\tfrac{51}{2},\tfrac{153}{2}]
+=[0,0,33,26,\tfrac{5}{2},\tfrac{67}{2}]
+$$
+
+$$\begin{bmatrix}1&4&5&2&5&9\\0&1&3&2&3/2&9/2\\0&0&-9&-4&-4&-13\\0&0&33&26&5/2&67/2\end{bmatrix}$$
+
+**Step 3.** Make the leading entry of row 3 equal to 1 with $-\tfrac{1}{9}R_3$, then clear column 3
+below it with $R_4\rightarrow R_4-33R_3$:
+
+$$-\tfrac{1}{9}R_3=[0,0,1,\tfrac{4}{9},\tfrac{4}{9},\tfrac{13}{9}]$$
+
+$$R_4-33R_3=[0,0,33,26,\tfrac{5}{2},\tfrac{67}{2}]-[0,0,33,\tfrac{44}{3},\tfrac{44}{3},\tfrac{143}{3}]
+=[0,0,0,\tfrac{34}{3},-\tfrac{73}{6},-\tfrac{85}{6}]
+$$
+
+$$\begin{bmatrix}1&4&5&2&5&9\\0&1&3&2&3/2&9/2\\0&0&1&4/9&4/9&13/9\\0&0&0&34/3&-73/6&-85/6\end{bmatrix}$$
+
+**Step 4.** Make the leading entry of row 4 equal to 1 with $\tfrac{3}{34}R_4$:
+
+$$\tfrac{3}{34}\times\tfrac{34}{3}=1,\qquad
+\tfrac{3}{34}\times\left(-\tfrac{73}{6}\right)=-\tfrac{73}{68},\qquad
+\tfrac{3}{34}\times\left(-\tfrac{85}{6}\right)=-\tfrac{85}{68}
+$$
+
+$$
+\operatorname{ref}(A)=\begin{bmatrix}1&4&5&2&5&9\\0&1&3&2&3/2&9/2\\0&0&1&4/9&4/9&13/9\\0&0&0&1&-73/68&-85/68\end{bmatrix}
+$$
+
+**Answer:** The matrix is in REF: the leading 1s sit in columns 1, 2, 3 and 4, each to the right
+of the one above, and there are no zero rows. (Printed as ex. 2 in the lecture notes, which
+stops at REF.)
+
+### Example 13 — Convert a 4×7 matrix to RREF
+
+The homework in the lecture notes asks for the RREF of
+$A=\begin{bmatrix}1&3&-2&0&2&0&0\\2&6&-5&-2&4&-3&-1\\0&0&5&10&0&15&5\\2&6&0&8&4&18&6\end{bmatrix}$.
+
+**Step 1.** Row 1 has a leading 1. Clear column 1 below it with $R_2\rightarrow R_2-2R_1$ and
+$R_4\rightarrow R_4-2R_1$. Row 3 already starts with 0:
+
+$$R_2-2R_1=[2,6,-5,-2,4,-3,-1]-[2,6,-4,0,4,0,0]=[0,0,-1,-2,0,-3,-1]$$
+
+$$R_4-2R_1=[2,6,0,8,4,18,6]-[2,6,-4,0,4,0,0]=[0,0,4,8,0,18,6]$$
+
+$$\begin{bmatrix}1&3&-2&0&2&0&0\\0&0&-1&-2&0&-3&-1\\0&0&5&10&0&15&5\\0&0&4&8&0&18&6\end{bmatrix}$$
+
+**Step 2.** Make the leading entry of row 2 equal to 1 with $-R_2$, then clear column 3 in the
+other rows with $R_1\rightarrow R_1+2R_2$, $R_3\rightarrow R_3-5R_2$ and $R_4\rightarrow R_4-4R_2$:
+
+$$-R_2=[0,0,1,2,0,3,1]$$
+
+$$R_1+2R_2=[1,3,-2,0,2,0,0]+[0,0,2,4,0,6,2]=[1,3,0,4,2,6,2]$$
+
+$$R_3-5R_2=[0,0,5,10,0,15,5]-[0,0,5,10,0,15,5]=[0,0,0,0,0,0,0]$$
+
+$$R_4-4R_2=[0,0,4,8,0,18,6]-[0,0,4,8,0,12,4]=[0,0,0,0,0,6,2]$$
+
+$$\begin{bmatrix}1&3&0&4&2&6&2\\0&0&1&2&0&3&1\\0&0&0&0&0&0&0\\0&0&0&0&0&6&2\end{bmatrix}$$
+
+**Step 3.** Put the zero row at the bottom. Swap rows 3 and 4 ($R_3\leftrightarrow R_4$):
+
+$$\begin{bmatrix}1&3&0&4&2&6&2\\0&0&1&2&0&3&1\\0&0&0&0&0&6&2\\0&0&0&0&0&0&0\end{bmatrix}$$
+
+**Step 4.** Make the leading entry of row 3 equal to 1 with $\tfrac{1}{6}R_3$, then clear column 6
+above it with $R_1\rightarrow R_1-6R_3$ and $R_2\rightarrow R_2-3R_3$:
+
+$$\tfrac{1}{6}R_3=[0,0,0,0,0,1,\tfrac{1}{3}]$$
+
+$$R_1-6R_3=[1,3,0,4,2,6,2]-[0,0,0,0,0,6,2]=[1,3,0,4,2,0,0]$$
+
+$$R_2-3R_3=[0,0,1,2,0,3,1]-[0,0,0,0,0,3,1]=[0,0,1,2,0,0,0]$$
+
+$$
+\operatorname{rref}(A)=\begin{bmatrix}1&3&0&4&2&0&0\\0&0&1&2&0&0&0\\0&0&0&0&0&1&1/3\\0&0&0&0&0&0&0\end{bmatrix}
+$$
+
+**Answer:** The matrix is in RREF. The leading 1s sit in columns 1, 3 and 6; each of those
+columns is a unit column; the zero row is at the bottom. The working follows the printed homework
+solution in the lecture notes.
+
+### Example 14 — Solve a linear system by Gauss elimination
+
+Solve the system and decide whether it is consistent:
+
+$$\begin{aligned}x+y+2z&=9\\2x+4y-3z&=1\\3x+6y-5z&=0\end{aligned}$$
+
+**Step 1.** Write the system as $AX=B$ and form the augmented matrix $[A:B]$, with the constants
+as an extra column:
+
+$$[A:B]=\begin{bmatrix}1&1&2&9\\2&4&-3&1\\3&6&-5&0\end{bmatrix}$$
+
+**Step 2.** Clear column 1 below the leading 1 with $R_2\rightarrow R_2-2R_1$ and
+$R_3\rightarrow R_3-3R_1$:
+
+$$R_2-2R_1=[2,4,-3,1]-[2,2,4,18]=[0,2,-7,-17]$$
+
+$$R_3-3R_1=[3,6,-5,0]-[3,3,6,27]=[0,3,-11,-27]$$
+
+$$\begin{bmatrix}1&1&2&9\\0&2&-7&-17\\0&3&-11&-27\end{bmatrix}$$
+
+**Step 3.** Make the leading entry of row 2 equal to 1 with $\tfrac{1}{2}R_2$, then clear column 2
+below it with $R_3\rightarrow R_3-3R_2$:
+
+$$\tfrac{1}{2}R_2=[0,1,-\tfrac{7}{2},-\tfrac{17}{2}]$$
+
+$$R_3-3R_2=[0,3,-11,-27]-[0,3,-\tfrac{21}{2},-\tfrac{51}{2}]=[0,0,-\tfrac{1}{2},-\tfrac{3}{2}]$$
+
+$$\begin{bmatrix}1&1&2&9\\0&1&-7/2&-17/2\\0&0&-1/2&-3/2\end{bmatrix}$$
+
+**Step 4.** Make the leading entry of row 3 equal to 1 with $-2R_3$:
+
+$$\begin{bmatrix}1&1&2&9\\0&1&-7/2&-17/2\\0&0&1&3\end{bmatrix}$$
+
+This is REF. No row reads $[0\;0\;0\mid c]$ with $c\ne 0$, so the system is **consistent**.
+
+**Step 5.** Rewrite the last two rows as equations and substitute backwards:
+
+$$z=3,\qquad y-\tfrac{7}{2}z=-\tfrac{17}{2}\ \Rightarrow\ y=\tfrac{21}{2}-\tfrac{17}{2}=2$$
+
+$$x+y+2z=9\ \Rightarrow\ x=9-2-6=1$$
+
+**Answer:** The system is consistent with the unique solution $x=1$, $y=2$, $z=3$. Check:
+$1+2+2\cdot3=9$, $2\cdot1+4\cdot2-3\cdot3=1$ and $3\cdot1+6\cdot2-5\cdot3=0$.
+
 ## See it
 
 ```mermaid
@@ -345,6 +569,20 @@ flowchart TD
     F -- No --> H[General square matrix]
 ```
 
+The flow for a system of equations is one augmentation followed by a choice of method:
+
+```mermaid
+flowchart TD
+    A[System of equations] --> B[Write it as AX = B]
+    B --> C[Form the augmented matrix]
+    C --> D[Reduce to REF]
+    D --> E{Consistent?}
+    E -- No --> F[No solution]
+    E -- Yes --> G[Back substitution]
+    C --> H[Gauss-Jordan method]
+    H --> I[Reduce to RREF and read off the solution]
+```
+
 ## Common mistakes
 
 :::warning[Common mistake]
@@ -355,11 +593,22 @@ Writing a $2\times3$ matrix as $3\times2$. Always count rows first, columns seco
 In $R_i\rightarrow R_i+kR_j$, changing $R_j$ as well. Only $R_i$ changes.
 :::
 
+:::warning[Common mistake]
+Solving for the variables before checking consistency. Reduce the augmented matrix to REF first,
+decide whether the system is consistent, and only then substitute back.
+:::
+
 ## Exam alert
 
 :::danger[Exam alert]
 Exams ask you to reduce a matrix to REF or RREF and to state which row operation you used at
 each step. Write the operation beside the arrow. Marks are lost when steps are skipped.
+:::
+
+:::danger[Exam alert]
+For systems of equations, marks are given for forming the augmented matrix correctly, writing
+each row operation beside its arrow, stating the consistency decision and showing the back
+substitution. Gauss elimination stops at REF; Gauss-Jordan continues to RREF.
 :::
 
 ## Quick recap
@@ -370,6 +619,11 @@ each step. Write the operation beside the arrow. Marks are lost when steps are s
   to another.
 - REF needs leading 1s moving right and zero rows at the bottom; RREF also needs zeros above
   and below each leading 1.
+- A system $AX=B$ is solved through the augmented matrix $[A:B]$.
+- Gauss elimination: REF, then consistency, then back substitution. Gauss-Jordan: continue to
+  RREF and read the solution directly.
+- Consistent means at least one solution. A row $[0\;0\;\dots\;0\mid c]$ with $c\ne 0$ means
+  inconsistent — no solution.
 
 ## Practice questions
 
@@ -401,7 +655,30 @@ Yes. The leading 1s are in columns 1 and 2, the zero row is at the bottom, and e
 leading 1, so they are allowed.
 </details>
 
+<details>
+<summary>5. Write the augmented matrix for the system $x+y+2z=9$, $2x+4y-3z=1$ and $3x+6y-5z=0$.</summary>
+
+$\begin{bmatrix}1&1&2&9\\2&4&-3&1\\3&6&-5&0\end{bmatrix}$ — the coefficients of $x$, $y$ and $z$
+form the first three columns and the constants form the last column.
+</details>
+
+<details>
+<summary>6. When do you decide whether a system is consistent?</summary>
+
+After the augmented matrix is in REF. If a row reads $[0\;0\;\dots\;0\mid c]$ with $c\ne 0$, the
+system is inconsistent; otherwise it is consistent.
+</details>
+
+<details>
+<summary>7. Which method ends at RREF: Gauss elimination or Gauss-Jordan?</summary>
+
+Gauss-Jordan. Gauss elimination stops at REF and finishes with back substitution.
+</details>
+
 ## Sources
 
 - BVM syllabus 105BS, Unit 1: Matrices.
 - Lecture 1 notes (22 December 2026) supplied for this class.
+- Lecture 1 notes update (24 December 2026) supplied for this class: worked REF and RREF
+  conversions, the homework solution, and solving linear systems by Gauss elimination and
+  Gauss-Jordan.
