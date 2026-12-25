@@ -86,8 +86,27 @@ function translationPath(siteDir, locale, relPath) {
   );
 }
 
+/** Bullet points or lines under "Remember" / "Quick recap", used by /revision. */
+function revisionLines(body) {
+  const names = ['remember', 'quick recap', 'झटपट दोहराव', 'ઝડપી પુનરાવર્તન'];
+  const lines = [];
+  let inside = false;
+  let fence = false;
+  for (const raw of body.split('\n')) {
+    const line = raw.trim();
+    if (line.startsWith('```')) fence = !fence;
+    if (fence) continue;
+    if (line.startsWith('## ')) {
+      inside = names.includes(line.slice(3).trim().toLowerCase());
+    } else if (inside && line && !/^(:::|<|\$\$|\||```)/.test(line)) {
+      lines.push(line.replace(/^([-*]|\d+\.)\s+/, ''));
+    }
+  }
+  return lines;
+}
+
 function readTopic(absFile, relPath, locale, defaultLocale, siteDir) {
-  const {data} = parseFrontMatter(fs.readFileSync(absFile, 'utf8'));
+  let {data, body} = parseFrontMatter(fs.readFileSync(absFile, 'utf8'));
 
   const translations = {en: true, hi: false, gu: false};
   const translationStatuses = {hi: null, gu: null};
@@ -109,9 +128,11 @@ function readTopic(absFile, relPath, locale, defaultLocale, siteDir) {
   let effectiveData = data;
   if (locale !== defaultLocale && translations[locale]) {
     try {
-      const translated = parseFrontMatter(
+      const parsed = parseFrontMatter(
         fs.readFileSync(translationPath(siteDir, locale, relPath), 'utf8'),
-      ).data;
+      );
+      const translated = parsed.data;
+      body = parsed.body;
       effectiveData = {...data, ...translated};
     } catch {
       effectiveData = data;
@@ -132,6 +153,7 @@ function readTopic(absFile, relPath, locale, defaultLocale, siteDir) {
     lastChecked: effectiveData.last_checked ? String(effectiveData.last_checked) : null,
     sources: normaliseSources(effectiveData.sources),
     draft: isDraft,
+    revision: !isDraft ? revisionLines(body) : [],
     live: !isDraft && (status === 'published' || status === 'checked'),
     isDemo: effectiveData.demo === true || relPath.startsWith('demo/'),
     translations,

@@ -5,10 +5,12 @@ import Translate from '@docusaurus/Translate';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import {subjects} from '../data/subjects';
 import {useTopics} from '../types/topics';
+import {useDone} from '../lib/done';
 import styles from './index.module.css';
 
 export default function Home(): React.JSX.Element {
   const {topics} = useTopics();
+  const {done} = useDone();
   const base = useBaseUrl('/').replace(/\/+$/, '');
   const live = topics.filter((t) => t.live);
 
@@ -44,6 +46,7 @@ export default function Home(): React.JSX.Element {
               const liveTopics = liveForSubject(subject.slug);
               const count = liveTopics.length;
               const first = liveTopics[0];
+              const finished = liveTopics.filter((t) => done.includes(t.id)).length;
               const inner = (
                 <>
                   <div className={styles.cardTop}>
@@ -67,6 +70,14 @@ export default function Home(): React.JSX.Element {
                     {subject.units.length}{' '}
                     <Translate id="home.units">units</Translate>
                   </span>
+                  {count > 0 && (
+                    <span className={styles.progress}>
+                      <progress max={count} value={finished} aria-label={`${subject.name}: ${finished}/${count}`} />
+                      <span>
+                        {finished}/{count} ✓
+                      </span>
+                    </span>
+                  )}
                 </>
               );
 
@@ -108,6 +119,10 @@ export default function Home(): React.JSX.Element {
         <p className={styles.roadmapLink}>
           <Link to="/roadmap">
             <Translate id="home.roadmapLink">See the full roadmap</Translate> →
+          </Link>
+          <br />
+          <Link to="/revision">
+            <Translate id="home.revisionLink">One-page revision sheets</Translate> →
           </Link>
         </p>
       </main>

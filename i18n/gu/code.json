@@ -556,5 +556,17 @@
   },
   "exams.takeTest": {
     "message": "તેના બદલે જનરેટ કરેલ પરીક્ષણો સાથે પ્રેક્ટિસ કરો"
+  },
+  "home.revisionLink": {
+    "message": "એક પાનાની રિવિઝન શીટ"
+  },
+  "revision.title": {
+    "message": "રિવિઝન શીટ"
+  },
+  "revision.print": {
+    "message": "પ્રિન્ટ કરો અથવા PDF સાચવો"
+  },
+  "revision.empty": {
+    "message": "આ યુનિટ માટે હજી કોઈ મુદ્દા નથી."
   }
 }

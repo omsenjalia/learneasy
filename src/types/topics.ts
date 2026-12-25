@@ -12,6 +12,7 @@ export type Topic = {
   lastChecked: string | null;
   sources: string[];
   draft: boolean;
+  revision: string[];
   live: boolean;
   isDemo: boolean;
   translations: Record<LocaleCode, boolean>;

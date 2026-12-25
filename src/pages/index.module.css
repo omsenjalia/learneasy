@@ -202,3 +202,16 @@ a.card:focus-visible {
     transform: none;
   }
 }
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+}
+.progress progress {
+  flex: 1;
+  height: 0.6rem;
+  accent-color: var(--ifm-color-primary);
+}

@@ -556,5 +556,17 @@
   },
   "exams.takeTest": {
     "message": "इसके बजाय उत्पन्न परीक्षणों के साथ अभ्यास करें"
+  },
+  "home.revisionLink": {
+    "message": "वन-पेज रिविज़न शीट"
+  },
+  "revision.title": {
+    "message": "रिविज़न शीट"
+  },
+  "revision.print": {
+    "message": "प्रिंट करें या PDF सेव करें"
+  },
+  "revision.empty": {
+    "message": "इस यूनिट के लिए अभी कोई बिंदु नहीं हैं।"
   }
 }

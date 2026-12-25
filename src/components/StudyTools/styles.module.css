@@ -1,0 +1,19 @@
+.done, .steps, .next {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--ifm-color-primary);
+  background: transparent;
+  color: var(--ifm-color-primary);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.done { display: block; width: 100%; margin: 1.5rem 0 0.5rem; }
+.done[aria-pressed='true'], .next {
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+}
+.steps { margin-bottom: 1rem; font-size: 0.9rem; }
+.next { display: block; margin: 0.5rem 0 1.25rem; }
+.sheetLink { display: inline-block; min-height: 44px; padding-top: 0.6rem; }
