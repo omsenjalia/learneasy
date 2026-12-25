@@ -1,5 +1,12 @@
 # LearnEasy — Handoff Notes
 
+## Web Technology in Maths-II format (25 December 2026, pushed to main at the owner's request)
+
+- HTML unit split into 4 subtopic pages (English); the full chapter stays below them, so hi/gu still have it.
+- Videos added to the subtopic pages. IDs came from search results; nobody has watched them yet.
+- No video yet: 2-2 browser/bandwidth, 2-4 sitemap, 4-1 HTML5 features, 4-3 audio/video, 8-1 editors.
+- Still needed: hi/gu drafts for subtopic pages. Next subject: EGD (videos), then BE, English, Seminar.
+
 ## Formula sheets and BE quiz (25 December 2026, pushed to main at the owner's request)
 
 - New `/formulas` page (data in `src/data/formulas.ts`), linked from Revision sheets. 8 new BE quiz questions; Maths matrices sheet.

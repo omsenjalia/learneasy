@@ -1,0 +1,114 @@
+---
+title: "Page structure, tags and attributes"
+subject_code: 112SB
+unit: 3
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 3 (HTML)"
+  - "W3Schools, HTML Tutorial — https://www.w3schools.com/html/"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+HTML is like putting name stickers on the parts of a page: this is a heading, this is a paragraph.
+:::
+
+**HTML** (Hyper Text Markup Language) labels content so the browser knows what each part is. A **tag** is the name in angle brackets. An **attribute** adds extra information inside the start tag.
+
+## How to do it
+
+:::info[LearnEasy:]
+First build the outline of the house, then put things in the rooms.
+:::
+
+### Start with the page skeleton
+
+Every page begins with a document type and has a root element:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My first page</title>
+</head>
+<body>
+  <h1>Hello, BVM!</h1>
+  <p>This is my first paragraph.</p>
+</body>
+</html>
+```
+
+- `<!DOCTYPE html>` says this is an HTML5 page. It appears once, at the very top.
+- `<html>` is the root element. `lang="en"` tells browsers and search engines the page language.
+- `<head>` holds information **about** the page. Nothing in it appears as page text.
+- `<title>` names the browser tab and search result.
+- `<body>` holds everything the visitor sees.
+
+### Add headings, paragraphs, formatting and comments
+
+| Tag | Job | Example result |
+| --- | --- | --- |
+| `<h1>` to `<h6>` | Headings, from most to least important | Page title, section title |
+| `<p>` | A paragraph | A block of text |
+| `<strong>` | Important text, usually bold | **Important** |
+| `<em>` | Emphasised text, usually italic | *Emphasis* |
+| `<br>` | A line break inside text | Next line |
+| `<hr>` | A horizontal rule | A dividing line |
+| `<!-- ... -->` | A comment hidden from the page | A note for the writer |
+
+:::tip[Shortcut]
+Use only one `<h1>` for the main title, then `<h2>` for sections. The old `<font>` tag is not used
+in modern HTML. For fonts and colour, use CSS with the `style` attribute or a style sheet.
+:::
+
+### Use attributes correctly
+
+Attributes sit in the start tag and usually look like `name="value"`.
+
+| Attribute | Used on | What it does |
+| --- | --- | --- |
+| `href` | `<a>` | Gives the link destination |
+| `src` | `<img>`, `<iframe>` | Gives the file to load |
+| `alt` | `<img>` | Gives text when the image cannot load |
+| `width`, `height` | `<img>` | Reserves space so the page does not jump |
+| `style` | any element | Adds CSS, for example `style="color: #0d6e5c;"` |
+| `lang` | `<html>` | Declares the page language |
+| `title` | any element | Gives a tooltip and helps screen readers |
+
+### Watch it
+
+<YouTube id="UB1O30fR-EE" title="HTML Crash Course (Traversy Media)" />
+
+## Solved examples
+
+### Example 1 — A complete small page
+
+**Step 1.** Start with `<!DOCTYPE html>` and `<html lang="en">`.
+
+**Step 2.** Put metadata in `<head>` and visible content in `<body>`.
+
+**Step 3.** Use one heading and one paragraph. Tap Run to see the result.
+
+<LiveCode
+  html={'<h1>Hello, BVM!</h1>\n<p>HTML labels this text as a heading and a paragraph.</p>\n<!-- This comment is hidden in the page. -->'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\nh1 { color: #0d6e5c; }'}
+  js={''}
+  height={220}
+/>
+
+## Try it
+
+<details>
+<summary>What is the difference between a tag and an element?</summary>
+
+A tag is the name in angle brackets, such as `<p>`. The element is the start tag, its content and the end tag: `<p>Text</p>`.
+</details>
+
+## Remember
+
+Start with `<!DOCTYPE html>`. Information about the page goes in `<head>`, visible content in `<body>`.

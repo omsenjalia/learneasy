@@ -1,0 +1,101 @@
+---
+title: "Images and forms"
+subject_code: 112SB
+unit: 3
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 3 (HTML)"
+  - "W3Schools, HTML Tutorial — https://www.w3schools.com/html/"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+An image is a photo stuck on the page. A form is a paper with blank spaces you fill in.
+:::
+
+Images show pictures. Forms collect what the visitor types or picks.
+
+## How to do it
+
+:::info[LearnEasy:]
+Say where the photo is kept, and name every blank on your form.
+:::
+
+### Add images
+
+```html
+<img src="images/college.png" alt="BVM Engineering College entrance" width="320" height="180">
+```
+
+- `src` may be relative (`images/college.png`) or a full web address.
+- `alt` is required. It helps a screen reader and appears if the image fails to load.
+- Always give `width` and `height` so the browser reserves the right space.
+
+### Collect input with forms
+
+A form collects data. `<form>` is the container; `<input>` creates the fields.
+
+```html
+<form action="thankyou.html" method="post">
+  <label for="name">Name:</label>
+  <input id="name" name="name" type="text">
+
+  <label for="year">Year:</label>
+  <input id="year" name="year" type="number">
+
+  <input type="checkbox" id="agree" name="agree">
+  <label for="agree">I agree</label>
+
+  <input type="submit" value="Send">
+</form>
+```
+
+- `type="text"` gives one line of text.
+- `type="radio"` allows one choice from several.
+- `type="checkbox"` allows zero or more choices.
+- `type="submit"` sends the form.
+- A `<label>` with `for` matching the input's `id` is easier to tap and read aloud.
+- `action` names the page that receives the data. `method="get"` puts data in the URL;
+  `method="post"` puts it in the request body. Use POST for personal information.
+
+### Watch it
+
+<YouTube id="UB1O30fR-EE" title="HTML Crash Course (Traversy Media)" />
+
+## Solved examples
+
+### Example 3 — A form with labels
+
+**Step 1.** Wrap the fields in `<form>`.
+
+**Step 2.** Match each `<label for>` to an input `id`.
+
+**Step 3.** Use a submit button. The small script only shows the value on this page; a real form needs a server.
+
+<LiveCode
+  html={'<form>\n  <label for="name">Your name:</label>\n  <input id="name" type="text">\n  <p><label for="year">Year:</label>\n  <input id="year" type="number"></p>\n  <input type="submit" value="Send">\n</form>\n<p id="out"></p>'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\nlabel { display: inline-block; min-width: 70px; }\ninput { min-height: 32px; }'}
+  js={'const form = document.querySelector("form");\nform.addEventListener("submit", (e) => {\n  e.preventDefault();\n  document.getElementById("out").textContent = "Form ready to send: " + document.getElementById("name").value;\n});'}
+  height={260}
+/>
+
+## Try it
+
+<details>
+<summary>Why does an image need an alt attribute?</summary>
+
+It gives text when the image cannot load and lets a screen reader describe the image.
+</details>
+
+<details>
+<summary>Which form method should carry personal information?</summary>
+
+POST. GET puts the data in the URL where it can be seen.
+</details>
+
+## Remember
+
+Images need `alt`. Form labels must match input `id`s. Use POST for personal data.

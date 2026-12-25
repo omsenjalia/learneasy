@@ -1,0 +1,128 @@
+---
+title: "Meta tags, entities, XHTML and iframes"
+subject_code: 112SB
+unit: 3
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 3 (HTML)"
+  - "W3Schools, HTML Tutorial — https://www.w3schools.com/html/"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+The head is like the label on the back of a book. It tells about the book but is not part of the story.
+:::
+
+These are the extras: information about the page, special characters, stricter rules and pages inside pages.
+
+## How to do it
+
+:::info[LearnEasy:]
+Write the label, then use secret codes for symbols the browser would misread.
+:::
+
+### Use head elements and meta tags
+
+The `<head>` stores metadata: data about the page.
+
+- `<meta charset="utf-8">` lets all characters display correctly.
+- `<meta name="viewport" content="width=device-width, initial-scale=1.0">` makes the page fit a phone.
+- `<meta name="description" content="...">` gives a short summary for search results.
+- `<title>` gives each page its own name in the tab and in search results.
+
+Students never see these on the page, but browsers and search engines do.
+
+### Write special characters with entities
+
+Some characters have a special meaning in HTML. Use an entity when you want to show the character
+itself.
+
+| To show | Write | Meaning |
+| --- | --- | --- |
+| `<` | `&lt;` | Less than |
+| `>` | `&gt;` | Greater than |
+| `&` | `&amp;` | Ampersand |
+| `"` | `&quot;` | Double quote |
+| `'` | `&apos;` | Single quote |
+| A fixed space | `&nbsp;` | Non-breaking space |
+
+Entity names are case sensitive: `&lt;` works, `&LT;` does not.
+
+### Know XHTML rules
+
+**XHTML** is a stricter, XML-based form of HTML. Modern sites use HTML5, but exams may ask for the
+difference.
+
+| HTML allows | XHTML requires |
+| --- | --- |
+| Uppercase tags such as `<P>` | Lowercase tags such as `<p>` |
+| Skipping some end tags | Closing every element |
+| Unquoted attribute values | Quoted values, such as `id="main"` |
+| Loose nesting | Correct nesting: `<b><i>text</i></b>` |
+| No namespace | `xmlns` on `<html>` |
+
+### Understand frames and iframes
+
+Old "frameset" pages split a browser window into several HTML documents. They are not used in new
+sites. The modern tag is `<iframe>`, which embeds one document inside another.
+
+```html
+<iframe src="timetable.html" title="Class timetable" width="360" height="240"></iframe>
+```
+
+The `title` attribute tells screen readers what the frame contains. A link can open inside a named
+iframe by using `target="frame-name"`.
+
+### Follow the page from browser to screen
+
+```mermaid
+flowchart LR
+    A[Browser asks server] --> B[Server sends HTML]
+    B --> C[Browser reads tags]
+    C --> D[Browser fetches CSS, JS and images]
+    D --> E[Page is shown]
+```
+
+A website is a folder of files. `index.html` is the usual home page. Images may sit in an
+`images/` folder. A relative link such as `images/logo.png` works because it is measured from the
+current file's folder. If you move the HTML file without moving the images, the link breaks.
+
+### Watch it
+
+<YouTube id="UB1O30fR-EE" title="HTML Crash Course (Traversy Media)" />
+
+## Solved examples
+
+### Example 4 — Character entities in text
+
+**Step 1.** Write the mathematical sign as an entity so the browser does not read it as a tag.
+
+**Step 2.** Use `&nbsp;` when two words must stay together on one line.
+
+```html
+<p>5 &lt; 10 and 10 &gt; 5</p>
+<p>Room&nbsp;IT-204 stays together.</p>
+```
+
+The page shows `5 < 10 and 10 > 5`. The `&lt;` and `&gt;` signs are not treated as tags.
+
+## Try it
+
+<details>
+<summary>Where do meta tags go?</summary>
+
+Inside the `<head>` section. They are not shown as page text.
+</details>
+
+<details>
+<summary>How do you write a less-than sign as visible text?</summary>
+
+Use the entity `&lt;`. Writing a raw `<` may be read as the start of a tag.
+</details>
+
+## Remember
+
+Meta tags live in `<head>`. Write `<` as `&lt;`. XHTML is stricter than HTML.

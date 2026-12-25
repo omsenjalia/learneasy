@@ -1,0 +1,106 @@
+---
+title: "Links, lists and tables"
+subject_code: 112SB
+unit: 3
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 3 (HTML)"
+  - "W3Schools, HTML Tutorial — https://www.w3schools.com/html/"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A link is a door to another room. A list is a shopping list. A table is an egg tray with rows and columns.
+:::
+
+Links move you between pages, lists group items, and tables arrange data in rows and columns.
+
+## How to do it
+
+:::info[LearnEasy:]
+Pick the right box for your things: a door, a list or a tray.
+:::
+
+### Make links
+
+The `<a>` tag makes a hyperlink. The `href` attribute says where it goes.
+
+```html
+<a href="about.html">About our club</a>
+<a href="https://www.w3schools.com/">W3Schools</a>
+<a href="mailto:club@bvm.example.edu">Email the club</a>
+```
+
+- A **relative URL** such as `about.html` points to a file on the same site.
+- An **absolute URL** such as `https://www.w3schools.com/` points to another website.
+- `target="_blank"` opens the link in a new tab. Use it only when it really helps.
+
+### Make lists
+
+| List type | Tags | When to use |
+| --- | --- | --- |
+| Unordered | `<ul>` and `<li>` | Steps or items with no fixed order |
+| Ordered | `<ol>` and `<li>` | Ranked or numbered items |
+| Description | `<dl>`, `<dt>`, `<dd>` | A term followed by its meaning |
+
+Use `<li>` only inside a list. Do not put text directly inside `<ul>` or `<ol>`.
+
+### Build tables
+
+A table arranges data in rows and columns.
+
+```html
+<table>
+  <caption>Subject codes</caption>
+  <tr>
+    <th>Subject</th>
+    <th>Code</th>
+  </tr>
+  <tr>
+    <td>Mathematics-II</td>
+    <td>105BS</td>
+  </tr>
+</table>
+```
+
+- `<table>` is the container.
+- `<tr>` makes a row.
+- `<th>` makes a header cell.
+- `<td>` makes a normal data cell.
+- Keep the same number of cells in every row.
+
+### Watch it
+
+<YouTube id="UB1O30fR-EE" title="HTML Crash Course (Traversy Media)" />
+
+## Solved examples
+
+### Example 2 — Links, list and table
+
+**Step 1.** Use `<a href>` for a link.
+
+**Step 2.** Put list items inside `<ul>` and `<li>`.
+
+**Step 3.** Build a table with `<tr>`, `<th>` and `<td>`.
+
+<LiveCode
+  html={'<h2>Useful links</h2>\n<ul>\n  <li><a href="#subjects">Jump to subjects</a></li>\n  <li><a href="https://www.w3schools.com/">W3Schools</a></li>\n</ul>\n<h2 id="subjects">Subject codes</h2>\n<table>\n  <tr><th>Subject</th><th>Code</th></tr>\n  <tr><td>Web Technology</td><td>112SB</td></tr>\n</table>'}
+  css={'body { font-family: system-ui, sans-serif; padding: 12px; }\ntable { border-collapse: collapse; }\nth, td { border: 1px solid #777; padding: 6px; }\na { color: #0d6e5c; }'}
+  js={''}
+  height={260}
+/>
+
+## Try it
+
+<details>
+<summary>Which tag makes a table row?</summary>
+
+`<tr>`.
+</details>
+
+## Remember
+
+`<a href>` for links, `<ul>`/`<ol>` for lists, `<tr>`, `<th>` and `<td>` for tables.
