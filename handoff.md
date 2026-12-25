@@ -2,6 +2,11 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Web Technology Unit 1 written (25 December 2026)
+
+- Placeholder replaced by 3 subtopic pages, English only, from the syllabus and standard HTTP knowledge (no class notes). Owner to proofread.
+- Still needed: videos for these pages, hi/gu drafts, Units 2 and 4-8. BE notes were not received.
+
 ## Maths formatting and videos (25 December 2026, pushed to main at the owner's request)
 
 - Smaller page and section titles (site-wide), accent bar on example headings, narrower video box.

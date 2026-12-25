@@ -1,0 +1,66 @@
+---
+title: "Methods, headers and response codes"
+subject_code: 112SB
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 1 (Web server and HTTP)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+At a library you can borrow, return or ask about a book. The librarian replies "here it is" or "not found".
+:::
+
+A **method** says what you want. A **status code** says what happened.
+
+## How to do it
+
+:::info[LearnEasy:]
+Read the first digit of the code: 2 means success, 4 means you made a mistake, 5 means the server did.
+:::
+
+| Method | Meaning | Version |
+|---|---|---|
+| GET | Fetch a page | 1.0 and 1.1 |
+| HEAD | Fetch only the headers | 1.0 and 1.1 |
+| POST | Send data, such as a form | 1.0 and 1.1 |
+| PUT | Store or replace a resource | 1.1 |
+| DELETE | Remove a resource | 1.1 |
+| OPTIONS | Ask what is allowed | 1.1 |
+| TRACE | Echo the request, for testing | 1.1 |
+| CONNECT | Open a tunnel, used for HTTPS through a proxy | 1.1 |
+
+| Header | Tells |
+|---|---|
+| Host | Which website (required in 1.1) |
+| User-Agent | Which browser |
+| Content-Type | Kind of data |
+| Content-Length | Size of the body |
+| Cache-Control | Caching rules |
+
+| Code | Meaning |
+|---|---|
+| 1xx | Information |
+| 200 OK | Success |
+| 301 | Moved permanently |
+| 304 | Not modified, use your saved copy |
+| 400 | Bad request |
+| 401 | Login needed |
+| 403 | Forbidden |
+| 404 | Not found |
+| 500 | Server error |
+| 503 | Server unavailable |
+
+## Try it
+
+You open a page that does not exist. Which code?
+
+<details><summary>Answer</summary>404 Not Found.</details>
+
+## Remember
+
+2xx good, 3xx go elsewhere, 4xx client error, 5xx server error.

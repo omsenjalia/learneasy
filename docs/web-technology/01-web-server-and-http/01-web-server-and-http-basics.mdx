@@ -1,0 +1,56 @@
+---
+title: "What are a web server and HTTP?"
+subject_code: 112SB
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 1 (Web server and HTTP)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A restaurant waiter takes your order and brings your food. A web server takes your browser's order and brings the page.
+:::
+
+A **web server** is a program on a computer that stores websites and sends them when asked. The **client** (your browser) asks. **HTTP** (HyperText Transfer Protocol) is the set of rules both follow.
+
+## How to do it
+
+:::info[LearnEasy:]
+Every order slip has the same layout, so the kitchen never gets confused. HTTP messages do too.
+:::
+
+1. The browser connects to the server.
+2. It sends a **request**.
+3. The server sends back a **response**.
+
+A message has a **start line**, **headers** (extra details), a blank line, and an optional **body** (the data).
+
+```http
+GET /index.html HTTP/1.1
+Host: example.com
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<h1>Hello</h1>
+```
+
+- **Stateless:** the server does not remember earlier requests by itself. Cookies help it remember.
+- **Extensible:** new headers can be added without changing the whole protocol.
+- **Access and security:** a server can ask for a password, block some users and keep a log of visits.
+
+## Try it
+
+Who sends the request?
+
+<details><summary>Answer</summary>The client, for example your browser.</details>
+
+## Remember
+
+Client asks, server answers, HTTP sets the rules.

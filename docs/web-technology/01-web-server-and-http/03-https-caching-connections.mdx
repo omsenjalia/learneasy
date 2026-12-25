@@ -1,0 +1,51 @@
+---
+title: "HTTPS, caching and connections"
+subject_code: 112SB
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 1 (Web server and HTTP)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+HTTPS is a sealed envelope instead of a postcard. A cache is keeping a photocopy so you need not ask again.
+:::
+
+**HTTPS** is HTTP protected by **SSL**, now replaced by its successor **TLS**.
+
+## How to do it
+
+:::info[LearnEasy:]
+First check who you are talking to, then agree on a secret code, then talk.
+:::
+
+1. The server shows a **certificate** (its identity card).
+2. The browser checks it.
+3. Both agree on a secret key.
+4. All data is then encrypted (scrambled).
+
+**Caching:** the browser saves a copy. `Cache-Control` says how long it stays fresh. After that the browser asks again, and `304` means the copy is still good.
+
+**Saving bandwidth** (data used):
+
+- **Compression** shrinks the data.
+- **Caching** avoids sending it again.
+- **Range requests** fetch only the missing part.
+
+**Connections:** HTTP/1.0 normally opened a new connection for every file. HTTP/1.1 keeps it open (**persistent connection**) and can send several requests without waiting (**pipelining**).
+
+**Evolution:** HTTP/0.9 (GET only), 1.0 (headers and status codes), 1.1 (persistent connections, Host header), then HTTP/2 and HTTP/3 (faster).
+
+## Try it
+
+Why is HTTP/1.1 faster than 1.0?
+
+<details><summary>Answer</summary>It reuses one connection for many files.</details>
+
+## Remember
+
+HTTPS protects, caching saves data, persistent connections save time.
