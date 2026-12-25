@@ -1,10 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 290" width="444" height="290" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21 11 433 245" width="433" height="245" role="img">
+<rect x="21" y="11" width="433" height="245" fill="#ffffff"/>
 <rect width="444" height="290" fill="#ffffff"/>
 <polyline points="89.0,54.0 334.0,54.0 334.0,201.0 89.0,201.0 89.0,54.0" stroke="#c2415b" stroke-width="2.4" stroke-linejoin="round" fill="none"/>
-<circle cx="89.0" cy="54.0" rx="3.85" ry="3.85" fill="#173b57"/>
-<circle cx="334.0" cy="54.0" rx="3.85" ry="3.85" fill="#173b57"/>
-<circle cx="334.0" cy="201.0" rx="3.85" ry="3.85" fill="#173b57"/>
-<circle cx="89.0" cy="201.0" rx="3.85" ry="3.85" fill="#173b57"/>
+<circle cx="89.0" cy="54.0" r="3.85" fill="#173b57"/>
+<circle cx="334.0" cy="54.0" r="3.85" fill="#173b57"/>
+<circle cx="334.0" cy="201.0" r="3.85" fill="#173b57"/>
+<circle cx="89.0" cy="201.0" r="3.85" fill="#173b57"/>
 <text x="211.5" y="127.5" font-family="Arial, sans-serif" font-size="12" fill="#173b57" text-anchor="middle" font-weight="normal">fully constrained</text>
 <line x1="89.0" y1="215.0" x2="89.0" y2="243.0" stroke="#2f6e5f" stroke-width="1"/>
 <line x1="334.0" y1="215.0" x2="334.0" y2="243.0" stroke="#2f6e5f" stroke-width="1"/>

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 316" width="432" height="316" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 16 392 260" width="392" height="260" role="img">
+<rect x="20" y="16" width="392" height="260" fill="#ffffff"/>
 <rect width="432" height="316" fill="#ffffff"/>
 <line x1="32.4" y1="158.2" x2="399.6" y2="158.2" stroke="#173b57" stroke-width="1.2"/>
 <line x1="134.4" y1="46.0" x2="134.4" y2="263.6" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>

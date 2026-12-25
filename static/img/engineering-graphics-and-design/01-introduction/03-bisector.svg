@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 283" width="384" height="283" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-118 36 621 442" width="621" height="442" role="img">
+<rect x="-118" y="36" width="621" height="442" fill="#ffffff"/>
 <rect width="384" height="283" fill="#ffffff"/>
 <line x1="55.2" y1="210.0" x2="328.8" y2="210.0" stroke="#173b57" stroke-width="1.2"/>
-<circle cx="55.2" cy="210.0" rx="4.32" ry="4.32" fill="#173b57"/>
-<circle cx="328.8" cy="210.0" rx="4.32" ry="4.32" fill="#173b57"/>
+<circle cx="55.2" cy="210.0" r="4.32" fill="#173b57"/>
+<circle cx="328.8" cy="210.0" r="4.32" fill="#173b57"/>
 <text x="48.0" y="231.6" font-family="Arial, sans-serif" font-size="13" fill="#173b57" text-anchor="middle" font-weight="normal">A</text>
 <text x="336.0" y="231.6" font-family="Arial, sans-serif" font-size="13" fill="#173b57" text-anchor="middle" font-weight="normal">B</text>
-<circle cx="55.2" cy="210.0" rx="162.00" ry="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
-<circle cx="55.2" cy="303.6" rx="162.00" ry="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
-<circle cx="328.8" cy="210.0" rx="162.00" ry="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
-<circle cx="328.8" cy="303.6" rx="162.00" ry="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<circle cx="55.2" cy="210.0" r="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<circle cx="55.2" cy="303.6" r="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<circle cx="328.8" cy="210.0" r="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
+<circle cx="328.8" cy="303.6" r="162.00" stroke="#9aa8b6" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/>
 <line x1="192.0" y1="390.37" x2="192.0" y2="108.83" stroke="#173b57" stroke-width="2.1"/>
-<circle cx="192.0" cy="192.0" rx="3.60" ry="3.60" stroke="#173b57" stroke-width="1.6" fill="#173b57"/>
+<circle cx="192.0" cy="192.0" r="3.60" stroke="#173b57" stroke-width="1.6" fill="#173b57"/>
 <line x1="55.2" y1="217.2" x2="55.2" y2="246.0" stroke="#2f6e5f" stroke-width="1"/>
 <line x1="328.8" y1="217.2" x2="328.8" y2="246.0" stroke="#2f6e5f" stroke-width="1"/>
 <line x1="55.2" y1="238.8" x2="328.8" y2="238.8" stroke="#2f6e5f" stroke-width="1"/>

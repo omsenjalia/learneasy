@@ -11,6 +11,8 @@ to regenerate all SVGs under static/img/engineering-graphics-and-design/.
 from __future__ import annotations
 
 import math
+import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "static" / "img" / "engineering-graphics-and-design"
@@ -80,15 +82,15 @@ class Fig:
         dash = ' stroke-dasharray="5 4"' if kind == "constr" else ""
         f = f' fill="{fill}"' if fill else ' fill="none"'
         self.parts.append(
-            f'<circle cx="{c[0]}" cy="{c[1]}" rx="{r * self.scale:.2f}" '
-            f'ry="{r * self.scale:.2f}" stroke="{color}" stroke-width="{w}"{dash}{f}/>'
+            f'<circle cx="{c[0]}" cy="{c[1]}" r="{r * self.scale:.2f}" '
+            f'stroke="{color}" stroke-width="{w}"{dash}{f}/>'
         )
 
     def dot(self, x, y, r=0.9, color=CURVE):
         c = self.p(x, y)
         self.parts.append(
-            f'<circle cx="{c[0]}" cy="{c[1]}" rx="{r * self.scale:.2f}" '
-            f'ry="{r * self.scale:.2f}" fill="{color}"/>'
+            f'<circle cx="{c[0]}" cy="{c[1]}" r="{r * self.scale:.2f}" '
+            f'fill="{color}"/>'
         )
 
     def text(self, x, y, label, size=12, color=INK, anchor="start", weight="normal"):
@@ -121,12 +123,38 @@ class Fig:
             )
         self.text(x + 2, (y1 + y2) / 2, label, 12, DIM, "start")
 
+    def bounds(self):
+        """Fit the picture to what was drawn, so nothing is cut off."""
+        xs, ys = [], []
+        body = "\n".join(self.parts[1:])
+        for el in ET.fromstring(f"<g>{body}</g>").iter():
+            a = el.attrib
+            xs += [float(a[k]) for k in ("x1", "x2") if k in a]
+            ys += [float(a[k]) for k in ("y1", "y2") if k in a]
+            if "cx" in a:
+                r = float(a["r"])
+                xs += [float(a["cx"]) - r, float(a["cx"]) + r]
+                ys += [float(a["cy"]) - r, float(a["cy"]) + r]
+            nums = re.findall(r"-?\d+\.?\d*", a.get("points", ""))
+            xs += map(float, nums[0::2])
+            ys += map(float, nums[1::2])
+            if el.tag == "text":
+                x, y, size = float(a["x"]), float(a["y"]), float(a["font-size"])
+                w = 0.56 * size * len("".join(el.itertext()))
+                left = x - w * {"start": 0, "middle": 0.5, "end": 1}[a["text-anchor"]]
+                xs += [left, left + w]
+                ys += [y - size, y + size * 0.3]
+        return (int(min(xs)) - 12, int(min(ys)) - 12,
+                int(max(xs)) + 13, int(max(ys)) + 13)
+
     def save(self, folder: str, filename: str):
         target = OUT / folder / filename
         target.parent.mkdir(parents=True, exist_ok=True)
+        x0, y0, x1, y1 = self.bounds()
         svg = (
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" '
-            f'width="{self.w}" height="{self.h}" role="img">\n'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0} {y0} {x1 - x0} {y1 - y0}" '
+            f'width="{x1 - x0}" height="{y1 - y0}" role="img">\n'
+            f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="#ffffff"/>\n'
             + "\n".join(self.parts)
             + "\n</svg>\n"
         )
@@ -679,3 +707,59 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------------------------------------------------------------------
+# Redrawn figures: sizes match the worked examples. These replace earlier files.
+def redraw():
+    f = Fig("section", 130, 90)
+    f.poly([(10, 10), (90, 10), (90, 70), (10, 70)], close=True)
+    for top in (10, 60):  # hatch the two 10 mm walls only
+        for k in range(0, 90, 5):
+            x0, x1 = max(10, 10 + k - 10), min(90, 10 + k)
+            if x1 > x0:
+                f.line(x0, top + 10 - (x0 - (k)), x1, top + 10 - (x1 - (k)), "thin")
+        f.line(10, top + (10 if top == 10 else 0), 90, top + (10 if top == 10 else 0))
+    f.line(4, 40, 96, 40, "center")
+    f.text(50, 34, "hole Ø40 (no hatching)", 14, anchor="middle")
+    f.dim_h(10, 90, 82, "80 mm")
+    f.text(94, 17, "wall 10", 13, DIM)
+    f.text(94, 67, "wall 10", 13, DIM)
+    f.text(94, 50, "outer Ø60", 13, DIM)
+    f.save("04-orthographic", "04-section-hollow-cylinder.svg")
+
+    f = Fig("revolve", 110, 75)
+    f.poly([(15, 12), (35, 12), (35, 62), (15, 62)], close=True, fill=FILL)
+    f.line(15, 4, 15, 70, "center")
+    f.text(15, 2, "axis", 13, CENTER, "middle")
+    f.dim_h(15, 35, 72, "20 mm")
+    f.text(38, 38, "50 mm", 13, DIM)
+    f.text(56, 38, "→", 22)
+    f.poly([(68, 12), (108, 12), (108, 62), (68, 62)], close=True, fill=FILL)
+    f.line(88, 4, 88, 70, "center")
+    f.dim_h(68, 108, 72, "Ø40 mm")
+    f.save("05-3d-modelling", "03-revolve.svg")
+
+    f = Fig("quadrants", 100, 80)
+    f.line(8, 40, 92, 40)
+    f.line(50, 6, 50, 74)
+    f.text(93, 41, "HP", 14, weight="bold")
+    f.text(50, 4, "VP", 14, anchor="middle", weight="bold")
+    for name, where, x, y in (("I", "above HP, in front of VP", 29, 22),
+                              ("II", "above HP, behind VP", 71, 22),
+                              ("III", "below HP, behind VP", 71, 58),
+                              ("IV", "below HP, in front of VP", 29, 58)):
+        f.text(x, y, name, 24, CURVE, "middle", "bold")
+        f.text(x, y + 7, where, 11, INK, "middle")
+    f.text(8, 80, "← observer’s side (front)        behind →", 12, DIM)
+    f.save("03-projections", "01-quadrants.svg")
+
+    f = Fig("lettering", 110, 50)
+    for y in (10, 34):
+        f.line(5, y, 105, y, "constr")
+    f.text(12, 34, "ABC 123", 96, INK)
+    f.dim_h(5, 105, 45, "two thin guide lines keep every letter the same height")
+    f.save("01-introduction", "02-lettering-guide.svg")
+
+
+redraw()

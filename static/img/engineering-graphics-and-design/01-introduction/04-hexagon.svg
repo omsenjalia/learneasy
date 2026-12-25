@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 366 343" width="366" height="343" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 19 314 313" width="314" height="313" role="img">
+<rect x="30" y="19" width="314" height="313" fill="#ffffff"/>
 <rect width="366" height="343" fill="#ffffff"/>
-<circle cx="183.0" cy="175.4" rx="114.00" ry="114.00" stroke="#173b57" stroke-width="1" fill="none"/>
+<circle cx="183.0" cy="175.4" r="114.00" stroke="#173b57" stroke-width="1" fill="none"/>
 <line x1="50.0" y1="175.4" x2="316.0" y2="175.4" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
 <polyline points="297.0,175.4 240.0,274.13 126.0,274.13 69.0,175.4 126.0,76.67 240.0,76.67 297.0,175.4" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
-<circle cx="297.0" cy="175.4" rx="3.80" ry="3.80" fill="#173b57"/>
-<circle cx="240.0" cy="274.13" rx="3.80" ry="3.80" fill="#173b57"/>
-<circle cx="126.0" cy="274.13" rx="3.80" ry="3.80" fill="#173b57"/>
-<circle cx="69.0" cy="175.4" rx="3.80" ry="3.80" fill="#173b57"/>
-<circle cx="126.0" cy="76.67" rx="3.80" ry="3.80" fill="#173b57"/>
-<circle cx="240.0" cy="76.67" rx="3.80" ry="3.80" fill="#173b57"/>
+<circle cx="297.0" cy="175.4" r="3.80" fill="#173b57"/>
+<circle cx="240.0" cy="274.13" r="3.80" fill="#173b57"/>
+<circle cx="126.0" cy="274.13" r="3.80" fill="#173b57"/>
+<circle cx="69.0" cy="175.4" r="3.80" fill="#173b57"/>
+<circle cx="126.0" cy="76.67" r="3.80" fill="#173b57"/>
+<circle cx="240.0" cy="76.67" r="3.80" fill="#173b57"/>
 <line x1="69.0" y1="289.4" x2="69.0" y2="319.8" stroke="#2f6e5f" stroke-width="1"/>
 <line x1="297.0" y1="289.4" x2="297.0" y2="319.8" stroke="#2f6e5f" stroke-width="1"/>
 <line x1="69.0" y1="312.2" x2="297.0" y2="312.2" stroke="#2f6e5f" stroke-width="1"/>

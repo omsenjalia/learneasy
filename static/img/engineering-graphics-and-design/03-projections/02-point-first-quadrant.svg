@@ -1,9 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 350" width="398" height="350" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 16 445 274" width="445" height="274" role="img">
+<rect x="20" y="16" width="445" height="274" fill="#ffffff"/>
 <rect width="398" height="350" fill="#ffffff"/>
 <line x1="32.4" y1="161.6" x2="365.6" y2="161.6" stroke="#173b57" stroke-width="1.2"/>
 <line x1="236.4" y1="52.8" x2="236.4" y2="277.2" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
-<circle cx="236.4" cy="93.6" rx="4.08" ry="4.08" fill="#173b57"/>
-<circle cx="236.4" cy="229.6" rx="4.08" ry="4.08" fill="#173b57"/>
+<circle cx="236.4" cy="93.6" r="4.08" fill="#173b57"/>
+<circle cx="236.4" cy="229.6" r="4.08" fill="#173b57"/>
 <text x="246.6" y="90.2" font-family="Arial, sans-serif" font-size="12" fill="#173b57" text-anchor="start" font-weight="normal">a′  front view</text>
 <text x="246.6" y="233.0" font-family="Arial, sans-serif" font-size="12" fill="#173b57" text-anchor="start" font-weight="normal">a   top view</text>
 <line x1="185.4" y1="161.6" x2="202.4" y2="161.6" stroke="#2f6e5f" stroke-width="1"/>

@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 228" width="432" height="228" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="34 40 405 164" width="405" height="164" role="img">
+<rect x="34" y="40" width="405" height="164" fill="#ffffff"/>
 <rect width="432" height="228" fill="#ffffff"/>
 <polyline points="46.0,52.8 141.2,52.8 141.2,168.4 46.0,168.4 46.0,52.8" stroke="#173b57" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
 <text x="93.6" y="188.8" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="middle" font-weight="normal">sharp edge</text>

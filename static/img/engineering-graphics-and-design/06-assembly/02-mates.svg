@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 268" width="420" height="268" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="19 16 429 236" width="429" height="236" role="img">
+<rect x="19" y="16" width="429" height="236" fill="#ffffff"/>
 <rect width="420" height="268" fill="#ffffff"/>
-<circle cx="117.6" cy="124.2" rx="66.00" ry="66.00" stroke="#173b57" stroke-width="1.6" fill="#e8f1f5"/>
+<circle cx="117.6" cy="124.2" r="66.00" stroke="#173b57" stroke-width="1.6" fill="#e8f1f5"/>
 <line x1="31.8" y1="124.2" x2="203.4" y2="124.2" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
 <line x1="117.6" y1="38.4" x2="117.6" y2="210.0" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
 <text x="117.6" y="236.4" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="middle" font-weight="normal">coincident faces</text>
-<circle cx="302.4" cy="124.2" rx="66.00" ry="66.00" stroke="#173b57" stroke-width="1.6" fill="#e8f1f5"/>
+<circle cx="302.4" cy="124.2" r="66.00" stroke="#173b57" stroke-width="1.6" fill="#e8f1f5"/>
 <line x1="216.6" y1="124.2" x2="388.2" y2="124.2" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
 <line x1="302.4" y1="38.4" x2="302.4" y2="210.0" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
 <text x="302.4" y="236.4" font-family="Arial, sans-serif" font-size="10" fill="#2f6e5f" text-anchor="middle" font-weight="normal">concentric axes</text>
-<circle cx="302.4" cy="124.2" rx="29.70" ry="29.70" stroke="#173b57" stroke-width="1" fill="none"/>
+<circle cx="302.4" cy="124.2" r="29.70" stroke="#173b57" stroke-width="1" fill="none"/>
 <text x="31.8" y="38.4" font-family="Arial, sans-serif" font-size="10" fill="#c2415b" text-anchor="start" font-weight="normal">A mate removes a degree of freedom; fully mated parts cannot drift apart</text>
 </svg>

@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 307" width="436" height="307" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="59 55 357 210" width="357" height="210" role="img">
+<rect x="59" y="55" width="357" height="210" fill="#ffffff"/>
 <rect width="436" height="307" fill="#ffffff"/>
 <polyline points="71.4,216.6 203.4,216.6 190.2,97.8 84.6,97.8 71.4,216.6" stroke="#173b57" stroke-width="2.1" stroke-linejoin="round" fill="#e8f1f5"/>
-<circle cx="137.4" cy="157.2" rx="26.40" ry="26.40" stroke="#173b57" stroke-width="1" fill="none"/>
+<circle cx="137.4" cy="157.2" r="26.40" stroke="#173b57" stroke-width="1" fill="none"/>
 <line x1="137.4" y1="130.8" x2="137.4" y2="183.6" stroke="#d9773d" stroke-width="1.2" stroke-dasharray="9 3 2 3"/>
 <text x="210.0" y="157.2" font-family="Arial, sans-serif" font-size="11" fill="#c2415b" text-anchor="start" font-weight="normal">Draft angle 3° on side faces</text>
 <line x1="216.6" y1="97.8" x2="328.8" y2="71.4" stroke="#9aa8b6" stroke-width="1" stroke-dasharray="5 4"/>
