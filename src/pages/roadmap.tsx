@@ -29,9 +29,9 @@ export default function Roadmap(): React.JSX.Element {
         </p>
 
         {subjects.map((subject) => {
-          const subjectLive = live.filter((t) => t.subjectCode === subject.code);
+          const subjectLive = live.filter((t) => t.relativePath.startsWith(`${subject.slug}/`));
           return (
-            <section key={subject.code} className={styles.subject} aria-labelledby={subject.slug}>
+            <section key={subject.slug} className={styles.subject} aria-labelledby={subject.slug}>
               <h2 id={subject.slug} className={styles.subjectTitle}>
                 {subject.name} <span className={styles.code}>{subject.code}</span>
               </h2>

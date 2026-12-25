@@ -2,6 +2,11 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Subject card link fix (25 December 2026)
+
+- Mathematics-II and its Tutorials share code 105BS, so the home card opened a tutorial and the roadmap
+  mixed their pages. Both pages now match topics by folder name (subject slug).
+
 ## Matrices restructure (25 December 2026, branch `restructure`)
 
 - Matrices is now 4 topics and 10 subtopic pages, with blue LearnEasy boxes. See `AGENTS.md`.

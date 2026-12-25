@@ -12,8 +12,9 @@ export default function Home(): React.JSX.Element {
   const base = useBaseUrl('/').replace(/\/+$/, '');
   const live = topics.filter((t) => t.live);
 
-  const liveForSubject = (code: string) =>
-    live.filter((t) => !t.isDemo && t.subjectCode === code);
+  // Match by folder: two subjects can share a code (Mathematics-II and its Tutorials).
+  const liveForSubject = (slug: string) =>
+    live.filter((t) => !t.isDemo && t.relativePath.startsWith(`${slug}/`));
 
   const recent = [...live]
     .sort((a, b) => (b.lastChecked || '').localeCompare(a.lastChecked || ''))
@@ -40,7 +41,7 @@ export default function Home(): React.JSX.Element {
           </h2>
           <div className={styles.grid}>
             {subjects.map((subject) => {
-              const liveTopics = liveForSubject(subject.code);
+              const liveTopics = liveForSubject(subject.slug);
               const count = liveTopics.length;
               const first = liveTopics[0];
               const inner = (
@@ -70,11 +71,11 @@ export default function Home(): React.JSX.Element {
               );
 
               return first ? (
-                <Link key={subject.code} to={`${base}${first.permalink}`} className={styles.card}>
+                <Link key={subject.slug} to={`${base}${first.permalink}`} className={styles.card}>
                   {inner}
                 </Link>
               ) : (
-                <div key={subject.code} className={`${styles.card} ${styles.cardDisabled}`}>
+                <div key={subject.slug} className={`${styles.card} ${styles.cardDisabled}`}>
                   {inner}
                 </div>
               );
