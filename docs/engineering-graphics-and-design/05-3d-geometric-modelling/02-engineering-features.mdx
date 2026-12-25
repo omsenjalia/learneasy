@@ -1,0 +1,121 @@
+---
+title: "Features, pattern and mirror"
+subject_code: 102ES
+unit: 5
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "102ES syllabus, Unit 5 (3D Geometric Modeling)"
+  - "N.D. Bhatt, Engineering Drawing, 53rd edition, Charotar — chapter 26, Computer Aided Drafting (3D modelling sections)"
+  - "Autodesk Fusion 360 learning resources linked in the 102ES syllabus"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+First shape the clay, then poke holes and smooth the edges.
+:::
+
+A 3D model lets you rotate a part before it is made. It also feeds later steps such as assembly,
+rendering and manufacture. The model is built from a few simple features; learning those
+features is enough to start.
+
+## How to do it
+
+:::info[LearnEasy:]
+Add small details only after the main solid is right.
+:::
+
+### Add engineering features
+
+- **Hole** removes a cylindrical volume; specify diameter and depth.
+- **Rib** adds a thin wall between faces to make a part stronger.
+- **Round (fillet)** softens an edge with a curved surface.
+- **Chamfer** replaces an edge with a flat slope.
+- **Draft** slopes a face slightly so a casting can leave its mould.
+- **Shell** hollows a solid by keeping chosen faces and removing thickness from the rest.
+
+![A sharp edge compared with a 6 mm chamfer and an 8 mm fillet](/img/engineering-graphics-and-design/05-3d-modelling/04-fillet-chamfer.svg)
+
+*Figure 2 — A chamfer cuts a flat slope; a fillet rolls the corner into a curve. Both replace
+one sharp edge, so add them after the main shape is finished.*
+
+### Edit with pattern and mirror
+
+- **Pattern** repeats a feature in a row, a grid or a circle. Set the number of copies and the
+  spacing.
+- **Mirror** copies a feature across a plane. Use it when the part is symmetric.
+
+:::tip[Shortcut]
+Model the largest simple shape first, then add holes and small details. Changing a base feature
+later updates everything built on it.
+:::
+
+:::note[Extra]
+Screenshot placeholder: a Fusion 360 screenshot showing a closed sketch and the extrude result
+still needs to be supplied by the owner. No menu clicks are described here because they change
+between software versions.
+:::
+
+## Solved examples
+
+### Example 3 — Hollow the bracket with shell
+
+**Step 1.** Start from the bracket in Example 1.
+
+**Step 2.** Choose the outer faces you want to keep: the bottom, the two sides and the upright
+wall.
+
+**Step 3.** Apply shell with a thickness of 3 mm. The software removes material inward from
+the faces that were not kept.
+
+**Step 4.** Check that the wall thickness is uniform and that no face was removed by mistake.
+
+![A hollowed bracket with a stiffening rib inside it](/img/engineering-graphics-and-design/05-3d-modelling/05-shell-rib.svg)
+
+*Figure 5 — Shell removes material from inside the kept outer faces. A rib adds a thin wall
+back where extra strength is needed.*
+
+### See it move
+
+<Model3D alt="An L-shaped bracket: a wide base with an upright arm at the back left." />
+
+### Common mistakes
+
+:::warning[Common mistake]
+Leaving a sketch open. An open profile cannot be extruded into a solid; check that every line
+meets the next one.
+:::
+
+:::warning[Common mistake]
+Applying round or draft before the main shape is finished. Small features are easier to add
+last, after the base solid is correct.
+:::
+
+### Exam alert
+
+:::danger[Exam alert]
+Exams may ask you to name the feature that produces a given shape. Match the shape to the
+command: straight prism → extrude, round part → revolve, pipe → sweep, taper → blend or draft.
+:::
+
+## Try it
+
+<details>
+<summary>Which feature makes a hollow part from a solid by keeping selected outer faces?</summary>
+
+Shell.
+</details>
+
+## Remember
+
+Big shape first, details last.
+
+**Whole chapter:**
+
+- Sketch on a datum plane, then turn it into a feature.
+- Extrude makes prisms; revolve makes round parts; sweep follows a path; blend joins profiles.
+- Holes, ribs, rounds, chamfers, draft and shell modify an existing solid.
+- Pattern repeats; mirror copies across a plane.
+- Build large features first and small details last.

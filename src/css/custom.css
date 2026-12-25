@@ -559,3 +559,15 @@ h6 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Drawings: centred, readable size, white card that also works in dark mode */
+.markdown img[src$='.svg'] {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  max-height: 75vh;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+}

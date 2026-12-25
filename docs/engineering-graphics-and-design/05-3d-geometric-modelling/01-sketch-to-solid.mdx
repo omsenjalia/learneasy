@@ -1,0 +1,120 @@
+---
+title: "Sketch to solid"
+subject_code: 102ES
+unit: 5
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "102ES syllabus, Unit 5 (3D Geometric Modeling)"
+  - "N.D. Bhatt, Engineering Drawing, 53rd edition, Charotar — chapter 26, Computer Aided Drafting (3D modelling sections)"
+  - "Autodesk Fusion 360 learning resources linked in the 102ES syllabus"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Press a cookie cutter through thick dough: a flat shape becomes a solid one.
+:::
+
+A solid model is a stack of features. Each feature starts as a flat sketch on a plane. A command
+turns that sketch into a 3D shape or changes a shape that already exists. Features are added in
+order, so a later feature can use an earlier face as its plane.
+
+:::info[Definition]
+A **sketch** is a flat 2D outline. A **datum plane** is an invisible, flat reference surface on
+which a sketch is drawn. A **feature** is one step that adds material to, or removes material
+from, the model.
+:::
+
+## How to do it
+
+:::info[LearnEasy:]
+Draw a closed flat shape, then pull or spin it.
+:::
+
+### Build the base feature
+
+1. Choose a datum plane, for example the top plane.
+2. Draw a **closed** outline. An open line cannot make a solid.
+3. Add dimensions so the outline keeps its intended size.
+4. Use **extrude** to give the outline a thickness. Extrusion pushes the outline straight
+   along the plane's normal direction.
+
+![A fully constrained 70 by 42 mm rectangle drawn as a closed sketch](/img/engineering-graphics-and-design/05-3d-modelling/01-sketch-constraints.svg)
+
+*Figure 1 — A closed outline with dimensions and geometric constraints is ready to become a
+solid. If a corner is not joined, extrusion will fail.*
+
+### Choose the right modelling command
+
+| Command | What it does | Typical use |
+| --- | --- | --- |
+| Extrude | Pulls a closed profile into a prism. | Blocks, plates, brackets. |
+| Revolve | Turns a profile around an axis. | Shafts, pulleys, cups. |
+| Sweep | Moves a profile along a path. | Pipes, handles, mouldings. |
+| Blend | Joins two different profiles with a smooth transition. | Ducts, tapered housings. |
+
+## Solved examples
+
+### Example 1 — A simple bracket
+
+**Task:** A bracket has a 60 mm × 40 mm base, 10 mm thick, with an upright wall 10 mm thick at
+one edge.
+
+**Step 1.** On a datum plane, sketch a rectangle 60 mm by 40 mm. Close all four corners.
+
+**Step 2.** Extrude the rectangle 10 mm. This is the base plate.
+
+**Step 3.** Select the top face of the base as the plane for the next sketch.
+
+**Step 4.** Sketch a rectangle along one 60 mm edge, 60 mm long and 10 mm wide.
+
+**Step 5.** Extrude that rectangle 35 mm upward. The total height is now 45 mm including the
+base.
+
+**Step 6.** Check the three views: the front view shows an L shape, the top view shows a
+60 × 40 rectangle, and the side view shows the 45 mm height.
+
+![A rectangular 2D profile extruded into a 20 mm deep solid](/img/engineering-graphics-and-design/05-3d-modelling/02-extrude.svg)
+
+*Figure 3 — Extrusion gives every point of the closed profile the same straight movement. The
+resulting solid has flat parallel faces.*
+
+### Example 2 — A cylinder by revolve
+
+**Task:** Make a solid cylinder of radius 20 mm and length 50 mm.
+
+**Step 1.** Sketch a rectangle 20 mm by 50 mm on a plane that contains the intended axis.
+
+**Step 2.** Draw the axis of revolution along one 50 mm edge of the rectangle.
+
+**Step 3.** Revolve the rectangle 360° about that axis. The 20 mm side becomes the radius, so
+the finished cylinder has diameter 40 mm.
+
+**Step 4.** Check that the revolve did not leave a hole at the centre: the rectangle touched
+the axis, so the solid is filled.
+
+![A rectangle revolving about an axis to make a solid cylinder](/img/engineering-graphics-and-design/05-3d-modelling/03-revolve.svg)
+
+*Figure 4 — The distance from the axis becomes the radius. A 20 mm offset produces a 40 mm
+diameter cylinder.*
+
+## Try it
+
+<details>
+<summary>Why must a sketch be closed before extrusion?</summary>
+
+Extrusion turns an area into a solid. An open outline has no enclosed area, so there is nothing
+to give thickness.
+</details>
+
+<details>
+<summary>A pipe bends around a curve. Which modelling command fits best?</summary>
+
+Sweep: a circular profile is moved along the curved path.
+</details>
+
+## Remember
+
+Extrude pulls. Revolve spins. Sweep follows a path.

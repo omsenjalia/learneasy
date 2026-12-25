@@ -1,0 +1,121 @@
+---
+title: "Assembly and joints"
+subject_code: 102ES
+unit: 6
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "102ES syllabus, Unit 6 (Assembly and Animation of Assemblies)"
+  - "N.D. Bhatt, Engineering Drawing, 53rd edition, Charotar — computer-aided drafting section"
+  - "Fusion 360 and SolidWorks learning resources linked in the 102ES syllabus"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Like toy blocks: build each piece, then say how they are stuck or how they turn.
+:::
+
+In a **bottom-up** assembly, you make each part first and then bring the finished parts into one
+file. You then join them with constraints. A constraint removes unwanted movement but leaves the
+movement the mechanism needs.
+
+![An exploded assembly showing a bracket, pin and washer in their assembly order](/img/engineering-graphics-and-design/06-assembly/01-exploded-assembly.svg)
+
+*Figure 1 — An exploded view separates the parts along the assembly axis. It is the fastest way
+to show which part goes where.*
+
+:::info[Definition]
+A **joint** is a constraint between two parts. A revolute joint allows rotation about one axis;
+a slider joint allows movement along one line; a fixed joint allows no relative movement.
+:::
+
+## How to do it
+
+:::info[LearnEasy:]
+Fix one part first, then add the others one by one.
+:::
+
+### Prepare the parts
+
+1. Finish each part as its own model and save it.
+2. Check the scale: all parts must use the same unit.
+3. Name parts clearly, for example "base plate", "pin", "wheel".
+
+### Build the assembly bottom-up
+
+1. Insert the first part. It stays fixed and becomes the ground.
+2. Insert the next part and select the faces or edges that should meet.
+3. Apply the joint that matches the real movement.
+4. Repeat until every part is placed.
+5. Check for collisions: parts must not pass through each other.
+
+![Two examples of mates: coincident faces and concentric axes](/img/engineering-graphics-and-design/06-assembly/02-mates.svg)
+
+*Figure 2 — A mate lines up geometry. Coincident faces touch; concentric axes share one centre
+line. Each mate removes one unwanted movement.*
+
+### Choose the right joint
+
+| Joint | What it allows | Example |
+| --- | --- | --- |
+| Fixed | Nothing moves relative to the other part. | A plate welded to a base. |
+| Revolute | Rotation about one axis. | A wheel on an axle. |
+| Slider | Movement along one straight line. | A drawer in a guide. |
+| Cylindrical | Rotation and sliding along one axis. | A shaft in a sleeve. |
+
+## Solved examples
+
+### Example 1 — Assemble a bracket and a pin
+
+**Task:** Join a bracket with a 10 mm hole to a pin of diameter 10 mm.
+
+**Step 1.** Insert the bracket first and leave it fixed.
+
+**Step 2.** Insert the pin. Select the cylindrical face of the pin and the cylindrical face of
+the bracket hole.
+
+**Step 3.** Apply a revolute joint using the hole's centre axis. The pin can now turn but cannot
+move sideways.
+
+**Step 4.** Drag the pin in the model. It should rotate in place and stay inside the hole.
+
+**Step 5.** Check that the pin's length is enough to pass through the bracket. If not, the
+model is wrong, not the joint.
+
+### Example 2 — Assemble a wheel on an axle
+
+**Step 1.** Fix the axle as the ground part.
+
+**Step 2.** Insert the wheel and match the wheel's bore to the axle's cylindrical surface.
+
+**Step 3.** Apply a revolute joint about the shared axis.
+
+**Step 4.** Apply a fixed joint between the axle and the frame so the axle cannot rotate with
+the wheel.
+
+**Step 5.** Test the motion: only the wheel turns. If the frame moves too, the ground part was
+chosen incorrectly.
+
+### See it move
+
+<Model3D alt="An L-shaped part used as a simple assembly component." />
+
+## Try it
+
+<details>
+<summary>Which joint should a wheel on a fixed axle use?</summary>
+
+A revolute joint about the shared axis. The wheel turns; the axle stays fixed.
+</details>
+
+<details>
+<summary>What does bottom-up assembly mean?</summary>
+
+Each part is modelled separately first, then inserted into the assembly file and joined.
+</details>
+
+## Remember
+
+Revolute turns, slider slides, fixed stays.

@@ -1,0 +1,106 @@
+---
+title: "Simple animation"
+subject_code: 102ES
+unit: 6
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "102ES syllabus, Unit 6 (Assembly and Animation of Assemblies)"
+  - "N.D. Bhatt, Engineering Drawing, 53rd edition, Charotar — computer-aided drafting section"
+  - "Fusion 360 and SolidWorks learning resources linked in the 102ES syllabus"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A flip book: show the start and the end, and the pictures in between move.
+:::
+
+A single part rarely works alone. A bracket, a pin and a wheel become a mechanism only after
+they are placed together with the right freedom of movement. An animation shows that movement
+without building the physical model.
+
+## How to do it
+
+:::info[LearnEasy:]
+Set a start position and an end position for one action.
+:::
+
+### Make a short animation
+
+1. Decide the one action to show: a wheel turning, a drawer opening, or parts separating in an
+   exploded view.
+2. Set the start position and the end position of the moving part.
+3. Set a short duration, long enough for the eye to follow.
+4. Preview the motion and check that stationary parts stay still.
+5. Render the result if a presentation image or video is required.
+
+![Four animation keyframes showing a part separating over three seconds](/img/engineering-graphics-and-design/06-assembly/03-animation-keyframes.svg)
+
+*Figure 3 — Keyframes record where the moving part is at chosen times. The computer fills in the
+movement between them.*
+
+:::tip[Shortcut]
+An exploded view is the simplest animation. Move each part along one axis away from the
+assembly, hold for a moment, then return. It explains the part order clearly.
+:::
+
+:::note[Extra]
+Screenshot placeholder: a Fusion 360 screenshot of joints between two parts is still needed.
+Exact menu clicks are not written here because they change between software versions.
+:::
+
+## Solved examples
+
+### Example 3 — Animate an exploded view
+
+**Step 1.** Start with the assembled bracket and pin.
+
+**Step 2.** Set the start key position with every part in place.
+
+**Step 3.** Move the pin along the hole axis by 40 mm and set the end key position.
+
+**Step 4.** Move the bracket 20 mm in the opposite direction and set its end position.
+
+**Step 5.** Play the animation once. The parts separate in a straight line and return. Add a
+short pause between the two movements so the order is clear.
+
+### Common mistakes
+
+:::warning[Common mistake]
+Giving a part two joints that both fix the same movement. The software may report an
+over-constrained assembly. Use one joint for each real freedom.
+:::
+
+:::warning[Common mistake]
+Animating every part at once. Show one action at a time so the reader can follow it.
+:::
+
+### Exam alert
+
+:::danger[Exam alert]
+Exams may ask for the difference between bottom-up and top-down assembly, or name the joint for
+a given movement. Learn the four joint types in the table and one reason for using bottom-up
+modelling.
+:::
+
+## Try it
+
+<details>
+<summary>Why is an exploded view a good first animation?</summary>
+
+It uses simple straight movement and shows the order and position of parts clearly.
+</details>
+
+## Remember
+
+Show one action at a time.
+
+**Whole chapter:**
+
+- Bottom-up: make parts first, then join them.
+- The first inserted part is the ground.
+- Revolute allows rotation; slider allows straight movement; fixed allows none.
+- Check for collisions after every joint.
+- Keep animations short and show one action.

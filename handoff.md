@@ -1,5 +1,12 @@
 # LearnEasy — Handoff Notes
 
+## EGD in Maths-II format (25 December 2026, pushed to main at the owner's request)
+
+- Six EGD chapters split into 16 subtopic pages (English). Lesson text moved by script, not rewritten.
+- Figure bug fixed (circles and points were invisible; edges cropped); four figures redrawn.
+- Still needed: videos, hi/gu drafts for the new pages, photos. Old hi/gu chapter files are unused but kept.
+- Basic Electronics is waiting for sir's notes.
+
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
 ## Web Technology Unit 1 written (25 December 2026)

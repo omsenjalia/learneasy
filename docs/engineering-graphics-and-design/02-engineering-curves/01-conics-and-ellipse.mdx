@@ -1,0 +1,110 @@
+---
+title: "Conics and the ellipse"
+subject_code: 102ES
+unit: 2
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "102ES syllabus, Unit 2 (Engineering Curves)"
+  - "N.D. Bhatt, Engineering Drawing, 53rd edition, Charotar — chapter 6, Curves Used in Engineering Practice"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Tie a dog with a rule and watch the path it can walk. A curve is a path that follows a rule.
+:::
+
+Most engineering curves are made by a point that obeys one rule while something moves. In a
+cycloid the circle rolls. In an involute the thread unwinds. In a spiral the point moves away
+from a centre while a line turns. Once you know the rule, the construction is just marking
+enough positions of the moving point.
+
+![A parabola plotted from a focus and a directrix](/img/engineering-graphics-and-design/02-engineering-curves/02-parabola-focus.svg)
+
+*Figure 1 — Every red point is the same distance from the focus $F$ as from the directrix line.
+Plot enough of those points and the parabola appears.*
+
+![A hyperbola with two foci and two straight asymptotes](/img/engineering-graphics-and-design/02-engineering-curves/03-hyperbola.svg)
+
+*Figure 2 — A hyperbola keeps the **difference** of its distances from the two foci constant.
+The dashed lines are asymptotes the curve approaches but never touches.*
+
+:::info[Definition]
+A **conic** is a curve made by cutting a cone with a plane. An ellipse, parabola and hyperbola
+are conics. A **cycloid** is the path of a point on a circle rolling along a straight line. An
+**involute** is the path of the end of a tight thread unwound from a circle. A **spiral** is the
+path of a point moving steadily along a line that turns about one end.
+:::
+
+## How to do it
+
+:::info[LearnEasy:]
+Mark dots using the rule, then join them smoothly by hand.
+:::
+
+### Choose the right curve
+
+| Curve | Rule | Where it is used |
+| --- | --- | --- |
+| Ellipse | Sum of distances from two fixed points is constant. | Arches, orbits, tank ends. |
+| Parabola | Distance from a fixed point equals distance from a fixed line. | Reflectors, bridges, projectile paths. |
+| Hyperbola | Difference of distances from two fixed points is constant. | Cooling towers, gear profiles. |
+| Cycloid | Point on a rolling circle; one arch is $2\pi r$ wide. | Gear tooth profiles, dial gauges. |
+| Involute | End of an unwinding thread. | Gear tooth profiles. |
+| Archimedean spiral | Radius grows equally for equal turns of the line. | Cams, helical gear profiles. |
+
+### Follow the same pattern for every construction
+
+1. Draw the fixed parts: the base line, circle, axes or pole.
+2. Divide the movement into equal parts (12 is common).
+3. At each part, locate one point of the curve using the rule.
+4. Join the points with a smooth freehand curve. Do not use straight segments.
+5. Draw the tangent and normal where the question asks for them.
+
+:::tip[Shortcut]
+Number every division on both the circle and the straight line. Matching numbers give matching
+positions of the moving point. This removes most mistakes.
+:::
+
+## Solved examples
+
+### Example 1 — Ellipse by the concentric-circle method
+
+**Task:** Draw an ellipse with major axis 100 mm and minor axis 60 mm.
+
+**Step 1.** Draw the major axis $AB=100$ mm and the minor axis $CD=60$ mm crossing at centre
+$O$.
+
+**Step 2.** Draw two circles with centre $O$: radius 50 mm (half the major axis) and radius
+30 mm (half the minor axis).
+
+**Step 3.** Divide the outer circle into 12 equal parts and join every division point to $O$
+with a light line. These are radii.
+
+**Step 4.** Where each radius cuts the inner circle, draw a line parallel to the major axis.
+Where it cuts the outer circle, draw a line parallel to the minor axis.
+
+**Step 5.** Mark the crossing of each pair of parallels. These points lie on the ellipse.
+
+**Step 6.** Join the points smoothly, starting and ending at $A$ and $B$.
+
+**Check:** the curve must pass through $C$ and $D$ and stay inside the outer circle.
+
+![Concentric circle construction of an ellipse with a 100 mm major axis and 60 mm minor axis](/img/engineering-graphics-and-design/02-engineering-curves/01-ellipse-concentric.svg)
+
+*Figure 3 — Each dashed pair of lines meets at one red point on the ellipse. A horizontal line
+from the inner circle and a vertical line from the outer circle always meet on the curve.*
+
+### See it move
+
+<CurveAnim kind="ellipse" />
+
+<CurveAnim kind="parabola" />
+
+<CurveAnim kind="hyperbola" />
+
+## Remember
+
+Join points with a smooth curve, never a ruler.
