@@ -1,0 +1,52 @@
+---
+title: "Voltage and current sources: series and parallel"
+sidebar_position: 3
+subject_code: 113ES
+unit: 2
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "Class notes from sir, Basic Electronics, Unit 2"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Batteries in a line add their push. Pumps side by side add their flow.
+:::
+
+Sir's table (I/P is input side with R, O/P is output side):
+
+| Source | I/P (with R) | O/P |
+| --- | --- | --- |
+| Voltage (V) | Series | Parallel |
+| Current (I) | Parallel | Series |
+
+A voltage source has its resistance in **series**. A current source has its resistance $R_s$ in **parallel**. Voltage is measured across (parallel) and current in the path (series).
+
+<Circuit src="/img/basic-electronics/notes/internal.svg" alt="Voltage source with series resistor, and current source with parallel resistor Rs" />
+
+## How to do it
+
+:::info[LearnEasy:]
+Same direction: add. Opposite direction: subtract.
+:::
+
+**Voltage sources** of 5 V and 2 V in series give $5+2=7$ V if they push the same way, and $5-2=3$ V if they oppose.
+
+**Current sources** in parallel, 5 A up and 2 A down, give
+
+$$5-2=3\text{ A upward}$$
+
+## Try it
+
+<details>
+<summary>4 A up and 1 A up are in parallel. What is the total?</summary>
+
+5 A upward.
+</details>
+
+## Remember
+
+Voltage sources add in series. Current sources add in parallel.

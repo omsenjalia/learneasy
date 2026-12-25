@@ -1,0 +1,51 @@
+---
+title: "Terminal voltage and the voltage divider rule"
+sidebar_position: 2
+subject_code: 113ES
+unit: 2
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "Class notes from sir, Basic Electronics, Unit 2"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+The pump loses a little push inside itself, so less push comes out.
+:::
+
+A real voltage source $V_s$ has its own impedance $Z_s$ in series. The voltage across the load, between points A and B, is the **terminal voltage** $V_T$.
+
+<Circuit src="/img/basic-electronics/notes/source.svg" alt="Source Vs with series impedance Zs connected through terminals A and B to a variable load ZL" />
+
+## How to do it
+
+:::info[LearnEasy:]
+Two parts in a line share the voltage. The bigger part gets the bigger share.
+:::
+
+The current is $I=\dfrac{V_s}{Z_s+Z_L}$, so
+
+$$
+V_T=I\times Z_L=\frac{V_s}{Z_s+Z_L}\times Z_L=\frac{V_s}{1+\dfrac{Z_s}{Z_L}}
+$$
+
+With the **V.D.R.** (voltage divider rule) you can write it in one line:
+
+$$
+V_T=\frac{Z_L}{Z_s+Z_L}\times V_s
+$$
+
+## Try it
+
+<details>
+<summary>$V_s=10$ V, $Z_s=1$ kΩ, $Z_L=4$ kΩ. Find $V_T$.</summary>
+
+$V_T=\dfrac{4}{5}\times10=8$ V.
+</details>
+
+## Remember
+
+A small $Z_s$ compared with $Z_L$ means $V_T$ is close to $V_s$.

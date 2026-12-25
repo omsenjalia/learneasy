@@ -1,0 +1,59 @@
+---
+title: "Solved example 2.3: current divider"
+sidebar_position: 5
+subject_code: 113ES
+unit: 2
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "Class notes from sir, Basic Electronics, Unit 2"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Water splits between two pipes. More goes down the easier pipe.
+:::
+
+A 1.5 A current source has a 2 kΩ resistance beside it. To the right of A and B, the load is 10 kΩ and 40 kΩ in parallel.
+
+<Circuit src="/img/basic-electronics/notes/ex23.svg" alt="1.5 A current source in parallel with 2 k, then terminals A and B, then 10 k and 40 k in parallel" />
+
+## How to do it
+
+:::info[LearnEasy:]
+Join the load resistors into one first, then split the current.
+:::
+
+$I_{in}=I_1+I_2$, where $I_1$ goes through 2 kΩ and $I_2$ goes to the load.
+
+**Step 1.** Find the load.
+
+$$Z_L=\frac{Z_1Z_2}{Z_1+Z_2}=\frac{10\times40}{10+40}=8\text{ k}\Omega$$
+
+The notes stop here. The next steps complete it.
+
+**Step 2.** Current to the load.
+
+$$I_2=1.5\times\frac{2}{2+8}=0.3\text{ A}$$
+
+**Step 3.** Current in 2 kΩ.
+
+$$I_1=1.5-0.3=1.2\text{ A}$$
+
+**Step 4.** Voltage across A and B.
+
+$$V_{AB}=0.3\times8000=2400\text{ V}$$
+
+## Try it
+
+<details>
+<summary>How does $I_2$ split between 10 kΩ and 40 kΩ?</summary>
+
+$2400/10000=0.24$ A and $2400/40000=0.06$ A.
+</details>
+
+## Remember
+
+Current divider: the share for one branch uses the **other** resistance on top.
