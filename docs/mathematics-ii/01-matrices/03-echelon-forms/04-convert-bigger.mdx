@@ -1,0 +1,134 @@
+---
+title: "Convert a bigger matrix"
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "105BS syllabus, Unit 1 (Matrices)"
+  - "Lecture 1 notes (ref/maths/matrix/note-day1.txt)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A bigger room, the same tidying. It takes longer, but there is no new trick.
+:::
+
+Bigger matrices use the same steps. There is just more arithmetic, so go slowly. On a phone, swipe a wide matrix sideways to see all of it.
+
+## How to do it
+
+:::info[LearnEasy:]
+Do one small sum at a time and write it down, so a slip is easy to find.
+:::
+
+Do one column at a time, exactly as for a 3×3. If a row becomes all zeros, send it to the bottom.
+
+## Solved examples
+
+### Example 12 — Convert a 4×6 matrix to REF
+
+Reduce $A=\begin{bmatrix}1&4&5&2&5&9\\0&2&6&4&3&9\\1&6&2&2&4&5\\5&3&7&2&2&2\end{bmatrix}$ to row
+echelon form.
+
+**Step 1.** Row 1 already has a leading 1. Clear column 1 below it with $R_3\rightarrow R_3-R_1$
+and $R_4\rightarrow R_4-5R_1$:
+
+$$R_3-R_1=[1,6,2,2,4,5]-[1,4,5,2,5,9]=[0,2,-3,0,-1,-4]$$
+
+$$R_4-5R_1=[5,3,7,2,2,2]-[5,20,25,10,25,45]=[0,-17,-18,-8,-23,-43]$$
+
+$$\begin{bmatrix}1&4&5&2&5&9\\0&2&6&4&3&9\\0&2&-3&0&-1&-4\\0&-17&-18&-8&-23&-43\end{bmatrix}$$
+
+**Step 2.** Make the leading entry of row 2 equal to 1 with $\tfrac{1}{2}R_2$, then clear column 2
+below it with $R_3\rightarrow R_3-2R_2$ and $R_4\rightarrow R_4+17R_2$:
+
+$$\tfrac{1}{2}R_2=[0,1,3,2,\tfrac{3}{2},\tfrac{9}{2}]$$
+
+$$R_3-2R_2=[0,2,-3,0,-1,-4]-[0,2,6,4,3,9]=[0,0,-9,-4,-4,-13]$$
+
+$$R_4+17R_2=[0,-17,-18,-8,-23,-43]+[0,17,51,34,\tfrac{51}{2},\tfrac{153}{2}]
+=[0,0,33,26,\tfrac{5}{2},\tfrac{67}{2}]
+$$
+
+$$\begin{bmatrix}1&4&5&2&5&9\\0&1&3&2&3/2&9/2\\0&0&-9&-4&-4&-13\\0&0&33&26&5/2&67/2\end{bmatrix}$$
+
+**Step 3.** Make the leading entry of row 3 equal to 1 with $-\tfrac{1}{9}R_3$, then clear column 3
+below it with $R_4\rightarrow R_4-33R_3$:
+
+$$-\tfrac{1}{9}R_3=[0,0,1,\tfrac{4}{9},\tfrac{4}{9},\tfrac{13}{9}]$$
+
+$$R_4-33R_3=[0,0,33,26,\tfrac{5}{2},\tfrac{67}{2}]-[0,0,33,\tfrac{44}{3},\tfrac{44}{3},\tfrac{143}{3}]
+=[0,0,0,\tfrac{34}{3},-\tfrac{73}{6},-\tfrac{85}{6}]
+$$
+
+$$\begin{bmatrix}1&4&5&2&5&9\\0&1&3&2&3/2&9/2\\0&0&1&4/9&4/9&13/9\\0&0&0&34/3&-73/6&-85/6\end{bmatrix}$$
+
+**Step 4.** Make the leading entry of row 4 equal to 1 with $\tfrac{3}{34}R_4$:
+
+$$\tfrac{3}{34}\times\tfrac{34}{3}=1,\qquad
+\tfrac{3}{34}\times\left(-\tfrac{73}{6}\right)=-\tfrac{73}{68},\qquad
+\tfrac{3}{34}\times\left(-\tfrac{85}{6}\right)=-\tfrac{85}{68}
+$$
+
+$$
+\operatorname{ref}(A)=\begin{bmatrix}1&4&5&2&5&9\\0&1&3&2&3/2&9/2\\0&0&1&4/9&4/9&13/9\\0&0&0&1&-73/68&-85/68\end{bmatrix}
+$$
+
+**Answer:** The matrix is in REF: the leading 1s sit in columns 1, 2, 3 and 4, each to the right
+of the one above, and there are no zero rows. (Printed as ex. 2 in the lecture notes, which
+stops at REF.)
+
+### Example 13 — Convert a 4×7 matrix to RREF
+
+The homework in the lecture notes asks for the RREF of
+$A=\begin{bmatrix}1&3&-2&0&2&0&0\\2&6&-5&-2&4&-3&-1\\0&0&5&10&0&15&5\\2&6&0&8&4&18&6\end{bmatrix}$.
+
+**Step 1.** Row 1 has a leading 1. Clear column 1 below it with $R_2\rightarrow R_2-2R_1$ and
+$R_4\rightarrow R_4-2R_1$. Row 3 already starts with 0:
+
+$$R_2-2R_1=[2,6,-5,-2,4,-3,-1]-[2,6,-4,0,4,0,0]=[0,0,-1,-2,0,-3,-1]$$
+
+$$R_4-2R_1=[2,6,0,8,4,18,6]-[2,6,-4,0,4,0,0]=[0,0,4,8,0,18,6]$$
+
+$$\begin{bmatrix}1&3&-2&0&2&0&0\\0&0&-1&-2&0&-3&-1\\0&0&5&10&0&15&5\\0&0&4&8&0&18&6\end{bmatrix}$$
+
+**Step 2.** Make the leading entry of row 2 equal to 1 with $-R_2$, then clear column 3 in the
+other rows with $R_1\rightarrow R_1+2R_2$, $R_3\rightarrow R_3-5R_2$ and $R_4\rightarrow R_4-4R_2$:
+
+$$-R_2=[0,0,1,2,0,3,1]$$
+
+$$R_1+2R_2=[1,3,-2,0,2,0,0]+[0,0,2,4,0,6,2]=[1,3,0,4,2,6,2]$$
+
+$$R_3-5R_2=[0,0,5,10,0,15,5]-[0,0,5,10,0,15,5]=[0,0,0,0,0,0,0]$$
+
+$$R_4-4R_2=[0,0,4,8,0,18,6]-[0,0,4,8,0,12,4]=[0,0,0,0,0,6,2]$$
+
+$$\begin{bmatrix}1&3&0&4&2&6&2\\0&0&1&2&0&3&1\\0&0&0&0&0&0&0\\0&0&0&0&0&6&2\end{bmatrix}$$
+
+**Step 3.** Put the zero row at the bottom. Swap rows 3 and 4 ($R_3\leftrightarrow R_4$):
+
+$$\begin{bmatrix}1&3&0&4&2&6&2\\0&0&1&2&0&3&1\\0&0&0&0&0&6&2\\0&0&0&0&0&0&0\end{bmatrix}$$
+
+**Step 4.** Make the leading entry of row 3 equal to 1 with $\tfrac{1}{6}R_3$, then clear column 6
+above it with $R_1\rightarrow R_1-6R_3$ and $R_2\rightarrow R_2-3R_3$:
+
+$$\tfrac{1}{6}R_3=[0,0,0,0,0,1,\tfrac{1}{3}]$$
+
+$$R_1-6R_3=[1,3,0,4,2,6,2]-[0,0,0,0,0,6,2]=[1,3,0,4,2,0,0]$$
+
+$$R_2-3R_3=[0,0,1,2,0,3,1]-[0,0,0,0,0,3,1]=[0,0,1,2,0,0,0]$$
+
+$$
+\operatorname{rref}(A)=\begin{bmatrix}1&3&0&4&2&0&0\\0&0&1&2&0&0&0\\0&0&0&0&0&1&1/3\\0&0&0&0&0&0&0\end{bmatrix}
+$$
+
+**Answer:** The matrix is in RREF. The leading 1s sit in columns 1, 3 and 6; each of those
+columns is a unit column; the zero row is at the bottom. The working follows the printed homework
+solution in the lecture notes.
+
+## Remember
+
+Same steps as before. Write every row calculation.

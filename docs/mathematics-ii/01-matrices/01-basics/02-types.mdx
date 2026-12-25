@@ -1,0 +1,109 @@
+---
+title: "Types of matrices"
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "105BS syllabus, Unit 1 (Matrices)"
+  - "Lecture 1 notes (ref/maths/matrix/note-day1.txt)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Like sorting toys: we give each kind of box its own name, by its shape and by where the empty (zero) spots are.
+:::
+
+Matrices get names from their shape and from where the zeros are. The **main diagonal** is the line from top left to bottom right.
+
+## How to do it
+
+:::info[LearnEasy:]
+Ask two questions. Is the box as wide as it is tall? Where are the zeros?
+:::
+
+**Row matrix.** Only one row.
+
+$$
+\begin{bmatrix}1&2&3\end{bmatrix}
+$$
+
+**Column matrix.** Only one column.
+
+$$
+\begin{bmatrix}1\\2\\3\end{bmatrix}
+$$
+
+**Square matrix.** Same number of rows and columns.
+
+$$
+\begin{bmatrix}1&2\\3&4\end{bmatrix}
+$$
+
+**Diagonal matrix.** Square, and everything off the main diagonal is 0.
+
+$$
+\begin{bmatrix}1&0\\0&2\end{bmatrix}
+$$
+
+**Scalar matrix.** Diagonal, with the same number all along the diagonal.
+
+$$
+\begin{bmatrix}2&0\\0&2\end{bmatrix}
+$$
+
+**Identity matrix.** Diagonal, with only 1s on the diagonal.
+
+$$
+\begin{bmatrix}1&0\\0&1\end{bmatrix}
+$$
+
+**Upper triangular.** Square, with zeros below the diagonal.
+
+$$
+\begin{bmatrix}1&2\\0&3\end{bmatrix}
+$$
+
+**Lower triangular.** Square, with zeros above the diagonal.
+
+$$
+\begin{bmatrix}1&0\\2&3\end{bmatrix}
+$$
+
+Two more names use the **transpose** $A^{T}$, which means turning rows into columns:
+
+- **Symmetric:** $A^{T}=A$. It looks mirrored across the diagonal.
+- **Skew-symmetric:** $A^{T}=-A$. The mirrored numbers have opposite signs, and the diagonal is all 0.
+
+## Solved examples
+
+### Example 1 — Name the matrix and check symmetry
+
+Consider $A=\begin{bmatrix}0&4&-1\\4&2&5\\-1&5&3\end{bmatrix}$.
+
+**Step 1.** There are 3 rows and 3 columns, so $A$ is $3\times3$ and square.
+
+**Step 2.** Compare entries across the main diagonal:
+
+- $a_{12}=4$ and $a_{21}=4$, equal.
+- $a_{13}=-1$ and $a_{31}=-1$, equal.
+- $a_{23}=5$ and $a_{32}=5$, equal.
+
+**Step 3.** Every matching pair is equal, so $A^{T}=A$.
+
+**Answer:** $A$ is a symmetric $3\times3$ matrix.
+
+## Try it
+
+<details>
+<summary>Is $\begin{bmatrix}0&3\\-3&0\end{bmatrix}$ symmetric or skew-symmetric?</summary>
+
+Skew-symmetric. The mirrored numbers have opposite signs and the diagonal is 0.
+</details>
+
+
+## Remember
+
+Look at the shape first, then look for zeros and mirrored numbers.

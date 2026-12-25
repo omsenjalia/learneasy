@@ -1,0 +1,87 @@
+---
+title: "The three row moves"
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "105BS syllabus, Unit 1 (Matrices)"
+  - "Lecture 1 notes (ref/maths/matrix/note-day1.txt)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+A balanced weighing scale stays balanced if you do the same thing to both sides. Row moves are the safe moves that keep the answer the same.
+:::
+
+Think of each row as one equation. There are three moves that change how the rows look but not the answer.
+
+## How to do it
+
+:::info[LearnEasy:]
+You may change the order of rows, make a whole row bigger or smaller, or mix some of one row into another. Never multiply by 0: that wipes the row out.
+:::
+
+1. **Swap** two rows: $R_1 \leftrightarrow R_2$
+2. **Multiply** a row by any number except 0: $3R_1$
+3. **Add** a multiple of one row to another: $R_2 \rightarrow R_2 - 3R_1$
+
+In move 3, only $R_2$ changes. $R_1$ stays as it was.
+
+## Solved examples
+
+### Example 2 — Apply each row operation
+
+Start with $A=\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}$. Each operation below starts again
+from this same matrix.
+
+**Step 1. Swap rows 2 and 3 ($R_{23}$).**
+
+$$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}2&4&5\\0&5&3\\-3&4&2\end{bmatrix}
+$$
+
+**Step 2. Multiply row 3 by 2 ($2R_3$).**
+
+$$2\times[0,\;5,\;3]=[0,\;10,\;6]$$
+
+$$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}2&4&5\\-3&4&2\\0&10&6\end{bmatrix}
+$$
+
+**Step 3. Apply $R_1\rightarrow R_1+\tfrac{2}{3}R_2$.**
+
+$$\tfrac{2}{3}R_2=\left[\tfrac{2}{3}(-3),\;\tfrac{2}{3}(4),\;\tfrac{2}{3}(2)\right]
+=\left[-2,\;\tfrac{8}{3},\;\tfrac{4}{3}\right]
+$$
+
+$$R_1+\tfrac{2}{3}R_2=
+\left[2-2,\;4+\tfrac{8}{3},\;5+\tfrac{4}{3}\right]
+=\left[0,\;\tfrac{20}{3},\;\tfrac{19}{3}\right]
+$$
+
+$$\begin{bmatrix}2&4&5\\-3&4&2\\0&5&3\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}0&\tfrac{20}{3}&\tfrac{19}{3}\\-3&4&2\\0&5&3\end{bmatrix}
+$$
+
+## Try it
+
+<details>
+<summary>Apply $R_2\rightarrow R_2-3R_1$ to $\begin{bmatrix}1&2\\3&5\end{bmatrix}$.</summary>
+
+$3R_1=[3,6]$, so row 2 becomes $[0,-1]$:
+
+$$
+\begin{bmatrix}1&2\\0&-1\end{bmatrix}
+$$
+</details>
+
+
+## Remember
+
+Swap, multiply, add. Write the move you used next to every step, or you lose marks.

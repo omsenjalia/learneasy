@@ -1,0 +1,81 @@
+---
+title: "Gauss elimination and Gauss-Jordan"
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "105BS syllabus, Unit 1 (Matrices)"
+  - "Lecture 1 notes (ref/maths/matrix/note-day1.txt)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+It is a puzzle where you find one secret number first, then use it to find the next one.
+:::
+
+Tidy the augmented matrix with row moves, then read off the values of the letters.
+
+## How to do it
+
+:::info[LearnEasy:]
+The bottom row tells you the last letter. Put it into the row above to get the next letter, and keep climbing.
+:::
+
+**Gauss elimination:** reach REF, turn the rows back into equations, and solve from the bottom up (back substitution).
+
+**Gauss-Jordan:** go on to RREF and read the answers straight from the last column.
+
+If a row says $0 = $ some non-zero number, there is **no solution**. The system is called **inconsistent**. Otherwise it is **consistent**.
+
+## Solved examples
+
+### Example 14 — Solve a linear system by Gauss elimination
+
+Solve the system and decide whether it is consistent:
+
+$$\begin{aligned}x+y+2z&=9\\2x+4y-3z&=1\\3x+6y-5z&=0\end{aligned}$$
+
+**Step 1.** Write the system as $AX=B$ and form the augmented matrix $[A:B]$, with the constants
+as an extra column:
+
+$$[A:B]=\begin{bmatrix}1&1&2&9\\2&4&-3&1\\3&6&-5&0\end{bmatrix}$$
+
+**Step 2.** Clear column 1 below the leading 1 with $R_2\rightarrow R_2-2R_1$ and
+$R_3\rightarrow R_3-3R_1$:
+
+$$R_2-2R_1=[2,4,-3,1]-[2,2,4,18]=[0,2,-7,-17]$$
+
+$$R_3-3R_1=[3,6,-5,0]-[3,3,6,27]=[0,3,-11,-27]$$
+
+$$\begin{bmatrix}1&1&2&9\\0&2&-7&-17\\0&3&-11&-27\end{bmatrix}$$
+
+**Step 3.** Make the leading entry of row 2 equal to 1 with $\tfrac{1}{2}R_2$, then clear column 2
+below it with $R_3\rightarrow R_3-3R_2$:
+
+$$\tfrac{1}{2}R_2=[0,1,-\tfrac{7}{2},-\tfrac{17}{2}]$$
+
+$$R_3-3R_2=[0,3,-11,-27]-[0,3,-\tfrac{21}{2},-\tfrac{51}{2}]=[0,0,-\tfrac{1}{2},-\tfrac{3}{2}]$$
+
+$$\begin{bmatrix}1&1&2&9\\0&1&-7/2&-17/2\\0&0&-1/2&-3/2\end{bmatrix}$$
+
+**Step 4.** Make the leading entry of row 3 equal to 1 with $-2R_3$:
+
+$$\begin{bmatrix}1&1&2&9\\0&1&-7/2&-17/2\\0&0&1&3\end{bmatrix}$$
+
+This is REF. No row reads $[0\;0\;0\mid c]$ with $c\ne 0$, so the system is **consistent**.
+
+**Step 5.** Rewrite the last two rows as equations and substitute backwards:
+
+$$z=3,\qquad y-\tfrac{7}{2}z=-\tfrac{17}{2}\ \Rightarrow\ y=\tfrac{21}{2}-\tfrac{17}{2}=2$$
+
+$$x+y+2z=9\ \Rightarrow\ x=9-2-6=1$$
+
+**Answer:** The system is consistent with the unique solution $x=1$, $y=2$, $z=3$. Check:
+$1+2+2\cdot3=9$, $2\cdot1+4\cdot2-3\cdot3=1$ and $3\cdot1+6\cdot2-5\cdot3=0$.
+
+## Remember
+
+Check for consistency before you solve.

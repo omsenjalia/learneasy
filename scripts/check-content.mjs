@@ -79,6 +79,8 @@ const REQUIRED_SECTIONS = {
   ],
 };
 
+const SUBTOPIC_SECTIONS = ['In plain words', 'How to do it', 'Remember'];
+
 const errors = [];
 const warnings = [];
 let checkedFiles = 0;
@@ -205,7 +207,7 @@ function checkMathsExamples(body, data, file) {
     ? `Example ${item.number}`
     : `Q${item.number}${item.part ? `(${item.part})` : ''}`;
 
-  if (starts.length < 3) {
+  if (data.layout !== 'subtopic' && starts.length < 3) {
     errors.push(
       `${rel(file)}: 105BS topic needs at least 3 numbered "### Example N — ..." or "### Q1(a) — ..." headings (found ${starts.length})`,
     );
@@ -213,7 +215,12 @@ function checkMathsExamples(body, data, file) {
 
   const examples = starts.filter((item) => item.kind === 'example');
   examples.forEach((item, position) => {
-    const expected = position + 1;
+    // Subtopic pages continue the chapter's numbering instead of restarting at 1.
+    const first = data.layout === 'subtopic' ? examples[0].number : 1;
+    // Subtopic pages only need increasing numbers: the chapter is split by idea.
+    const expected = data.layout === 'subtopic'
+      ? Math.max(item.number, position ? examples[position - 1].number + 1 : first)
+      : first + position;
     if (item.number !== expected) {
       errors.push(
         `${rel(file)}: example numbers must start at 1 and run consecutively; found Example ${item.number} where Example ${expected} was expected`,
@@ -314,11 +321,18 @@ function checkTopic(file, locale, isTranslation) {
   for (const match of body.matchAll(/^##\s+(.+?)\s*$/gm)) {
     headings.add(normalise(match[1].replace(/\s*\{#[^}]+\}\s*$/, '')));
   }
-  const expected = REQUIRED_SECTIONS[locale] || REQUIRED_SECTIONS.en;
+  const expected =
+    data.layout === 'subtopic' && locale === 'en'
+      ? SUBTOPIC_SECTIONS
+      : REQUIRED_SECTIONS[locale] || REQUIRED_SECTIONS.en;
   for (const section of expected) {
     if (!headings.has(normalise(section))) {
       errors.push(`${rel(file)}: published topic is missing required section "## ${section}"`);
     }
+  }
+
+  if (data.layout === 'subtopic' && !body.includes(':::info[LearnEasy:]')) {
+    errors.push(`${rel(file)}: missing the blue ":::info[LearnEasy:]" box`);
   }
 
   checkFormulas(body, file);
