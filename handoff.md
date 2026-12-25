@@ -2,6 +2,37 @@
 
 Read this file first. It tells you exactly where the work stands so any agent can continue.
 
+## Latest update — 25 December 2026 (Web Technology HTML translations finished, deployed)
+
+- The interrupted Gujarati translation of the Web Technology HTML topic is done, and the topic is now
+  **live in all three languages** and deployed.
+- The first Gujarati run exposed a real bug in `scripts/generate-translations.py`: the batched Google
+  translation endpoint had translated multi-line `<LiveCode>` component blocks (tag name, the
+  `css`/`js`/`height` props and the code inside them), contaminated headings with neighbouring
+  sentences, dropped a table row and truncated source URLs. The committed Hindi draft had the same
+  problems in milder form (broken props, the `### 6.` heading buried mid-sentence, an empty Example 3
+  title). An audit of every other hi/gu file found their components intact; only this topic used
+  camelCase component names and short prop names that the service translated.
+- The generator is now hardened: multi-line MDX components are stashed and copied verbatim; table rows
+  are translated cell by cell so the pipe structure cannot break; the Sources citation bullets are
+  copied verbatim; the title and every heading use a dedicated single translation request; batches are
+  smaller; empty batch results are retried. Both Hindi and Gujarati drafts were regenerated with the
+  fixed script.
+- Both translated files passed a 53-point structural audit against the English source (component blocks
+  byte-identical, heading numbering intact, tables well-formed, code fences and Mermaid verbatim,
+  citations exact, all source URLs present). They remain `translation_status: ai-draft` for the owner
+  to proofread.
+- `npm run check:content` (122 files, 96 live topics), `npm run typecheck` and the full three-locale
+  `npm run build` pass. Deployed to Cloudflare as version `7acb8024-fef4-4504-b041-95e3c54107d1`.
+  Live checks: `/docs/web-technology/html/topic/`, `/hi/docs/web-technology/html/topic/` and
+  `/gu/docs/web-technology/html/topic/` all returned HTTP 200 with correctly translated headings.
+- Committed and pushed: generator hardening plus the regenerated Hindi and Gujarati drafts, then the
+  tracker updates.
+- **Still pending (unchanged):** no Web Technology questions in the practice bank yet (owner decision);
+  the other seven Web Technology units are still drafted placeholders; every translated page still needs
+  the owner's proofreading; the owner's phone check of the live site; Cloudflare automatic deploys on
+  push.
+
 ## Latest update — 24 December 2026 (Web Technology HTML, session interrupted)
 
 - The owner said “go” for the next phase: write Web Technology Unit 3 from W3Schools, starting
@@ -18,11 +49,10 @@ Read this file first. It tells you exactly where the work stands so any agent ca
   after the English topic was written (94 live topics).
 - A Hindi `ai-draft` translation was generated at
   `i18n/hi/docusaurus-plugin-content-docs/current/web-technology/03-html/01-topic.mdx`.
-- **Gujarati translation is not finished.** `scripts/generate-translations.py` was interrupted twice
-  while generating Gujarati; no Gujarati Web Technology HTML file exists yet. Rerun
-  `python scripts/generate-translations.py docs/web-technology/03-html/01-topic.mdx` and then
-  rebuild before any deploy.
-- **Not deployed.** No Web Technology questions were added to the practice question bank yet.
+- **Gujarati translation — RESOLVED 25 December:** generated, and the Hindi draft regenerated too,
+  after the translation script was hardened; see the latest update above.
+- **Deploy — RESOLVED 25 December:** deployed as version `7acb8024-fef4-4504-b041-95e3c54107d1`.
+  No Web Technology questions were added to the practice question bank yet (owner decision pending).
 - This work is being committed and pushed at the owner's request. Do not continue building in this
   session; the owner left.
 
@@ -161,10 +191,9 @@ All six were added to `prompt.md` as approved Phases 5–7 and built in this ses
 **Shell used here:** Git Bash (POSIX paths like `/c/Users/...`). PowerShell is available but was
 not used for this work.
 
-**Latest work:** English class notes and the Autobiography practical were added, source rules
-recorded, and all six approved website suggestions were built: tests, insights, paper-practice
-scaffold, badges, certificates and printable remarks. Deployed as version
-`7d3d9fd2-6390-4aaf-b8ba-fd375acc7e58`.
+**Latest work:** Web Technology Unit 3 (HTML) is live in English, Hindi and Gujarati. The translation
+generator was hardened after it corrupted `<LiveCode>` component blocks, headings, tables and source
+URLs in the machine drafts. Deployed as version `7acb8024-fef4-4504-b041-95e3c54107d1`.
 
 ---
 
@@ -463,3 +492,8 @@ For each file received:
 - PWA update banner runs in its own React root: no Docusaurus context hooks there.
 - After any deploy, students with an installed app see the update banner; normal browsers get
   the newest page on their next visit automatically.
+- Machine translations must keep multi-line MDX components (`<LiveCode>`, `<Graph>`, `<Circuit>` and so
+  on) byte-identical to English. `scripts/generate-translations.py` now stashes whole component blocks,
+  translates table rows cell by cell, copies Sources citations verbatim and fetches the title and
+  headings one request at a time. If a translated file is ever hand-edited, never translate component
+  tags, prop names or the code inside the components.

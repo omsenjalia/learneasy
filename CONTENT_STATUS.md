@@ -4,6 +4,15 @@ Status values: **not started** → **drafted** → **checked** → **published**
 
 **24 December update:** the new English class notes were added to the business-letter topic (three-paragraph body, correct date and enclosures) and a new checked practical page, `Practical 1: Autobiography`, was created. Hindi and Gujarati drafts were regenerated for both. Source rules were recorded: W3Schools for Web Technology content, Bhargava for Basic Electronics theory and V.K. Mehta for its numericals. The owner approved all six website suggestions, so practice tests, results and insights, badges, certificates, printable remarks and an exam-paper scaffold were added. The 7 temporary demo pages remain hidden. All real translated files are still `ai-draft`. Content checker, typecheck and the three-locale build pass.
 
+**25 December update:** Web Technology Unit 3 (HTML) is now live in all three languages. The Gujarati
+translation was generated and the Hindi translation was regenerated after hardening
+`scripts/generate-translations.py`: multi-line components such as `<LiveCode>` are copied verbatim,
+table rows are translated cell by cell, the Sources citations are copied verbatim, and headings and the
+title use one translation request each. The earlier machine drafts had translated component tags, props
+and the code inside the LiveCode boxes, which would have broken the Gujarati page build. Content checker
+(122 files, 96 live topics), typecheck and the three-locale build pass. Deployed to Cloudflare as version
+`7acb8024-fef4-4504-b041-95e3c54107d1`; the English, Hindi and Gujarati topic URLs returned 200.
+
 **Practice feature status:** the question bank starts with 40 questions across Mathematics-II, Basic Electronics, EGD, English and Seminar. It grows as more topics are checked. The exam-paper page only lists the papers named in `ref/Exam Papers.pdf`; the real paper PDFs are still needed.
 
 - **not started**: no file yet.
@@ -13,7 +22,7 @@ Status values: **not started** → **drafted** → **checked** → **published**
 
 This file lists syllabus units. Individual topic rows are added as topic files arrive.
 
-Last updated: 2026-12-24 (English class notes, Autobiography practical and source-rule decisions)
+Last updated: 2026-12-25 (Web Technology HTML topic live in English, Hindi and Gujarati)
 
 ---
 
@@ -114,16 +123,18 @@ All six theory units also carry multiple dimension-derived figures with alt text
 
 ## Web Technology (112SB)
 
-All eight units are **drafted** placeholders (hidden). Each placeholder lists the syllabus
-subtopics for that unit. On 24 December the owner said to use **W3Schools** as the content
-reference, with the 112SB syllabus as the topic list. No Web Technology topic was rewritten in
-this session; wait for the owner's go-ahead before drafting them.
+Unit 3 (HTML) is a **checked** topic written from the W3Schools reference on 24 December 2026 —
+`HTML: page structure, links, tables and forms`, with four worked examples and three editable
+`<LiveCode>` boxes. Its Hindi and Gujarati `ai-draft` translations went live on 25 December. The other
+seven units are **drafted** placeholders (hidden); each lists the syllabus subtopics for that unit.
+Content rule for this subject: follow the 112SB syllabus for the topic list, use **W3Schools** as the
+reference, keep explanations original and keep `<LiveCode>` in every topic.
 
 | Unit | Topic | Status |
 | --- | --- | --- |
 | 1 | Web server and HTTP | drafted |
 | 2 | Web design | drafted |
-| 3 | HTML | drafted |
+| 3 | HTML | checked |
 | 4 | HTML5 | drafted |
 | 5 | Style sheets (CSS, Bootstrap) | drafted |
 | 6 | JavaScript and DHTML | drafted |
