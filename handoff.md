@@ -8,6 +8,7 @@ Read this file first. It tells you exactly where the work stands so any agent ca
 - Examples 1-14 moved unchanged. KaTeX pinned to match the renderer.
 - Old hi/gu Matrices chapter pages removed; those languages need regenerating for the new pages.
 - Not deployed.
+- Blue LearnEasy boxes added to 31 finished lessons in the other subjects (English only). Full plain-words rewrite of those lessons is still to do.
 
 ## Latest update — 25 December 2026 (second session — Mathematics-II matrices topic extended, deployed)
 
