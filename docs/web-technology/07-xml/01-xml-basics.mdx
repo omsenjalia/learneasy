@@ -1,0 +1,52 @@
+---
+title: "What XML is and its parts"
+subject_code: 112SB
+unit: 7
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 7 (XML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+XML is like labelled lunch boxes. The label says what is inside.
+:::
+
+**XML** (Extensible Markup Language) stores and carries data. You invent your own tags. HTML shows data, XML describes it.
+
+## How to do it
+
+:::info[LearnEasy:]
+One big box, smaller boxes inside, every box closed.
+:::
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<students>
+  <student id="1">
+    <name>Asha</name>
+    <marks>72</marks>
+  </student>
+</students>
+```
+
+The parts are the **declaration** (first line), **elements** (tags with content) and **attributes** (`id="1"`).
+
+A **well-formed** document has one root element, closes every tag, nests tags properly, quotes attribute values and matches upper and lower case.
+
+**Uses:** sharing data between programs, settings files, web feeds and document formats.
+
+**Using XML with an application:** a program reads it with a **parser**. In JavaScript, `new DOMParser().parseFromString(text, "application/xml")`.
+
+## Try it
+
+Is `<Name>Asha</name>` well-formed?
+
+<details><summary>Answer</summary>No. The capital letters do not match.</details>
+
+## Remember
+
+One root, every tag closed, nest properly.

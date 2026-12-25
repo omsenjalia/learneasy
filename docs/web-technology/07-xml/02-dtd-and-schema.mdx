@@ -1,0 +1,58 @@
+---
+title: "DTD and XML Schema"
+subject_code: 112SB
+unit: 7
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 7 (XML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+It is a packing list that says what each box must contain.
+:::
+
+A **DTD** (Document Type Definition) or **XML Schema** sets the rules for an XML file. A file that follows them is **valid**.
+
+## How to do it
+
+:::info[LearnEasy:]
+Write the list, then check the box against it.
+:::
+
+DTD:
+
+```xml
+<!ELEMENT students (student+)>
+<!ELEMENT student (name, marks)>
+<!ATTLIST student id CDATA #REQUIRED>
+<!ELEMENT name (#PCDATA)>
+<!ELEMENT marks (#PCDATA)>
+```
+
+Schema (part):
+
+```xml
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="marks" type="xs:integer"/>
+</xs:schema>
+```
+
+| | DTD | Schema |
+|---|---|---|
+| Written in | Its own syntax | XML |
+| Data types | Very limited | Many, such as integer and date |
+| Namespaces (groups of names) | No support | Supported |
+
+## Try it
+
+Which can insist that marks is a number?
+
+<details><summary>Answer</summary>XML Schema.</details>
+
+## Remember
+
+Well-formed means correct syntax. Valid also follows the rules file.

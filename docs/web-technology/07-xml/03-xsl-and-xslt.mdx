@@ -1,0 +1,55 @@
+---
+title: "Transforming XML with XSL and XSLT"
+subject_code: 112SB
+unit: 7
+layout: subtopic
+status: checked
+last_checked: "2026-12-25"
+sources:
+  - "112SB syllabus, Unit 7 (XML)"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+The same vegetables can be turned into a neat plate of food.
+:::
+
+**XSL** is the style language family for XML. **XSLT** is the part that turns XML into another form, such as HTML.
+
+## How to do it
+
+:::info[LearnEasy:]
+Find each item, then say how to serve it.
+:::
+
+```xml
+<xsl:stylesheet version="1.0"
+  xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:template match="/">
+    <ul>
+      <xsl:for-each select="students/student">
+        <li><xsl:value-of select="name"/></li>
+      </xsl:for-each>
+    </ul>
+  </xsl:template>
+</xsl:stylesheet>
+```
+
+Join it to the XML file with this line after the declaration:
+
+```xml
+<?xml-stylesheet type="text/xsl" href="students.xsl"?>
+```
+
+**XPath** is the path used to pick items, such as `students/student`.
+
+## Try it
+
+Which tag repeats for every student?
+
+<details><summary>Answer</summary>`xsl:for-each`</details>
+
+## Remember
+
+XML holds data. XSLT reshapes it.
