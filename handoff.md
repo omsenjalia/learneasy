@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## PYQ for all five theory subjects (26 December 2026, pushed to main at the owner's request)
+
+- `scripts/make_pyq.py` plus `scripts/pyq_data/` cover all 14 papers. Solutions are AI-written; the owner should proofread.
+- Next: fix bad image crops (mainly Web Technology and EGD), check at 360px, find older-code papers.
+
 ## PYQ chapter pages (26 December 2026)
 
 - `scripts/make_pyq.py` generates `src/pages/pyq/` and `static/pyq/` (needs pypdf, Pillow, sympy, poppler). Edit the script, not the pages.

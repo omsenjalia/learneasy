@@ -2,58 +2,11 @@
 title: "PYQ: Differential equations"
 ---
 
-[All PYQ chapters](/pyq)
+[All PYQ subjects](/pyq)
 
-# Maths-II: 2. Differential equations
+# Mathematics-II: 2. Differential equations
 
-Scores use only the Summer 2025 and 2026 papers. Hardness is an AI estimate.
-
-## Cauchy-Euler equations
-
-**Asked 3 times, in 2 of 2 papers. Topic score: 5.7/10**
-
-| Repeats | Hardness | Marks |
-|---|---|---|
-| 8/10 | 5/10 | 4/10 (8 marks) |
-
-### Summer 2025, Q3(c)(i) (2 marks)
-
-![Summer 2025 question 3(c)(i)](pathname:///pyq/maths-ii/S25-3ci.png)
-
-<details>
-<summary>Show solution</summary>
-
-Expand: $x^2y''+2xy'-2y=0$. Try $y=x^m$: $m^2+m-2=0$, so $m=1,-2$.
-
-$$y_c=c_1x+\frac{c_2}{x^2}$$
-
-</details>
-
-### Summer 2025, Q3(d) OR (3 marks)
-
-![Summer 2025 question 3(d) OR](pathname:///pyq/maths-ii/S25-3dOR.png)
-
-<details>
-<summary>Show solution</summary>
-
-Try $y=x^m$: $m^2+4=0$. The particular part is $10/4$.
-
-$$y=c_1\cos(2\ln x)+c_2\sin(2\ln x)+\tfrac52$$
-
-</details>
-
-### Summer 2026, Q3(c) (3 marks)
-
-![Summer 2026 question 3(c)](pathname:///pyq/maths-ii/S26-3c.png)
-
-<details>
-<summary>Show solution</summary>
-
-It is Cauchy-Euler. $m^2-4m+4=0$, so $m=2,2$.
-
-$$y=(c_1+c_2\ln x)\,x^2$$
-
-</details>
+Scores use these papers: Summer 2025, Summer 2026. Hardness is an AI estimate. Marks include both sides of an OR choice.
 
 ## Variation of parameters
 
@@ -136,6 +89,53 @@ $$a_{n+2}=\frac{a_{n+1}}{n+2}$$
 $$y=a_0+a_1\left(x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots\right)$$
 
 This is $c_1+c_2e^x$.
+
+</details>
+
+## Cauchy-Euler equations
+
+**Asked 3 times, in 2 of 2 papers. Topic score: 5.7/10**
+
+| Repeats | Hardness | Marks |
+|---|---|---|
+| 8/10 | 5/10 | 4/10 (8 marks) |
+
+### Summer 2025, Q3(c)(i) (2 marks)
+
+![Summer 2025 question 3(c)(i)](pathname:///pyq/maths-ii/S25-3ci.png)
+
+<details>
+<summary>Show solution</summary>
+
+Expand: $x^2y''+2xy'-2y=0$. Try $y=x^m$: $m^2+m-2=0$, so $m=1,-2$.
+
+$$y_c=c_1x+\frac{c_2}{x^2}$$
+
+</details>
+
+### Summer 2025, Q3(d) OR (3 marks)
+
+![Summer 2025 question 3(d) OR](pathname:///pyq/maths-ii/S25-3dOR.png)
+
+<details>
+<summary>Show solution</summary>
+
+Try $y=x^m$: $m^2+4=0$. The particular part is $10/4$.
+
+$$y=c_1\cos(2\ln x)+c_2\sin(2\ln x)+\tfrac52$$
+
+</details>
+
+### Summer 2026, Q3(c) (3 marks)
+
+![Summer 2026 question 3(c)](pathname:///pyq/maths-ii/S26-3c.png)
+
+<details>
+<summary>Show solution</summary>
+
+It is Cauchy-Euler. $m^2-4m+4=0$, so $m=2,2$.
+
+$$y=(c_1+c_2\ln x)\,x^2$$
 
 </details>
 

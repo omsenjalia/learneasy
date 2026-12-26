@@ -1,4 +1,4 @@
-import glob,os,shutil,subprocess
+import glob,os,re,shutil,subprocess
 from PIL import Image
 M=lambda r:r"$$\begin{bmatrix}"+r+r"\end{bmatrix}$$"
 # (chapter,[(topic,[(paper,q,marks,text)])])
@@ -83,15 +83,7 @@ box={
 'S26':{"1(a)":b(1,X,385,445),"1(b)":b(1,X,455,545),"1(c)":b(1,X,550,612),"1(c) OR":b(1,X,625,692),"2(a)":b(1,X,700,792),"2(b)":b(1,X,786,872),"2(c)":b(1,X,875,920),
 "3(a)":b(2,X,53,94),"3(b)":b(2,X,100,142),"3(c)":b(2,X,155,184),"3(c) OR":b(2,X,205,240),"4(a)":b(2,X,275,318),"4(b)":b(2,X,322,362),"4(c)":b(2,X,368,412),"4(c) OR":b(2,X,414,462),
 "5(a)":b(2,X,452,514),"5(b)":b(2,X,512,562),"5(c)":b(2,X,575,622),"6(a)":b(2,X,638,696),"6(b)":b(2,X,692,752),"6(c)":b(2,X,748,800),"6(c) OR":b(2,X,808,852)}}
-os.makedirs('static/pyq/maths-ii',exist_ok=True); os.makedirs('/tmp/hi',exist_ok=True)
-pages={}
-for y,k in (('2025','S25'),('2026','S26')):
-    subprocess.run(['pdftoppm','-r','160','-png',f'ref/exam-papers/summer/105BS-summer-{y}.pdf',f'/tmp/hi/{y}'],check=True)
-    pages[k]=[Image.open(f'/tmp/hi/{y}-{i}.png') for i in (1,2)]
-def img(p,q):
-    pg,*c=box[p][q]; name=f"{p}-{q.replace(' ','').replace('(','').replace(')','')}.png"
-    pages[p][pg-1].crop([v*2 for v in c]).convert('L').save('static/pyq/maths-ii/'+name,optimize=True)
-    return name
+os.makedirs('/tmp/hi',exist_ok=True)
 def T(x): return f"$${x}$$"
 def B(r): return r"\begin{bmatrix}"+r+r"\end{bmatrix}"
 sol={
@@ -123,32 +115,106 @@ sol[('S25','1(a)')]=["Use row operations to make each pivot $1$ and clear the re
 assert sp.Matrix([[2,6,6],[2,7,6],[2,7,7]]).inv()==sp.Matrix([[sp.Rational(7,2),0,-3],[-1,1,0],[0,-1,1]])
 assert sp.Matrix([[1,2,3],[2,5,3],[1,0,8]]).inv()==sp.Matrix([[-40,16,9],[13,-5,-3],[5,-2,-1]])
 hard={"Eigenvalues, eigenvectors and diagonalisation":7,"Systems of linear equations":4,"Inverse by Gauss-Jordan":4,"Echelon form and rank":4,"Variation of parameters":8,"Series solution":8,"Ordinary and singular points":5,"Cauchy-Euler equations":5,"Constant coefficients with starting values":3,"Analytic functions and Cauchy-Riemann":6,"Harmonic functions":5,"Mappings (transformations)":7,"Cauchy integral theorem and formula":6,"Residue theorem":8,"Laurent series":8,"Types of singularities":4,"Line integrals":5}
-names={'S25':"Summer 2025",'S26':"Summer 2026"}
-top=max(sum(q[2] for q in qs) for _,ts in data for _,qs in ts)
-shutil.rmtree('src/pages/pyq',ignore_errors=True); os.makedirs('src/pages/pyq/maths-ii')
+sol.update({
+('S25','2(a)'):["Here $u=\\tfrac12\\ln(x^2+y^2)$ and $v=\\tan^{-1}(kx/y)$. $f$ is analytic if the partial derivatives are continuous and $u_x=v_y$, $u_y=-v_x$.",T(r"u_x=\frac{x}{x^2+y^2},\qquad v_y=\frac{-kx}{y^2+k^2x^2}"),"**Answer:** $k=-1$ (the second equation then holds too)."],
+('S25','2(b)'):["$u=x^3+3x^2y-3xy^2-y^3$. By Milne-Thomson, $f'(z)=u_x-iu_y$ at $y=0$, which is $3z^2-3iz^2$.",T(r"f(z)=(1-i)z^3+C"),T(r"v=-x^3+3x^2y+3xy^2-y^3+c")],
+('S25','2(d)'):[T(r"u_r=\tfrac1r v_\theta,\qquad v_r=-\tfrac1r u_\theta"),"With $u=r^2\\cos2\\theta$ and $v=r^2\\sin k\\theta$: $2r\\cos2\\theta=rk\\cos k\\theta$.","**Answer:** $k=2$"],
+('S26','4(a)'):["$v=\\cos x\\cosh y$ satisfies $v_{xx}+v_{yy}=0$.",T(r"u_x=v_y=\cos x\sinh y,\quad u_y=-v_x=\sin x\cosh y"),T(r"u=\sin x\sinh y+c"),"**Answer:** $f(z)=\\sin x\\sinh y+i\\cos x\\cosh y+c=i\\cos z+c$"],
+('S26','4(c) OR'):["$f$ is analytic exactly when $u_x=v_y$ and $u_y=-v_x$, with continuous partial derivatives.","$2z+3\\bar z=5x-iy$, so $u=5x$, $v=-y$. Then $u_x=5$ but $v_y=-1$ everywhere.","**Answer:** $f$ is nowhere analytic."],
+('S25','2(d) OR'):["A **harmonic** function has continuous second derivatives and $g_{xx}+g_{yy}=0$.","$u=x^2-y^2+2x+1$ and $v=2xy+2y$, so $g=u+v$ has $g_{xx}=2$, $g_{yy}=-2$.","**Answer:** yes, $g$ is harmonic."],
+('S26','4(c)'):[T(r"u_{xx}+u_{yy}=(6+2b)x+(2a+12)y=0"),"**Answer:** $a=-6$, $b=-3$"],
+('S26','5(a)'):["$u_{xx}=-6x$ and $u_{yy}=6x$, so $u$ is harmonic.",T(r"v_y=u_x=2+3y^2-3x^2\Rightarrow v=2y+y^3-3x^2y+h(x)"),"$v_x=-u_y$ gives $h'(x)=0$.","**Answer:** $v=2y+y^3-3x^2y+c$"],
+('S25','2(c)(i)'):["Put $z=1/w$, $w=u+iv$: $|1+2iw|=2|w|$.",T(r"(1-2v)^2+4u^2=4u^2+4v^2"),"**Answer:** the straight line $v=\\tfrac14$."],
+('S25','2(c)(ii)'):["Put $z=w/3$: $|w/3+1|=2$.","**Answer:** the circle $|w+3|=6$, centre $-3$, radius $6$."],
+('S26','4(b)'):["$z=\\dfrac{w}{1+i}$, so $x=\\dfrac{u+v}{2}$ and $y=\\dfrac{v-u}{2}$.","**Answer:** $x>1$ maps to $u+v>2$, and $y<0$ maps to $v<u$.","Draw the lines $u+v=2$ and $v=u$ and shade above the first and below the second."],
+('S25','4(d)'):["$z=2+i$ is inside the ellipse, since $\\tfrac49+\\tfrac14<1$. Use the formula for derivatives with $g=3z^2+7z+1$.",T(r"I=\frac{2\pi i}{2!}g''(2+i)=\pi i(6)"),"**Answer:** $6\\pi i$"],
+('S25','4(d) OR'):["The poles are $2\\pm2i$. Only $2+2i$ is inside $|z-2-i|=2$.",T(r"I=2\pi i\,\frac{(2+2i)+2}{4i}"),"**Answer:** $\\pi(2+i)$"],
+('S26','5(c)'):["The poles $\\pm2$ are outside $|z|=3/2$.","**Answer:** $0$, by the Cauchy integral theorem."],
+('S26','6(c) OR'):["Poles $0$ and $-1$ are inside $|z+1|=2$; $3$ is outside.","Residue at $0$ is $-4$, at $-1$ is $3$.","**Answer:** $2\\pi i(-4+3)=-2\\pi i$"],
+('S25','4(a)'):["**Residue theorem:** $\\oint_C f\\,dz=2\\pi i\\times$ (sum of residues at the singular points inside $C$).","Only $2i$ is inside. It is a pole of order $2$.",T(r"\text{Res}=\left.\frac{d}{dz}(z+2i)^{-2}\right|_{2i}=-\frac{i}{32}"),"**Answer:** $\\pi/16$"],
+('S26','5(b)'):["**Residue theorem:** $\\oint_C f\\,dz=2\\pi i\\sum$ residues inside $C$. Both $-1$ and $3$ are inside.",T(r"\text{Res}_{3}=\tfrac9{16},\qquad \text{Res}_{-1}=\tfrac7{16}"),"**Answer:** $2\\pi i$"],
+('S25','4(b)'):["Let $u=z+1$, so $1<|u|<3$.",T(r"f=\frac{1}{u-1}-\frac{3}{u}+\frac{2}{u-3}"),T(r"f=\sum_{n=1}^{\infty}u^{-n}-\frac3u-\frac23\sum_{n=0}^{\infty}\left(\frac u3\right)^n"),"**Answer:** the line above with $u=z+1$."],
+('S26','6(a)'):[T(r"f=\frac{1}{z-1}+\frac{1}{2-z}"),"**For $0<|z-2|<1$,** with $t=z-2$:",T(r"f=-\sum_{n=0}^{\infty}(-1)^nt^{\,n-1}"),"**For $|z|>1$** there is a pole at $z=2$, so it splits in two.","$1<|z|<2$:",T(r"f=\sum_{n=1}^{\infty}z^{-n}+\sum_{n=0}^{\infty}\frac{z^n}{2^{n+1}}"),"$|z|>2$:",T(r"f=\sum_{n=1}^{\infty}(1-2^{n-1})z^{-n}")],
+('S25','4(c)(ii)'):["Types: **removable**, **pole** and **essential**.","**Answer:** $z=3$ is a pole of order $2$; $z=2$ and $z=-2$ are simple poles."],
+('S26','6(b)'):["$(z^2+1)(z-i)^2=(z+i)(z-i)^3$.","**Answer:** first function: $z=i$ is a pole of order $3$, $z=-i$ a simple pole. $z\\cos(1/z)$ has an essential singularity at $z=0$."],
+('S25','4(c)(i)'):["On $y=x^2$, $dz=(1+2ix)\\,dx$.",T(r"I=\int_0^1(x^2-ix^4)(1+2ix)\,dx"),"**Answer:** $\\dfrac23+\\dfrac{3}{10}i$"],
+('S26','6(c)'):["Go along each side: from $0$ to $2$ gives $2$; from $2$ to $2+2i$ gives $4i$; from $2+2i$ back to $0$ gives $-2-2i$.","**Answer:** $2i$"]})
+
+from pyq_data import basic_electronics, engineering_graphics, web_technology, english
+
+NAMES={'S25':"Summer 2025",'S26':"Summer 2026",'W24':"Winter 2024",'W25':"Winter 2025"}
+def paper_file(code,p):
+    season={'S':'summer','W':'winter'}[p[0]]
+    return f"ref/exam-papers/{season}/{code}-{season}-20{p[1:]}.pdf"
+def short(label): return label.replace(' ','').replace('(','').replace(')','')
+
+scans={}
+def scan(code,p):
+    if (code,p) not in scans:
+        out=f'/tmp/hi/{code}-{p}'
+        subprocess.run(['pdftoppm','-r','160','-png',paper_file(code,p),out],check=True)
+        scans[code,p]=[Image.open(f) for f in sorted(glob.glob(out+'-*.png'))]
+    return scans[code,p]
+
+def cut(code,p,boxes,path):
+    """Crop the boxes and stack them into one image."""
+    parts=[]
+    for pg,*c in boxes:
+        page=scan(code,p)[pg-1]
+        k=page.width/(1308 if page.width>page.height else 827)
+        parts.append(page.crop([round(v*k) for v in c]).convert('L'))
+    img=Image.new('L',(max(i.width for i in parts),sum(i.height for i in parts)),255)
+    y=0
+    for i in parts: img.paste(i,(0,y)); y+=i.height
+    img.save(path,optimize=True)
+
+# Maths-II uses the 80 dpi boxes above; convert them to the same layout as the other subjects.
+def maths_box(p,label):
+    pg,*c=box[p][label]
+    page=scan('105BS',p)[pg-1]
+    k=page.width/(1308 if page.width>page.height else 827)
+    return [(pg,*[v*2/k for v in c])]
+
+maths=[(ch,[(t,hard[t],[(p,l,m,maths_box(p,l),"\n\n".join(sol[p,l])) for p,l,m,_ in qs]) for t,qs in topics]) for ch,topics in data]
+subjects=[("Mathematics-II","maths-ii","105BS",maths)]+[(m.NAME,m.SLUG,m.CODE,m.CHAPTERS) for m in (basic_electronics,engineering_graphics,web_technology,english)]
+
+shutil.rmtree('src/pages/pyq',ignore_errors=True); shutil.rmtree('static/pyq',ignore_errors=True)
 if os.path.exists('src/pages/pyq.md'): os.remove('src/pages/pyq.md')
-index=[]
-for ch,topics in data:
-    slug=ch.split('. ')[0]+'-'+ch.split('. ')[1].lower().replace(' ','-')
-    o=["---",f"title: \"PYQ: {ch[3:]}\"","---","",f"[All PYQ chapters](/pyq)","",f"# Maths-II: {ch}","","Scores use only the Summer 2025 and 2026 papers. Hardness is an AI estimate.",""]
-    rows=[]
-    for t,qs in topics:
-        n=len(qs); m=sum(q[2] for q in qs); both=len({q[0] for q in qs})
-        rep=min(10,(4 if both==2 else 1)+n+1); mk=max(1,round(10*m/top)); h=hard[t]
-        rows.append((round((rep+h+mk)/3,1),t,qs,n,m,both,rep,h,mk))
-    rows.sort(key=lambda r:(-r[6],-r[8]))
-    for sc,t,qs,n,m,both,rep,h,mk in rows:
-        o+=[f"## {t}","",f"**Asked {n} times, in {both} of 2 papers. Topic score: {sc}/10**","",f"| Repeats | Hardness | Marks |","|---|---|---|",f"| {rep}/10 | {h}/10 | {mk}/10 ({m} marks) |",""]
-        for p,q,marks,text in qs:
-            o+=[f"### {names[p]}, Q{q} ({marks} marks)","",f"![{names[p]} question {q}](pathname:///pyq/maths-ii/{img(p,q)})",""]
-            s=sol.get((p,q))
-            o+=(["<details>","<summary>Show solution</summary>",""]+sum([[x,""] for x in s],[])+["</details>",""]) if s else ["*Solution not added yet.*",""]
-    open(f'src/pages/pyq/maths-ii/{slug}.md','w').write("\n".join(o))
-    index.append(f"- [{ch}](/pyq/maths-ii/{slug}): {len(topics)} topics")
-o=["---","title: PYQ","---","","# Previous year questions","","## Maths-II",""]+index+["","## Other subjects","","Not sorted by chapter yet. Open the papers below.",""]
-for code,name in [("113ES","Basic Electronics"),("102ES","Engineering Graphics"),("112SB","Web Technology"),("101HS","English")]:
-    o+=[f"### {name}",""]
-    for f in sorted(glob.glob(f"static/papers/{code}-*.pdf"),key=lambda f:f[-8:-4],reverse=True):
-        _,s,y=os.path.basename(f)[:-4].split('-'); o.append(f"- [{s.title()} {y}](pathname:///papers/{os.path.basename(f)})")
-    o.append("")
-open('src/pages/pyq/index.md','w').write("\n".join(o))
+index=["---","title: PYQ","---","","# Previous year questions","",
+       "Open a subject, then a chapter. Topics are listed with the highest score first. Solutions are AI-written, so check them against your notes.",""]
+for name,slug,code,chapters in subjects:
+    papers=sorted({x[0] for _,ts in chapters for _,_,qs in ts for x in qs},key=lambda p:(p[1:],p[0]))
+    have=len(glob.glob(f"ref/exam-papers/*/{code}-*.pdf"))
+    assert len(papers)==have,(name,'papers used',len(papers),'of',have)
+    N=len(papers); used=", ".join(NAMES[p] for p in papers)
+    top=max(sum(x[2] for x in qs) for _,ts in chapters for _,_,qs in ts)
+    os.makedirs(f'src/pages/pyq/{slug}'); os.makedirs(f'static/pyq/{slug}')
+    index+=[f"## {name}","",f"Papers used: {used}.",""]
+    seen=set()
+    for ch,topics in chapters:
+        num,title=ch.split('. ',1)
+        cslug=num+'-'+re.sub('[^a-z0-9]+','-',title.lower()).strip('-')
+        rows=[]
+        for t,h,qs in topics:
+            n=len(qs); m=sum(x[2] for x in qs); k=len({x[0] for x in qs})
+            rep=min(10,1+round(3*(k-1)/(N-1))+n+1); mk=max(1,round(10*m/top))
+            rows.append((round((rep+h+mk)/3,1),t,h,qs,n,m,k,rep,mk))
+        rows.sort(key=lambda r:-r[0])
+        o=["---",f"title: \"PYQ: {title}\"","---","","[All PYQ subjects](/pyq)","",f"# {name}: {ch}","",
+           f"Scores use these papers: {used}. Hardness is an AI estimate. Marks include both sides of an OR choice.",""]
+        for score,t,h,qs,n,m,k,rep,mk in rows:
+            o+=[f"## {t}","",f"**Asked {n} {'time' if n==1 else 'times'}, in {k} of {N} papers. Topic score: {score}/10**","",
+                "| Repeats | Hardness | Marks |","|---|---|---|",f"| {rep}/10 | {h}/10 | {mk}/10 ({m} marks) |",""]
+            for p,label,marks,boxes,answer in sorted(qs,key=lambda x:(x[0][1:],x[0])):
+                file=f"{p}-{short(label)}.png"
+                assert file.lower() not in seen,(name,file); seen.add(file.lower())
+                cut(code,p,boxes,f'static/pyq/{slug}/{file}')
+                o+=[f"### {NAMES[p]}, Q{label} ({marks} {'mark' if marks==1 else 'marks'})","",
+                    f"![{NAMES[p]} question {label}](pathname:///pyq/{slug}/{file})","",
+                    "<details>","<summary>Show solution</summary>","",answer,"","</details>",""]
+        open(f'src/pages/pyq/{slug}/{cslug}.md','w').write("\n".join(o))
+        count=sum(len(qs) for _,_,qs in topics)
+        index.append(f"- [{ch}](/pyq/{slug}/{cslug}): {len(topics)} {'topic' if len(topics)==1 else 'topics'}, {count} {'question' if count==1 else 'questions'}")
+    index.append("")
+    print(name,N,'papers',len(seen),'questions')
+open('src/pages/pyq/index.md','w').write("\n".join(index))

@@ -2,11 +2,11 @@
 title: "PYQ: Matrices"
 ---
 
-[All PYQ chapters](/pyq)
+[All PYQ subjects](/pyq)
 
-# Maths-II: 1. Matrices
+# Mathematics-II: 1. Matrices
 
-Scores use only the Summer 2025 and 2026 papers. Hardness is an AI estimate.
+Scores use these papers: Summer 2025, Summer 2026. Hardness is an AI estimate. Marks include both sides of an OR choice.
 
 ## Eigenvalues, eigenvectors and diagonalisation
 
@@ -37,21 +37,6 @@ So $x=2y$ and $z=4y$.
 
 </details>
 
-### Summer 2026, Q1(a) (4 marks)
-
-![Summer 2026 question 1(a)](pathname:///pyq/maths-ii/S26-1a.png)
-
-<details>
-<summary>Show solution</summary>
-
-The eigenvalues are $2,-1,-1$, so the largest is $2$.
-
-$(A-2I)v=0$ gives $x=y=z$.
-
-**Answer:** $v=(1,1,1)^T$
-
-</details>
-
 ### Summer 2025, Q1(d) OR (3 marks)
 
 ![Summer 2025 question 1(d) OR](pathname:///pyq/maths-ii/S25-1dOR.png)
@@ -64,6 +49,21 @@ $$\lambda^2-5\lambda-6=0\Rightarrow\lambda=6,\,-1$$
 The largest is $6$. It appears once, and $A-6I$ has rank $1$.
 
 **Answer:** algebraic multiplicity $1$, geometric multiplicity $1$.
+
+</details>
+
+### Summer 2026, Q1(a) (4 marks)
+
+![Summer 2026 question 1(a)](pathname:///pyq/maths-ii/S26-1a.png)
+
+<details>
+<summary>Show solution</summary>
+
+The eigenvalues are $2,-1,-1$, so the largest is $2$.
+
+$(A-2I)v=0$ gives $x=y=z$.
+
+**Answer:** $v=(1,1,1)^T$
 
 </details>
 
