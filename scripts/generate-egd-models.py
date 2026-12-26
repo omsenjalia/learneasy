@@ -86,7 +86,7 @@ pts = [np.array([15, 0, 18]) + i * u + j * up for i, j in [(0, 0), (30, 0), (39.
 models['p5-pentagon'] = cat(*planes(75, 55, 60), *frame(pts, 1.4))
 models['p7-sketch4'] = plate(Polygon([(0, 0), (110, 0), (110, 50), (160, 50), (160, 110), (130, 130), (0, 130)])
                              .difference(disc(50, 60, 25)).difference(disc(100, 100, 15)), 10)
-ring = disc(0, 0, 77.5).union(rect(-41, -110, 41, -55)).difference(disc(0, 0, 52.5)).difference(rect(-20, -111, 20, -40))
+ring = disc(0, 15, 92.5).union(rect(-51, -98.9, 51, -60)).difference(disc(0, 0, 57.5)).difference(rect(-20, -100, 20, -45))
 models['p8-sketch2'] = plate(ring, 10)
 models['p9-fig2'] = models['p2-obj1'].copy()
 models['p10-disc'] = cut(cyl('y', [0, 7.5, 0], 50, 15), cyl('y', [0, 15, 0], 32, 10))
