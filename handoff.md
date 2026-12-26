@@ -1,5 +1,9 @@
 # LearnEasy — Handoff Notes
 
+## Deployment is automatic (owner confirmed, 26 December 2026)
+
+- A push to `main` deploys the site. Older notes below about manual `npm run deploy` are out of date.
+
 ## 26 December class notes and exam papers (merged to main at the owner's request)
 
 - Examples 15 and 16 (Gauss-Jordan with free variables) added to the Gauss elimination page (English only).
@@ -403,7 +407,7 @@ then `npm run deploy`. Do not touch Cloudflare settings unless asked.
 | Phase 3: Content intake | IN PROGRESS — 16 checked topics live; 21 drafted placeholders hidden |
 | Phase 4: Offline / installable | DONE and deployed (owner phone check pending) |
 | Cloudflare hosting | LIVE at https://learneasy.omsenjalia.workers.dev |
-| Automatic deploy on git push | NOT connected (owner can do this in Cloudflare dashboard) |
+| Automatic deploy on git push | Connected (owner confirmed 26 December 2026) |
 
 Commits on `main`: `5860256` (start), `eabd293` (Phase 1), `95ce5b8` (Phase 2),
 `3d9b042` (Phase 4), `2ba510c` (Cloudflare deploy + Phase 3 runbook), `9d7c013` (Phase 3
