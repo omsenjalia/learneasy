@@ -110,6 +110,55 @@ for x in (30, 150):
 parts += [cyl('x', [100, 98, 110], 10, 200)]
 models['p13-assembly'] = cat(*parts)
 
+# Practical 1: one model per question (flat constructions are raised rods on the XY plane)
+def seg(a, b, r=0.6): return rod((a[0], a[1], 0), (b[0], b[1], 0), r)
+def dot(x, y, r=1.4): return tm.creation.icosphere(subdivisions=2, radius=r).apply_translation([x, y, 0])
+def loop(pts, r=0.6): return [seg(pts[i], pts[(i + 1) % len(pts)], r) for i in range(len(pts))]
+def ring(cx, cy, rad): return loop([(cx + rad * cos(t), cy + rad * sin(t)) for t in np.linspace(0, 2 * pi, 64, endpoint=False)])
+def divided(n):
+    p = [(30 * cos(2 * pi * i / n), 30 * sin(2 * pi * i / n)) for i in range(n)]
+    return cat(*ring(0, 0, 30), *[seg((0, 0), q, .35) for q in p], *[dot(*q, 2) for q in p])
+def dim(a, b, off):
+    a2, b2 = (a[0] + off[0], a[1] + off[1]), (b[0] + off[0], b[1] + off[1])
+    return [seg(a, a2, .25), seg(b, b2, .25), seg(a2, b2, .35), dot(*a2, 1), dot(*b2, 1)]
+
+step = [(105 / 7 * i * cos(radians(30)), 105 / 7 * i * sin(radians(30))) for i in range(8)]
+models['p1-q1'] = cat(seg((0, 0), (97, 0), .9), seg((0, 0), step[7]), *[seg(step[i], (97 / 7 * i, 0), .35) for i in range(1, 8)],
+                      *[dot(*step[i]) for i in range(1, 8)], *[dot(97 / 7 * i, 0) for i in range(8)])
+models['p1-q2'] = divided(8)
+models['p1-q3'] = divided(12)
+lines = [seg((0, 60), (80, 60), 1.4), seg((0, 50), (80, 50), .35)]
+lines += [seg((x, 40), (x + 7, 40), .7) for x in range(0, 80, 11)]
+lines += [seg((x, 30), (x + 14, 30), .35) for x in range(0, 70, 22)] + [seg((x + 17, 30), (x + 19, 30), .35) for x in range(0, 60, 22)]
+lines += [seg((x + 14, 20), (x + 16, 20), .35) for x in range(0, 44, 22)] + [seg((x, 20), (x + 11, 20), .35) for x in range(13, 57, 22)] + [seg((0, 20), (10, 20), 1.4), seg((70, 20), (80, 20), 1.4)]
+zz = [(i * 8, 10 + (3 if i % 2 else -3)) for i in range(11)]
+lines += [seg(zz[i], zz[i + 1], .35) for i in range(10)]
+models['p1-q4'] = cat(*lines)
+models['p1-q5'] = cut(join(box(0, 55, 0, 10, 0, 30), box(0, 20, 0, 30, 0, 30), cyl('x', [10, 30, 15], 15, 20)),
+                      cyl('x', [10, 30, 15], 7, 30), cyl('y', [42, 5, 15], 6, 20))
+block = Polygon([(0, 0), (50, 0), (50, 16), (40, 16), (40, 44), (50, 44), (50, 60), (0, 60)]).difference(disc(20, 30, 8))
+body = plate(block, 8); body.apply_translation([0, 0, -8])
+models['p1-q6'] = cat(body, *dim((0, 0), (50, 0), (0, -10)), *dim((0, 0), (0, 60), (-10, 0)), *dim((50, 16), (50, 44), (10, 0)))
+models['p1-q7'] = cat(body, *dim((0, 0), (20, 0), (0, -10)), *dim((0, 0), (50, 0), (0, -20)), *dim((0, 0), (0, 30), (-10, 0)), *dim((0, 0), (0, 60), (-20, 0)))
+stair = plate(Polygon([(0, 0), (60, 0), (60, 8), (40, 8), (40, 18), (30, 18), (30, 28), (16, 28), (16, 38), (0, 38)]), 10)
+stair.apply_translation([0, 0, -10])
+xs = [0, 16, 30, 40, 60]
+models['p1-q8'] = cat(stair, *[m for i in range(4) for m in dim((xs[i], 38), (xs[i + 1], 38), (0, 8))],
+                      *[m for i in range(1, 5) for m in dim((0, 0), (xs[i], 0), (0, -7 * i))])
+models['p1-q9'] = cat(cyl('x', [30, 0, 0], 20, 60), rod((-8, 0, 0), (68, 0, 0), .5),
+                      *dim((0, -20), (60, -20), (0, -10)), *dim((60, -20), (60, 20), (12, 0)))
+poly = []
+for n in range(3, 8):
+    R = 40 / (2 * sin(pi / n)); cy = R * cos(pi / n)
+    poly += loop([(R * cos(-pi / 2 - pi / n + 2 * pi * i / n), cy + R * sin(-pi / 2 - pi / n + 2 * pi * i / n)) for i in range(n)], .5) + [dot(0, cy)]
+models['p1-q10'] = cat(*poly)
+def pencil(z, core):
+    body = tm.creation.cylinder(radius=5, segment=[(0, 0, z), (80, 0, z)], sections=6)
+    tip = tm.creation.cone(radius=5, height=16, sections=6)
+    tip.apply_transform(tm.transformations.rotation_matrix(pi / 2, [0, 1, 0])); tip.apply_translation([80, 0, z])
+    return [body, tip, rod((92, 0, z), (100, 0, z), core)]
+models['p1-q11'] = cat(*pencil(0, .6), *pencil(18, 1.6))
+
 OUT.mkdir(parents=True, exist_ok=True)
 for name, mesh in models.items():
     mesh.unmerge_vertices()
