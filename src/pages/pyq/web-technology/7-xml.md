@@ -8,6 +8,10 @@ title: "PYQ: XML"
 
 Scores use these papers: Summer 2025, Summer 2026. Hardness is an AI estimate. Marks include both sides of an OR choice.
 
+:::caution
+Only 2 papers so far, so treat the scores as a rough guide.
+:::
+
 ## DTD and XML Schema
 
 **Asked 4 times, in 2 of 2 papers. Topic score: 6.3/10**

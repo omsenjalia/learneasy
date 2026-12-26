@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## EGD solution drawings (26 December 2026, branch `egd-drawings`)
+
+- `scripts/pyq_data/egd_drawings.py` draws 8 curve answers (needs matplotlib). Subjects with 2 papers show a "rough guide" note.
+- Still no drawings: projections, orthographic and isometric questions.
+
 ## PYQ check (26 December 2026, merged to main at the owner's request)
 
 - Image fixes applied; all 247 question parts from the 14 papers are on the PYQ pages.
@@ -20,7 +25,7 @@
 
 ## PYQ chapter pages (26 December 2026)
 
-- `scripts/make_pyq.py` generates `src/pages/pyq/` and `static/pyq/` (needs pypdf, Pillow, sympy, poppler). Edit the script, not the pages.
+- `scripts/make_pyq.py` generates `src/pages/pyq/` and `static/pyq/` (needs pypdf, Pillow, sympy, matplotlib, poppler). Edit the script, not the pages.
 - Maths-II: question crops and scores for all chapters; solutions for chapters 1 and 2 only.
 - Next: solutions for chapters 3 and 4, then BE, EGD, Web Technology, English.
 

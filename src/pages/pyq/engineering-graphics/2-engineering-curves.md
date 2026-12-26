@@ -8,6 +8,10 @@ title: "PYQ: Engineering curves"
 
 Scores use these papers: Summer 2025, Summer 2026. Hardness is an AI estimate. Marks include both sides of an OR choice.
 
+:::caution
+Only 2 papers so far, so treat the scores as a rough guide.
+:::
+
 ## Involute, spiral and loci
 
 **Asked 5 times, in 2 of 2 papers. Topic score: 8.7/10**
@@ -29,6 +33,10 @@ The curve is an **involute**. The string lies along AB with 105 mm free beyond B
 2. Take $60^\circ$ arcs about B, C, D, E, F with radii **105, 80, 55, 30, 5**. They give the path of G.
 3. Midpoint M is 65 from A, so 40 beyond B: draw radius **40** about B, then **15** about C. After that M lies on side CD and stops moving.
 
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S25-1c.png)
+
+*Check sizes against the steps; the picture is not to scale.*
+
 </details>
 
 ### Summer 2025, Q1(c) OR (6 marks)
@@ -45,6 +53,10 @@ The curve is an **involute**. The string lies along AB with 105 mm free beyond B
 
 **Curve:** Archimedean spiral.
 
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S25-1cOR.png)
+
+*Check sizes against the steps; the picture is not to scale.*
+
 </details>
 
 ### Summer 2026, Q2(a) (5 marks)
@@ -58,6 +70,10 @@ The curve is an **involute**. The string lies along AB with 105 mm free beyond B
 2. String length $=8\times40=320$ mm.
 3. Extend each side in turn and draw arcs with radii **40, 80, 120, 160, 200, 240, 280, 320** about successive corners.
 
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S26-2a.png)
+
+*Check sizes against the steps; the picture is not to scale.*
+
 </details>
 
 ### Summer 2026, Q2(c) (5 marks)
@@ -70,6 +86,10 @@ The curve is an **involute**. The string lies along AB with 105 mm free beyond B
 1. Radius vectors every $30^\circ$: 12 lines from O.
 2. Start at 15 mm and add 5 mm per line: $15, 20, 25, \ldots, 75$ mm (at $360^\circ$).
 3. Join the points with a smooth curve.
+
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S26-2c.png)
+
+*Check sizes against the steps; the picture is not to scale.*
 
 </details>
 
@@ -86,6 +106,10 @@ The link swings $40^\circ$ right, $80^\circ$ left, then $40^\circ$ back: $160^\c
 2. Divide the motion into 16 steps of $10^\circ$.
 3. P goes from 22 to 150 mm, so $128/16 = 8$ mm per step.
 4. Mark radius $22+8i$ on position $i$ in order (right, back through centre, left, back to centre) and join.
+
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S26-2cOR.png)
+
+*Check sizes against the steps; the picture is not to scale.*
 
 </details>
 
@@ -137,6 +161,10 @@ $a = 70,\ c = 50,\ b=\sqrt{70^2-50^2}=49$ mm.
 3. The point 70 from A is also 70 from B, so it is an **end of the minor axis**.
 4. There the **tangent** is parallel to AB and the **normal** is along the minor axis.
 
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S25-1b.png)
+
+*Check sizes against the steps; the picture is not to scale.*
+
 </details>
 
 ### Summer 2026, Q2(b) (5 marks)
@@ -151,5 +179,9 @@ Vertices 100 apart gives $a=50$. Directrices 150 apart gives $2a/e=150$, so $e=\
 1. Draw the major axis 100 and minor axis 74.5.
 2. **Arcs of circles (one half):** find foci with radius 50 from a minor axis end. Pick points between the foci; use their distances to the two vertices as radii from the foci.
 3. **Concentric circles (other half):** draw circles of radius 50 and 37.3, divide into equal angles, take horizontals from the small circle and verticals from the large one. Join where they meet.
+
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S26-2b.png)
+
+*Check sizes against the steps; the picture is not to scale.*
 
 </details>

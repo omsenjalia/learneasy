@@ -140,7 +140,7 @@ sol.update({
 ('S25','4(c)(i)'):["On $y=x^2$, $dz=(1+2ix)\\,dx$.",T(r"I=\int_0^1(x^2-ix^4)(1+2ix)\,dx"),"**Answer:** $\\dfrac23+\\dfrac{3}{10}i$"],
 ('S26','6(c)'):["Go along each side: from $0$ to $2$ gives $2$; from $2$ to $2+2i$ gives $4i$; from $2+2i$ back to $0$ gives $-2-2i$.","**Answer:** $2i$"]})
 
-from pyq_data import basic_electronics, engineering_graphics, web_technology, english
+from pyq_data import basic_electronics, engineering_graphics, web_technology, english, egd_drawings
 
 NAMES={'S25':"Summer 2025",'S26':"Summer 2026",'W24':"Winter 2024",'W25':"Winter 2025"}
 def paper_file(code,p):
@@ -214,6 +214,7 @@ for name,slug,code,chapters in subjects:
         rows.sort(key=lambda r:-r[0])
         o=["---",f"title: \"PYQ: {title}\"","---","","[All PYQ subjects](/pyq)","",f"# {name}: {ch}","",
            f"Scores use these papers: {used}. Hardness is an AI estimate. Marks include both sides of an OR choice.",""]
+        if N<=2: o+=[":::caution",f"Only {N} papers so far, so treat the scores as a rough guide.",":::",""]
         for score,t,h,qs,n,m,k,rep,mk in rows:
             o+=[f"## {t}","",f"**Asked {n} {'time' if n==1 else 'times'}, in {k} of {N} papers. Topic score: {score}/10**","",
                 "| Repeats | Hardness | Marks |","|---|---|---|",f"| {rep}/10 | {h}/10 | {mk}/10 ({m} marks) |",""]
@@ -221,6 +222,10 @@ for name,slug,code,chapters in subjects:
                 file=f"{p}-{short(label)}.png"
                 assert file.lower() not in seen,(name,file); seen.add(file.lower())
                 cut(code,p,boxes,f'static/pyq/{slug}/{file}')
+                if slug=='engineering-graphics' and (p,short(label)) in egd_drawings.DRAWINGS:
+                    egd_drawings.draw((p,short(label)),f'static/pyq/{slug}/sol-{file}')
+                    note=" Drawn to 1:5." if (p,short(label))==('S26','1c') else " Check sizes against the steps; the picture is not to scale."
+                    answer+=f"\n\n![Solution drawing](pathname:///pyq/{slug}/sol-{file})\n\n*{note.strip()}*"
                 o+=[f"### {NAMES[p]}, Q{label} ({marks} {'mark' if marks==1 else 'marks'})","",
                     f"![{NAMES[p]} question {label}](pathname:///pyq/{slug}/{file})","",
                     "<details>","<summary>Show solution</summary>","",answer,"","</details>",""]

@@ -8,6 +8,10 @@ title: "PYQ: Assembly and animation"
 
 Scores use these papers: Summer 2025, Summer 2026. Hardness is an AI estimate. Marks include both sides of an OR choice.
 
+:::caution
+Only 2 papers so far, so treat the scores as a rough guide.
+:::
+
 ## Assembly joints
 
 **Asked 1 time, in 1 of 2 papers. Topic score: 2.3/10**

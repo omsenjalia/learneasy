@@ -8,6 +8,10 @@ title: "PYQ: Introduction"
 
 Scores use these papers: Summer 2025, Summer 2026. Hardness is an AI estimate. Marks include both sides of an OR choice.
 
+:::caution
+Only 2 papers so far, so treat the scores as a rough guide.
+:::
+
 ## Standards, lines and dimensioning
 
 **Asked 4 times, in 2 of 2 papers. Topic score: 4.3/10**
@@ -61,5 +65,9 @@ Radius $100\pi = 314.2$ mm will not fit, so use scale **1:5**, giving $R = 62.8$
 1. Draw the diameter and the semicircle.
 2. With the compass at radius $R$, cut the arc from both ends. This gives the $60^\circ$ and $120^\circ$ points.
 3. Bisect each $60^\circ$ part to get six parts of $30^\circ$.
+
+![Solution drawing](pathname:///pyq/engineering-graphics/sol-S26-1c.png)
+
+*Drawn to 1:5.*
 
 </details>
