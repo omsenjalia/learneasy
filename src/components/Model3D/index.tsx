@@ -73,10 +73,30 @@ export default function Model3D({src, poster, alt, height = 360}: Props): React.
       )}
       {/* three.js is heavy: it downloads only when the viewer scrolls into view. */}
       <LazyMount height={height} label={labels.loading}>
-        <Viewer src={src} alt={alt} height={height} />
+        <OnScreen height={height}>
+          <Viewer src={src} alt={alt} height={height} />
+        </OnScreen>
       </LazyMount>
       {!src && <figcaption className={styles.note}>{labels.noModel}</figcaption>}
     </figure>
+  );
+}
+
+/** Phones allow only a few WebGL views at once, so off-screen viewers are removed. */
+function OnScreen({height, children}: {height: number; children: React.ReactNode}): React.JSX.Element {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), {
+      rootMargin: '150px',
+    });
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div ref={ref} style={{minHeight: height}}>
+      {visible && children}
+    </div>
   );
 }
 
@@ -133,10 +153,11 @@ function Viewer({src, alt, height}: {src?: string; alt: string; height: number})
           const box = new THREE.Box3().setFromObject(object);
           const size = box.getSize(new THREE.Vector3());
           const center = box.getCenter(new THREE.Vector3());
-          object.position.sub(center);
           const maxDim = Math.max(size.x, size.y, size.z) || 1;
           const scale = 3 / maxDim;
           object.scale.setScalar(scale);
+          // The offset has to be scaled too, or off-centre parts leave the view.
+          object.position.copy(center).multiplyScalar(-scale);
           controls.update();
           renderer.render(scene, camera);
         };
@@ -181,7 +202,7 @@ function Viewer({src, alt, height}: {src?: string; alt: string; height: number})
               meshes.forEach((mesh) => {
                 mesh.add(
                   new THREE.LineSegments(
-                    new THREE.EdgesGeometry(mesh.geometry, 25),
+                    new THREE.EdgesGeometry(mesh.geometry, 35),
                     new THREE.LineBasicMaterial({color: 0x000000}),
                   ),
                 );
@@ -226,6 +247,7 @@ function Viewer({src, alt, height}: {src?: string; alt: string; height: number})
           observer.disconnect();
           controls.dispose();
           renderer.dispose();
+          renderer.forceContextLoss();
           renderer.domElement.remove();
         };
       })

@@ -12,7 +12,7 @@ sources:
 
 From the 102ES Laboratory Manual.
 
-Assembly Modeling: Bottom-Up Approach
+- **Assembly Modeling:** Bottom-Up Approach
 
 ### Objective
 
@@ -21,7 +21,7 @@ Assembly Modeling: Bottom-Up Approach
 
 ### Theory
 
-Assembly File in Fusion 360
+**Assembly File in Fusion 360**
 
 An Assembly File in Fusion 360 (. f3d) contains a collection of parts or components that are brought together to form a complete assembly. Each part/component in the assembly is created as a separate file (. f3d or. f3d components) and later placed into the assembly environment. Once components are added, they can be positioned and constrained in various ways using assembly constraints.
 
@@ -29,7 +29,7 @@ In Fusion 360, the Assembly is organized using the Component files. These compon
 
 Differences between Top-Down and Bottom-Up Assembly Approaches
 
-1. Top-Down Assembly Approach:
+**1. Top-Down Assembly Approach:**
 
 In the top-down approach, the assembly is created by first defining the overall layout of the assembly and then designing the parts in place. This method uses an assembly environment as the base and creates parts by referencing assembly geometry or constraints.
 
@@ -37,7 +37,7 @@ Components are created with references to existing geometry from other parts or 
 
 This method is commonly used when the overall design of the assembly needs to be determined before designing individual parts.
 
-Advantages:
+**Advantages:**
 
 Better control over component relationships and fit.
 
@@ -45,7 +45,7 @@ Changes to the assembly will immediately reflect in the parts.
 
 Efficient for designs where components are tightly interdependent.
 
-Disadvantages:
+**Disadvantages:**
 
 High dependency on the assembly structure, which can be hard to manage for large assemblies.
 
@@ -53,13 +53,13 @@ Difficult to make individual changes to parts without impacting the assembly.
 
 Potential for performance issues if the assembly is too large or complex.
 
-2. Bottom-Up Assembly Approach:
+**2. Bottom-Up Assembly Approach:**
 
 In the bottom-up approach, parts are created independently first, saved as individual files, and then brought together in the assembly file. The assembly process involves placing components and applying constraints to position them relative to each other. This method is often used for larger or modular designs where each part can be created independently.
 
 Components are designed as standalone files, and once all parts are created, they are brought into the assembly environment. The parts are positioned using assembly constraints to ensure they interact correctly in the final product.
 
-Advantages:
+**Advantages:**
 
 Parts are created independently, which allows for easier management of individual files.
 
@@ -67,7 +67,7 @@ Easier to modify individual parts without impacting the entire assembly.
 
 Better suited for large or complex assemblies where parts are made by different teams.
 
-Disadvantages:
+**Disadvantages:**
 
 May require more effort to align and fit parts correctly once they are brought into the assembly.
 
@@ -75,43 +75,43 @@ Not as efficient when the design requires tight relationships between parts.
 
 Changes to one part may necessitate adjustments to the assembly or other components.
 
-Assembly Constraints in Fusion 360
+**Assembly Constraints in Fusion 360**
 
 In Fusion 360, Assembly Constraints are used to position and restrict the movement of components relative to one another. These constraints control the behavior and positioning of components, ensuring that they fit together and move as intended within the assembly. Below are some of the primary constraints in Fusion 360 that are similar to the ones in PTC Creo:
 
-Rigid: The Rigid joint icon joint type locks components together and removes all degrees of freedom.
+- **Rigid:** The Rigid joint icon joint type locks components together and removes all degrees of freedom.
 
-Revolute (Rotational): Allows a component to rotate about a defined axis. This constraint is used when components are meant to rotate in relation to one another. Example: A door hinge allows the door to rotate around its axis.
+- **Revolute (Rotational):** Allows a component to rotate about a defined axis. This constraint is used when components are meant to rotate in relation to one another. Example: A door hinge allows the door to rotate around its axis.
 
-Slider: Allows a component to slide along a linear path, restricting its movement to one degree of freedom. Example: A piston moving inside a cylinder.
+- **Slider:** Allows a component to slide along a linear path, restricting its movement to one degree of freedom. Example: A piston moving inside a cylinder.
 
-Ball (Spherical): A spherical joint that restricts movement to a single point but allows rotation in all directions around that point. Example: A ball joint in a robotic arm.
+- **Ball (Spherical):** A spherical joint that restricts movement to a single point but allows rotation in all directions around that point. Example: A ball joint in a robotic arm.
 
-Cylindrical: Combines both rotational and translational motion along a single axis. Example: A pin in a hinge that allows rotation around the pin while also allowing the components to move along the axis.
+- **Cylindrical:** Combines both rotational and translational motion along a single axis. Example: A pin in a hinge that allows rotation around the pin while also allowing the components to move along the axis.
 
-Pin-Slot: The Pin-Slot joint icon joint type lets a component rotate around one axis and move along a different axis.
+- **Pin-Slot:** The Pin-Slot joint icon joint type lets a component rotate around one axis and move along a different axis.
 
-Planar: The Planar joint type lets a component move along two axes and rotate around a single axis.
+- **Planar:** The Planar joint type lets a component move along two axes and rotate around a single axis.
 
-As-Built Joint: Used for components that are already placed in the assembly but were not initially constrained. It allows the user to define constraints based on the existing position of components.
+- **As-Built Joint:** Used for components that are already placed in the assembly but were not initially constrained. It allows the user to define constraints based on the existing position of components.
 
-Rigid Group: Ensures that the components in the group move as one solid unit without any relative motion between them.
+- **Rigid Group:** Ensures that the components in the group move as one solid unit without any relative motion between them.
 
-Tangency: Ensures two components are tangent to each other (e.g., a rotating wheel and a surface).
+- **Tangency:** Ensures two components are tangent to each other (e.g., a rotating wheel and a surface).
 
-Contact Sets: Defines when two bodies will make contact in a simulation scenario, which can be useful in assemblies where parts need to be designed for motion analysis or interference checking.
+- **Contact Sets:** Defines when two bodies will make contact in a simulation scenario, which can be useful in assemblies where parts need to be designed for motion analysis or interference checking.
 
-Creating an Assembly in Fusion 360 (Bottom-Up Approach)
+**Creating an Assembly in Fusion 360 (Bottom-Up Approach)**
 
-1. Create Individual Components:
+**1. Create Individual Components:**
 
 Start by creating each part in its own file.
 
 Each part is saved as a Component in Fusion 360.
 
-2. Create an Assembly File: Once all components are designed, create a new Assembly File (.f3d) in Fusion 360.
-3. Insert Components into the Assembly: Use the Insert command to place the components into the assembly file.
-4. Apply Constraints: Once components are placed, you can use the Mate, Flush, Revolute, or other constraints to define the relationships and positioning between the components. Check and Adjust:
+2. **Create an Assembly File:** Once all components are designed, create a new Assembly File (.f3d) in Fusion 360.
+3. **Insert Components into the Assembly:** Use the Insert command to place the components into the assembly file.
+4. **Apply Constraints:** Once components are placed, you can use the Mate, Flush, Revolute, or other constraints to define the relationships and positioning between the components. Check and Adjust:
 5. Once all constraints are applied, check for interference and motion issues. Adjust the constraints as necessary to ensure proper assembly behavior.
 
 ## From the lab manual

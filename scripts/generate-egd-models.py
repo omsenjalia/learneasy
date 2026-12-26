@@ -111,7 +111,7 @@ parts += [cyl('x', [100, 98, 110], 10, 200)]
 models['p13-assembly'] = cat(*parts)
 
 # Practical 1: one model per question (flat constructions are raised rods on the XY plane)
-def seg(a, b, r=0.6): return rod((a[0], a[1], 0), (b[0], b[1], 0), r)
+def seg(a, b, r=0.6): return rod((a[0], a[1], 0), (b[0], b[1], 0), r * 1.6)
 def dot(x, y, r=1.4): return tm.creation.icosphere(subdivisions=2, radius=r).apply_translation([x, y, 0])
 def loop(pts, r=0.6): return [seg(pts[i], pts[(i + 1) % len(pts)], r) for i in range(len(pts))]
 def ring(cx, cy, rad): return loop([(cx + rad * cos(t), cy + rad * sin(t)) for t in np.linspace(0, 2 * pi, 64, endpoint=False)])
