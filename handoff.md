@@ -1,10 +1,10 @@
 # LearnEasy — Handoff Notes
 
-## PYQ check and older paper codes (26 December 2026, branch `pyq-image-fixes`)
+## PYQ check (26 December 2026, branch `pyq-image-fixes`)
 
 - Image fixes applied; all 247 question parts from the 14 papers are on the PYQ pages.
-- `scripts/download_papers.py` now also saves old-code papers to `ref/exam-papers/older/` (27 files; not yet run).
-- Next: run it, then add matching older questions to the repeat counts. Owner to proofread solutions.
+- Owner said old-code papers can be ignored.
+- Next: owner to proofread solutions.
 
 ## PYQ audit and image fixes (26 December 2026, pushed to main at the owner's request)
 
@@ -16,7 +16,7 @@
 ## PYQ for all five theory subjects (26 December 2026, pushed to main at the owner's request)
 
 - `scripts/make_pyq.py` plus `scripts/pyq_data/` cover all 14 papers. Solutions are AI-written; the owner should proofread.
-- Next: fix bad image crops (mainly Web Technology and EGD), check at 360px, find older-code papers.
+- Next: fix bad image crops (mainly Web Technology and EGD), check at 360px.
 
 ## PYQ chapter pages (26 December 2026)
 
