@@ -8,6 +8,7 @@ scripts/generate-egd-figures.py from explicit millimetre dimensions.
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+raise SystemExit("Practicals are now edited by hand in docs/engineering-graphics-and-design-practicals/")
 DOCS = ROOT / "docs" / "engineering-graphics-and-design" / "practicals"
 IMG = "/img/engineering-graphics-and-design"
 

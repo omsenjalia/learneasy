@@ -10,12 +10,6 @@ export type SubjectUnit = {
   slug: string;
 };
 
-export type PracticalGroup = {
-  name: string;
-  slug: string;
-  items: {number: number; name: string}[];
-};
-
 export type Subject = {
   slug: string;
   name: string;
@@ -23,8 +17,6 @@ export type Subject = {
   /** Short line used on the home page card. */
   blurb: string;
   units: SubjectUnit[];
-  /** Only filled when prompt.md gives an official list (EGD). */
-  practicals?: PracticalGroup[];
 };
 
 export const subjects: Subject[] = [
@@ -97,35 +89,26 @@ export const subjects: Subject[] = [
       {number: 5, name: '3D geometric modelling', slug: '3d-geometric-modelling'},
       {number: 6, name: 'Assembly and animation', slug: 'assembly-and-animation'},
     ],
-    practicals: [
-      {
-        name: 'Part A: Sketchbook',
-        slug: 'part-a-sketchbook',
-        items: [
-          {
-            number: 1,
-            name: 'Introduction: geometric constructions, dimensioning, projections',
-          },
-          {number: 2, name: 'Orthographic views'},
-          {number: 3, name: 'Engineering curves'},
-          {number: 4, name: 'Projections of points and lines'},
-          {number: 5, name: 'Projections of planes'},
-          {number: 6, name: 'Isometric views and projections'},
-        ],
-      },
-      {
-        name: 'Part B: Fusion 360',
-        slug: 'part-b-fusion-360',
-        items: [
-          {number: 1, name: 'Sketch module'},
-          {number: 2, name: '2D sections with constraints'},
-          {number: 3, name: 'Extrude'},
-          {number: 4, name: 'Revolve'},
-          {number: 5, name: 'Holes, ribs, draft, shell'},
-          {number: 6, name: 'Pattern and mirror'},
-          {number: 7, name: 'Assembly modelling (bottom-up)'},
-        ],
-      },
+  },
+  {
+    slug: 'engineering-graphics-and-design-practicals',
+    name: 'EGD Practicals',
+    code: '102ES',
+    blurb: 'All 13 lab manual practicals: sketchbook and Fusion 360.',
+    units: [
+      {number: 1, name: "Constructions, dimensioning and projections", slug: 'introduction'},
+      {number: 2, name: "Orthographic views", slug: 'orthographic-views'},
+      {number: 3, name: "Engineering curves", slug: 'engineering-curves'},
+      {number: 4, name: "Projections of points and lines", slug: 'projections-of-points-and-lines'},
+      {number: 5, name: "Projections of planes", slug: 'projections-of-planes'},
+      {number: 6, name: "Isometric views and projections", slug: 'isometric-views'},
+      {number: 7, name: "Sketch module", slug: 'sketch-module'},
+      {number: 8, name: "2D sections with constraints", slug: '2d-sections-constraints'},
+      {number: 9, name: "Extrude", slug: 'extrude'},
+      {number: 10, name: "Revolve", slug: 'revolve'},
+      {number: 11, name: "Holes, ribs, draft and shell", slug: 'holes-ribs-draft-shell'},
+      {number: 12, name: "Pattern and mirror", slug: 'pattern-and-mirror'},
+      {number: 13, name: "Assembly modelling (bottom-up)", slug: 'assembly-bottom-up'},
     ],
   },
   {

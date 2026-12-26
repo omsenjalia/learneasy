@@ -1,0 +1,159 @@
+---
+title: "Practical 13: bottom-up assembly and simple animation"
+subject_code: 102ES
+unit: 13
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "102ES syllabus, Engineering Graphics and Design"
+  - "102ES laboratory manual (structure only; text and figures are not copied)"
+  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
+  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
+---
+
+## What you'll learn
+
+- **Aim:** Assemble separate parts with joints and make a short exploded-view animation.
+- How to lay out the work cleanly and show the construction, not just the answer.
+- Which errors a teacher looks for when checking this sheet.
+
+**Syllabus reference:** 102ES practical work.
+
+## Why it matters
+
+A short animation explains assembly order faster than a long written instruction.
+
+## Before you start
+
+- Practical 11: finished bracket, pin and washer models.
+- Unit 6 theory: bottom-up assembly, joints and keyframes.
+
+## The core idea
+
+:::info[LearnEasy:]
+Make each part on its own first, then fit them together like a puzzle.
+:::
+
+In a bottom-up assembly, each part is modelled first and then inserted into an assembly file. Joints remove the movements that should not happen while leaving the real movement free. An animation records key positions so the assembly action can be shown to others.
+
+## Step by step
+
+### 1. Insert and ground the first part
+
+Insert the bracket first and make it the ground part. Check that all parts use millimetres.
+
+![Bracket, pin and washer shown in assembly order](/img/engineering-graphics-and-design/06-assembly/01-exploded-assembly.svg)
+
+*Figure 1 — The bracket is the ground; the pin and washer are added around its hole.*
+
+### 2. Join the pin to the bracket
+
+Select the pin's cylindrical face and the hole's face. Apply a revolute joint about the shared axis so the pin can turn but cannot slide sideways.
+
+![Coincident face and concentric axis mates](/img/engineering-graphics-and-design/06-assembly/02-mates.svg)
+
+*Figure 2 — A concentric axis keeps the pin centred in the hole.*
+
+### 3. Add the washer
+
+Mate the washer's flat face to the bracket face and make its axis concentric with the pin. Test by dragging: only the intended movement should remain.
+
+![Coincident and concentric mates used to place a washer](/img/engineering-graphics-and-design/06-assembly/02-mates.svg)
+
+*Figure 3 — One mate removes one unwanted movement.*
+
+### 4. Animate the exploded view
+
+Set a start keyframe with all parts together, then move the pin 40 mm along the axis and the bracket 20 mm the other way for the end keyframe. Play the motion and check that nothing passes through another part.
+
+![Four keyframes of an exploded assembly over three seconds](/img/engineering-graphics-and-design/06-assembly/03-animation-keyframes.svg)
+
+*Figure 4 — Keyframes store the start and end positions; the software fills in between them.*
+
+## Worked examples
+
+### Example 1 — Assemble a bracket and a 10 mm pin with a revolute joint
+
+**Step 1.** Insert the bracket and fix it as ground.
+
+**Step 2.** Insert the pin and select the two cylindrical faces.
+
+**Step 3.** Apply a revolute joint about the hole axis.
+
+**Step 4.** Drag the pin to confirm it rotates in place and stays inside the hole.
+
+**Step 5.** Set two keyframes that slide the pin 40 mm out and return it.
+
+## See it
+
+An assembly file with three named parts, correct joints, no collisions and a short exploded-view animation.
+
+## Common mistakes
+
+:::warning[Common mistake]
+Giving two joints that both fix the same movement.
+:::
+
+:::warning[Common mistake]
+Choosing the moving part as ground so the whole assembly shifts.
+:::
+
+:::warning[Common mistake]
+Animating every part at once so the action is hard to follow.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
+:::
+
+## Quick recap
+
+- First inserted part becomes the ground.
+- One joint per real freedom.
+- Keyframes record start and end positions.
+
+## Practice questions
+
+Likely viva questions for this practical.
+
+<details>
+<summary>1. What is a bottom-up assembly?</summary>
+
+Each part is modelled separately first, then inserted and joined.
+
+</details>
+
+<details>
+<summary>2. Which joint lets a pin turn in a hole?</summary>
+
+A revolute joint about the shared axis.
+
+</details>
+
+<details>
+<summary>3. Why start an animation with an exploded view?</summary>
+
+Straight movement along one axis shows the part order clearly.
+
+</details>
+
+## From the lab manual
+
+Questions and figures from the 102ES Lab Manual (BVM), prepared by Prof. Priyank B Machhi.
+
+![Lab manual figure, page 52](/img/engineering-graphics-and-design-practicals/page-52.jpg)
+
+![Lab manual figure, page 53](/img/engineering-graphics-and-design-practicals/page-53.jpg)
+
+![Lab manual figure, page 54](/img/engineering-graphics-and-design-practicals/page-54.jpg)
+
+![Lab manual figure, page 55](/img/engineering-graphics-and-design-practicals/page-55.jpg)
+
+## Sources
+
+- 102ES syllabus (BVM), Engineering Graphics and Design.
+- 102ES laboratory manual — exercise order used as a structure guide only.
+- N.D. Bhatt, Engineering Drawing, Charotar — construction rules checked against this text.
+- Figures generated from millimetre dimensions by scripts/generate-egd-figures.py.

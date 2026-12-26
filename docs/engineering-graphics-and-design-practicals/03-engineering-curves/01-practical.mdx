@@ -1,0 +1,174 @@
+---
+title: "Practical 3: engineering curves"
+subject_code: 102ES
+unit: 3
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "102ES syllabus, Engineering Graphics and Design"
+  - "102ES laboratory manual (structure only; text and figures are not copied)"
+  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
+  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
+---
+
+## What you'll learn
+
+- **Aim:** Construct an ellipse, a cycloid, an involute and a spiral with instruments.
+- How to lay out the work cleanly and show the construction, not just the answer.
+- Which errors a teacher looks for when checking this sheet.
+
+**Syllabus reference:** 102ES practical work.
+
+## Why it matters
+
+Gear teeth, cams and arches use these curves. An error in the division count changes the shape completely.
+
+## Before you start
+
+- Unit 2 theory: conics, cycloids, involutes and spirals.
+- Compass, divider, set square and a smooth pencil for the final curve.
+
+## The core idea
+
+:::info[LearnEasy:]
+Mark dots one by one using the rule of the curve, then join them smoothly.
+:::
+
+Each curve comes from one moving-point rule. The construction marks many positions of that point and joins them with a smooth freehand line. Equal divisions on the moving parts must match each other, or the curve will be wrong.
+
+## Step by step
+
+### 1. Ellipse by concentric circles
+
+Draw major axis 100 mm and minor axis 60 mm. Draw the two circles, divide them into twelve equal parts and project each crossing point.
+
+![Ellipse construction from concentric circles with twelve divisions](/img/engineering-graphics-and-design/02-engineering-curves/01-ellipse-concentric.svg)
+
+*Figure 1 — The horizontal from the inner circle and the vertical from the outer circle meet on the ellipse.*
+
+### 2. Cycloid of a 20 mm radius circle
+
+Draw a base line $125.7$ mm long. Divide it and the rolling circle into twelve equal parts, then locate the point at each rolled position.
+
+![Cycloid arch with the generating circle in five rolled positions](/img/engineering-graphics-and-design/02-engineering-curves/04-cycloid.svg)
+
+*Figure 2 — One arch is $2\pi r = 125.7$ mm wide for a 20 mm radius.*
+
+### 3. Involute of a 25 mm radius circle
+
+Draw a tangent equal to the circumference, divide it and the circle into twelve parts, then mark the end of the unwound thread at each position.
+
+![Involute of a circle with tangent construction lines](/img/engineering-graphics-and-design/02-engineering-curves/05-involute.svg)
+
+*Figure 3 — The thread length grows by one twelfth of the circumference at each step.*
+
+### 4. Archimedean spiral
+
+Divide one full turn into twelve angles of 30°. Let the radius fall from 60 mm to 20 mm in twelve equal steps of $3\frac{1}{3}$ mm.
+
+![Archimedean spiral with twelve radius divisions](/img/engineering-graphics-and-design/02-engineering-curves/06-spiral.svg)
+
+*Figure 4 — Equal angular steps give equal radial steps.*
+
+### 5. Draw tangents and normals
+
+At the requested point, draw the normal first, then a short perpendicular tangent. Keep both thin and label them.
+
+## Worked examples
+
+### Example 1 — Locate one point of a cycloid at division 3
+
+**Step 1.** Set the rolling-circle radius to 20 mm and the base length to $125.7$ mm.
+
+**Step 2.** Divide both into twelve equal parts and number them 0 to 12.
+
+**Step 3.** For division 3, put the new circle centre above the third base division.
+
+**Step 4.** Rotate the original point by $3/12$ of a turn and project its height to the new centre.
+
+**Step 5.** Mark the point and join it smoothly to its neighbours.
+
+## See it
+
+Four correct curves with all division lines visible, smooth finished outlines and correctly drawn tangent and normal where asked.
+
+## Common mistakes
+
+:::warning[Common mistake]
+Joining plotted points with a ruler instead of a smooth curve.
+:::
+
+:::warning[Common mistake]
+Using different numbers of divisions on the circle and the straight line.
+:::
+
+:::warning[Common mistake]
+Forgetting that the cycloid's base length is the circumference $2\pi r$.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
+:::
+
+## Quick recap
+
+- Match the divisions on the circle and the line.
+- Join points with a smooth curve, never straight segments.
+- A cycloid arch is $2\pi r$ wide.
+
+## Practice questions
+
+Likely viva questions for this practical.
+
+<details>
+<summary>1. What is the width of one cycloid arch for a 20 mm radius?</summary>
+
+$2\pi r \approx 125.7$ mm, one full circumference of the rolling circle.
+
+</details>
+
+<details>
+<summary>2. What is the normal to an involute at a point?</summary>
+
+The tangent to the base circle at the point where the thread leaves it.
+
+</details>
+
+<details>
+<summary>3. How do you draw an Archimedean spiral?</summary>
+
+Divide the turn into equal angles and reduce the radius by equal amounts at each angle.
+
+</details>
+
+## From the lab manual
+
+Questions and figures from the 102ES Lab Manual (BVM), prepared by Prof. Priyank B Machhi.
+
+1. Draw a straight line AB of any length. Mark a point F, 60 mm from AB. Trace the path of a point P moving in such a way, that the ratio of its distance from the point F, to its distance from AB is 2:3. Name the curve formed. Draw a normal and a tangent to the curve at a point on it, 48 mm from F. (Refer Fig 6-2)
+2. Draw a hyperbola having eccentricity 7:5, the vertex V of which is at a distance of 25mm from the directrix AB. Find at least 8 points to draw the curve. Find the distance of the focus F from the directrix. Also, draw a normal and a tangent to the curve at a distance 52mm from the focus.
+3. Draw a parabola, given the distance between its focus F and directrix DD as 50 mm. Also, draw a normal and a tangent to the curve at a distance 35mm from the focus.
+4. Two fixed points A and B are 96 mm apart. Trace the complete path of a point P moving (in same plane as that of A and B) in such a way that the sum of its distances from A and B is always the same and equal to 132 mm. Use arcs of circles method for drawing it. Draw a normal and a tangent to the curve at point 70 mm from point A.(Refer Fig. 6-4 – NDB)
+5. Two points M and N are 120 mm apart. A point L is 90 mm from M and 60 mm from N. Draw an ellipse passing through point L. Draw a Tangent and Normal passing through L. Draw the ellipse using the concentric circles method. Consider points M and N as the foci of the ellipse. (Refer
+6. The foci of an ellipse are 120 mm apart. The minor axis is 80 mm long. Determine the length of major axis and draw ellipse by rectangle method. Locate a point M on the ellipse having a distance of 50 mm from the center and draw the normal and tangent to the ellipse at this point. (Refer Fig.6-7 - NDB)
+7. Construct an ellipse in a parallelogram 130 mm X 90 mm sides. Take included angles of the parallelogram as 120˚ and 60˚. Determine its major and minor axis.
+8. A ball thrown up in the air reaches a maximum height of 45 meters and travels a horizontal distance of 75 meters. Trace the path of the ball, by Rectangle Method, assuming it parabolic.
+9. Two straight lines OA and OB make an angle of 75° between them. P is a point 40 mm from OA and 50 mm from OB. Draw a hyperbola through P with OA and OB as asymptotes, marking at least 8 points. (Refer Fig. 6-24 – NDB)
+10. A circle of 50 mm diameter rolls along a straight line without slipping. Draw a curve traced out by a point P on the circumference, for one revolution of the circle. Name the curve formed. Draw a tangent to the curve at a point on it, 40 mm from directing line. (Ref. Fig.6-29 NDB)
+11. Draw and name the curve traced by a point on the perimeter of 50 mm diameter circle if it rolls by one revolution outside the circle with 150 mm diameter. Also draw a normal and a tangent on the curve at a point 105 mm from the center of the directing circle. (Refer Fig. 6-34 NDB)
+12. Construct a hypocycloid, rolling circle, 75 mm diameter and directing circle, 300 mm diameter. Draw a tangent to it at a point 100 mm from the center of the directing circle. (Refer Fig. 6- 35, also study Fig. 6-36 - NDB)
+13. Link OA, 100 mm long rotates about O in anti-clockwise direction. A point P on the link, 16 mm from O, moves and reaches the end A, while the link has rotated through 2/5 revolution. Assuming the movement of the link and the point uniform, trace the path of the point P.
+14. Construct an Archimedean Spiral of 1.5 convolution, the greatest and the least radii being 60 mm and 6 mm respectively. (Refer Fig. 6-63 NDB)
+15. Draw a triangle ABC with AB = 30 mm, AC = 40 mm and ∠ BAC = 45°. B and C are the points on the Archimedean spiral of one convolution, of which A is the pole. Find the initial line and draw the complete spiral.
+16. A link 120 mm long, swings on a pivot O from its vertical position of rest to the right through an angle of 75° and returns to its initial position at uniform velocity. During that period, a point P moving with a uniform speed along the link from a point at a distance of 20 mm from O, reaches the end of the link. Draw the locus of the point P.
+17. Draw an involute of a regular pentagon of 25 mm side.
+18. Draw an involute of a circular arc which subtends an angle of 90° at the center of the circle of diameter 120 mm.
+
+## Sources
+
+- 102ES syllabus (BVM), Engineering Graphics and Design.
+- 102ES laboratory manual — exercise order used as a structure guide only.
+- N.D. Bhatt, Engineering Drawing, Charotar — construction rules checked against this text.
+- Figures generated from millimetre dimensions by scripts/generate-egd-figures.py.

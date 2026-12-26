@@ -73,36 +73,6 @@ export default function Roadmap(): React.JSX.Element {
                 })}
               </ul>
 
-              <h3 className={styles.practicalsTitle}>
-                <Translate id="roadmap.practicals">Practicals</Translate>
-              </h3>
-              {subject.practicals ? (
-                <ul className={styles.unitList}>
-                  {subject.practicals.map((group) => (
-                    <li key={group.slug} className={styles.unit}>
-                      <div className={styles.unitHead}>
-                        <span className={styles.unitName}>{group.name}</span>
-                        <span className={styles.badgeSoon}>
-                          <Translate id="roadmap.comingSoon">Coming soon</Translate>
-                        </span>
-                      </div>
-                      <ul className={styles.topicList}>
-                        {group.items.map((item) => (
-                          <li key={item.number} className={styles.practicalItem}>
-                            {item.number}. {item.name}
-                          </li>
-                        ))}
-                      </ul>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className={styles.empty}>
-                  <Translate id="roadmap.practicalsSoon">
-                    Practical list will be added later.
-                  </Translate>
-                </p>
-              )}
             </section>
           );
         })}

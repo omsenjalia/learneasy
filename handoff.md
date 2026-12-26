@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## EGD Practicals subject (26 December 2026, pushed to main at the owner's request)
+
+- 13 practicals moved to their own subject, one chapter each, with lab manual questions and page images added (credit: Prof. P. B. Machhi).
+- Practical URLs changed. Owner to check the professor is happy for figures to be public. Worked solutions are not written for every question.
+
 ## BE videos (26 December 2026, pushed to main at the owner's request)
 
 - Videos on 7 of 8 BE subtopic pages; none yet for series/parallel sources. Nobody has watched them.

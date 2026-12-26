@@ -1,0 +1,161 @@
+---
+title: "Practical 11: holes, ribs, draft and shell"
+subject_code: 102ES
+unit: 11
+status: checked
+last_checked: "2026-12-22"
+sources:
+  - "102ES syllabus, Engineering Graphics and Design"
+  - "102ES laboratory manual (structure only; text and figures are not copied)"
+  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
+  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
+---
+
+## What you'll learn
+
+- **Aim:** Modify a base solid with holes, ribs, draft and shell.
+- How to lay out the work cleanly and show the construction, not just the answer.
+- Which errors a teacher looks for when checking this sheet.
+
+**Syllabus reference:** 102ES practical work.
+
+## Why it matters
+
+These features turn a simple block into a part that can actually be assembled and made.
+
+## Before you start
+
+- Practical 9: a finished extruded base feature.
+- Unit 5 theory: hole, rib, fillet, chamfer, draft and shell.
+
+## The core idea
+
+:::info[LearnEasy:]
+These are finishing touches: drill a hole, add a support wall, tilt a side, or scoop out the inside.
+:::
+
+Base features make the main shape. Engineering features then add the details a real part needs: holes for fasteners, ribs for strength, draft so a casting can leave its mould, and shell to hollow a solid. Add them after the base solid is correct.
+
+## Step by step
+
+### 1. Add a hole
+
+Place a 16 mm diameter hole through the base at the marked centre. Use a centre point or dimension to locate it, not a click by eye.
+
+![A tapered part with a 16 mm hole and a 3 degree draft angle](/img/engineering-graphics-and-design/practicals/04-hole-and-draft.svg)
+
+*Figure 1 — The centre mark fixes the hole position; the diameter fixes its size.*
+
+### 2. Add draft
+
+Apply a 3° draft to the side faces of the cast part. Keep the top and bottom faces where they are and let the software taper the sides.
+
+![Drafted side faces with a 36 mm top and 32 mm bottom width](/img/engineering-graphics-and-design/practicals/04-hole-and-draft.svg)
+
+*Figure 2 — Draft makes the top 36 mm and the bottom 32 mm wide in this example.*
+
+### 3. Add a rib
+
+Sketch the rib on a plane through the hole axis and extrude it symmetrically. A 6 mm rib stiffens the wall without adding a heavy block.
+
+![Hollow bracket showing a stiffening rib](/img/engineering-graphics-and-design/05-3d-modelling/05-shell-rib.svg)
+
+*Figure 3 — The rib is thin and follows the load path between two faces.*
+
+### 4. Apply shell
+
+Keep the outer faces that must stay and set a 3 mm wall thickness. Check that the inside is hollow and no outer face was removed by mistake.
+
+![Hollowed bracket with uniform walls](/img/engineering-graphics-and-design/05-3d-modelling/05-shell-rib.svg)
+
+*Figure 4 — Shell removes material inward from the faces that were not kept.*
+
+### 5. Compare edge finishes
+
+Apply a fillet or chamfer to one sharp edge only after the main features are correct. Name each feature in the timeline.
+
+![Comparison of a sharp edge, a chamfer and a fillet](/img/engineering-graphics-and-design/05-3d-modelling/04-fillet-chamfer.svg)
+
+*Figure 5 — A chamfer is flat; a fillet is curved.*
+
+## Worked examples
+
+### Example 1 — Add a 16 mm hole and a 3 mm shell to a bracket
+
+**Step 1.** Start from the finished base bracket.
+
+**Step 2.** Locate the hole centre with dimensions and make the hole 16 mm in diameter.
+
+**Step 3.** Select the outer faces to keep and apply shell at 3 mm.
+
+**Step 4.** Add a 6 mm rib between the base and the upright wall.
+
+**Step 5.** Check that the hole still passes through both walls and name each feature.
+
+## See it
+
+A modified solid with a named hole, shell, rib and draft feature, and no unintended gaps.
+
+## Common mistakes
+
+:::warning[Common mistake]
+Adding shell before the base shape is finished.
+:::
+
+:::warning[Common mistake]
+Placing a hole by eye instead of locating it with a dimension.
+:::
+
+:::warning[Common mistake]
+Applying fillet to every edge at once and hiding the useful shape.
+:::
+
+## Exam alert
+
+:::danger[Exam alert]
+Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
+:::
+
+## Quick recap
+
+- Add big features first, small details last.
+- A hole needs a located centre and a diameter.
+- Shell keeps chosen faces and removes thickness inward.
+
+## Practice questions
+
+Likely viva questions for this practical.
+
+<details>
+<summary>1. Which feature hollows a solid by keeping selected faces?</summary>
+
+Shell.
+
+</details>
+
+<details>
+<summary>2. Why is draft needed on a casting?</summary>
+
+It slopes the sides so the part can be removed from the mould.
+
+</details>
+
+<details>
+<summary>3. What does a rib do?</summary>
+
+It adds strength with a thin wall rather than a thick block.
+
+</details>
+
+## From the lab manual
+
+Questions and figures from the 102ES Lab Manual (BVM), prepared by Prof. Priyank B Machhi.
+
+![Lab manual figure, page 44](/img/engineering-graphics-and-design-practicals/page-44.jpg)
+
+## Sources
+
+- 102ES syllabus (BVM), Engineering Graphics and Design.
+- 102ES laboratory manual — exercise order used as a structure guide only.
+- N.D. Bhatt, Engineering Drawing, Charotar — construction rules checked against this text.
+- Figures generated from millimetre dimensions by scripts/generate-egd-figures.py.
