@@ -1,5 +1,12 @@
 # LearnEasy — Handoff Notes
 
+## PYQ audit and image fixes (26 December 2026, pushed to main at the owner's request)
+
+- Checked all 14 papers against the pages: 247 question parts, none missing.
+- Fixed wrong, blank and clipped question images (worst: Web Technology and EGD). Boxes live in `scripts/`.
+- Not built: dependencies could not be installed; Markdown pages are unchanged. No 360px check.
+- Older codes (e.g. HS101, BS105, ES101) are listed in `ref/exam-papers/index/` (2018-2024). Subjects unconfirmed; papers not downloaded (site blocked here).
+
 ## PYQ for all five theory subjects (26 December 2026, pushed to main at the owner's request)
 
 - `scripts/make_pyq.py` plus `scripts/pyq_data/` cover all 14 papers. Solutions are AI-written; the owner should proofread.

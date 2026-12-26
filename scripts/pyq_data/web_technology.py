@@ -6,7 +6,7 @@ def L(p, t, b): return (p, 80, t, 620, b)
 
 CHAPTERS = [
 ("1. Web server and HTTP", [("HTTP protocol, requests and responses", 4, [
-q("S26","1(b)",4,(1,775,590,1262,660), """
+q("S26","1(b)",4,(1,725,590,1262,656), """
 **HTTP** is the request-response protocol between a client (browser) and a server. The client connects, sends a request, the server sends a response. It is **stateless**.
 
 | GET | POST |
@@ -26,11 +26,11 @@ Host: example.com
 
 ("2. Web design", [
 ("Web design issues", 3, [
-q("S25","2(a) OR",4,L(2,132,205), """
+q("S25","2(a) OR",4,(2,65,149,620,200), """
 - **Page layout:** arrange header, navigation, content and footer consistently; keep enough white space; work on small screens.
 - **Linking:** use clear link text, consistent menus, a way back home and no broken links. Links can be internal, external or anchors.
 - **Sitemap:** a plan or page listing all pages and how they connect. It helps visitors find pages and helps search engines index them."""),
-q("S26","2(a) OR",4,L(2,110,150), """
+q("S26","2(a) OR",4,(2,65,121,620,156), """
 **Web design** is planning the look, layout, content and navigation of a website.
 
 **Main issues:**
@@ -41,7 +41,7 @@ q("S26","2(a) OR",4,L(2,110,150), """
 5. Navigation, linking and sitemap.
 6. Readable content and accessibility.""")]),
 ("Web browser architecture", 4, [
-q("S25","2(b)",4,L(2,197,220), """
+q("S25","2(b)",4,(2,65,199,620,227), """
 | Part | Job |
 |---|---|
 | User interface | Address bar, buttons, tabs |
@@ -56,7 +56,7 @@ q("S25","2(b)",4,L(2,197,220), """
 
 ("3. HTML", [
 ("Tags: tables, lists, images, fonts and footer", 4, [
-q("S25","1(a)",7,(1,725,365,1262,622), """
+q("S25","1(a)",7,(1,725,370,1262,619), """
 ```html
 <!DOCTYPE html>
 <html>
@@ -75,7 +75,7 @@ q("S25","1(a)",7,(1,725,365,1262,622), """
 </body>
 </html>
 ```"""),
-q("S26","1(a)",7,(1,740,362,1262,578), """
+q("S26","1(a)",7,(1,725,362,1262,582), """
 ```html
 <!DOCTYPE html>
 <html>
@@ -95,14 +95,14 @@ q("S26","1(a)",7,(1,740,362,1262,578), """
 </html>
 ```""")]),
 ("Document structure and DOCTYPE", 3, [
-q("S25","2(a)",4,L(2,108,148), """
+q("S25","2(a)",4,(2,65,105,620,139), """
 `<!DOCTYPE>` is a declaration on the first line that tells the browser which HTML version the page uses, so it renders in standards mode.
 
 **Types:**
 - HTML5: `<!DOCTYPE html>`
 - HTML 4.01: Strict, Transitional, Frameset
 - XHTML 1.0: Strict, Transitional, Frameset (and XHTML 1.1)"""),
-q("S26","2(a)",4,L(2,70,118), """
+q("S26","2(a)",4,(2,65,61,620,113), """
 ```html
 <!DOCTYPE html>
 <html>
@@ -120,7 +120,7 @@ q("S26","2(a)",4,L(2,70,118), """
 - `<body>`: everything the visitor sees.""")])]),
 
 ("4. HTML5", [("HTML5 features", 4, [
-q("S25","1(b)",4,(1,765,620,1262,650), """
+q("S25","1(b)",4,(1,725,618,1262,652), """
 1. Semantic tags: `header`, `nav`, `section`, `article`, `footer`.
 2. `audio` and `video` without plugins.
 3. `canvas` and SVG drawing.
@@ -128,7 +128,7 @@ q("S25","1(b)",4,(1,765,620,1262,650), """
 5. Local storage and session storage.
 6. Geolocation, drag and drop, web workers, offline support.
 7. Simple `<!DOCTYPE html>`."""),
-q("S26","2(c)",7,L(2,188,275), """
+q("S26","2(c)",7,(2,65,197,620,279), """
 **Features:** semantic tags, audio and video, canvas, new form controls, local storage, geolocation.
 
 ```html
@@ -162,14 +162,14 @@ q("S26","2(c)",7,L(2,188,275), """
 
 ("5. Style sheets (CSS)", [
 ("Inline, internal and external CSS", 3, [
-q("S25","1(c) OR",4,[(1,880,838,1010,856), L(2,65,108)], """
+q("S25","1(c) OR",4,(2,65,59,620,111), """
 ```html
 <p style="color: red;">Inline</p>
 <style> p { color: red; } </style>              <!-- internal -->
 <link rel="stylesheet" href="style.css">        <!-- external -->
 ```
 **External CSS is more efficient:** one file styles every page, the browser caches it, pages are smaller and one edit changes the whole site. Inline CSS repeats on each element and is hard to maintain."""),
-q("S26","1(c) OR",4,(1,775,730,1262,808), """
+q("S26","1(c) OR",4,(1,725,727,1262,810), """
 | | Inline | Internal | External |
 |---|---|---|---|
 | Where | `style` attribute | `<style>` in head | `.css` file |
@@ -184,31 +184,31 @@ q("S26","1(c) OR",4,(1,775,730,1262,808), """
 @media (max-width: 600px) { .menu { display: none; } }
 ```""")]),
 ("Box model", 3, [
-q("S25","4(b)",4,L(2,775,830), """
+q("S25","4(b)",4,(2,65,799,620,836), """
 From inside out: **content, padding, border, margin**. Draw four nested boxes.
 
 ```css
 div { width: 200px; padding: 10px; border: 2px solid; margin: 20px; }
 ```
 By default the visible width is $200 + 2(10) + 2(2) = 224$ px, plus 20 px margin on each side. With `box-sizing: border-box`, the 200 px includes padding and border. So the box model decides element size and spacing."""),
-q("S26","2(b)",4,L(2,170,188), """
+q("S26","2(b)",4,(2,65,168,620,190), """
 Every element is a box: **content** (text or image), **padding** (space inside the border), **border**, and **margin** (space outside). Total width = width + left and right padding, border and margin. `box-sizing: border-box` keeps padding and border inside the width.""")]),
 ("Text alignment and backgrounds", 2, [
-q("S26","4(b)",4,L(2,765,815), """
+q("S26","4(b)",4,(2,65,764,620,815), """
 **Answer:** four main text alignments with `text-align`: **left, right, center, justify**.
 
 Background image repetition is controlled by **`background-repeat`**: `repeat` (default), `repeat-x`, `repeat-y`, `no-repeat`.""")])]),
 
 ("6. JavaScript and DHTML", [
 ("Events and DHTML", 5, [
-q("S25","3(b)",4,L(2,540,568), """
+q("S25","3(b)",4,(2,65,537,620,572), """
 `onmouseover` fires when the pointer enters an element and `onmouseout` when it leaves. JavaScript changes `element.style` inside the handler.
 
 ```html
 <p id="t" onmouseover="this.style.color='red'; this.style.fontSize='24px';"
           onmouseout="this.style.color='black'; this.style.fontSize='16px';">Hover me</p>
 ```"""),
-q("S25","4(c) OR",7,(2,765,370,1262,398), """
+q("S25","4(c) OR",7,(2,760,163,1262,206), """
 **DHTML** is HTML, CSS, JavaScript and the DOM used together to change a page **after** it loads. Plain HTML is static. HTML gives structure, CSS gives style, JavaScript reacts to events and changes both through the DOM.
 
 ```html
@@ -216,7 +216,7 @@ q("S25","4(c) OR",7,(2,765,370,1262,398), """
 <button onclick="var p=document.getElementById('m');
   p.innerHTML='Changed!'; p.style.color='blue';">Change</button>
 ```"""),
-q("S26","4(a)",4,L(2,735,765), """
+q("S26","4(a)",4,(2,65,732,620,764), """
 **onclick** (mouse click) and **onkeyup** (key released):
 
 ```html
@@ -225,7 +225,7 @@ q("S26","4(a)",4,L(2,735,765), """
 <p id="o"></p>
 ```
 Others: `onload`, `onchange`, `onsubmit`, `onmouseover`."""),
-q("S26","4(c) OR",7,(2,785,180,1262,272), """
+q("S26","4(c) OR",7,(2,775,182,1262,277), """
 **DHTML** changes a page without reloading, using HTML, CSS, JavaScript and the DOM. Features: dynamic content, dynamic styles, positioning and event handling.
 
 ```html
@@ -245,7 +245,7 @@ function change() {
 </body></html>
 ```""")]),
 ("Forms, validation and programs", 7, [
-q("S25","2(c)",7,L(2,230,428), """
+q("S25","2(c)",7,(2,65,227,620,436), """
 ```html
 <!DOCTYPE html>
 <html><head><style>
@@ -271,7 +271,7 @@ function show() {
 </script>
 </body></html>
 ```"""),
-q("S25","3(c)",7,L(2,567,765), """
+q("S25","3(c)",7,(2,65,572,620,773), """
 **index.html**
 ```html
 <label>Name</label> <input id="n"><br>
@@ -292,7 +292,7 @@ function calc(op) {
 }
 </script>
 ```"""),
-q("S25","4(a)",4,L(2,765,790), """
+q("S25","4(a)",4,(2,65,766,620,803), """
 ```html
 <form onsubmit="return check()">
   Name: <input id="n"><br>
@@ -313,7 +313,7 @@ function check() {
 }
 </script>
 ```"""),
-q("S25","4(c)",7,(2,765,68,1262,128), """
+q("S25","4(c)",7,(2,760,59,1262,130), """
 The number of arrangements of $n$ books is $n!$.
 
 ```html
@@ -329,7 +329,7 @@ function run() {
 }
 </script>
 ```"""),
-q("S26","3(c)",7,L(2,442,705), """
+q("S26","3(c)",7,(2,65,443,620,708), """
 **index.html**
 ```html
 <label>Username</label> <input id="u"><br>
@@ -347,7 +347,7 @@ function cf() { var c = val(); alert(c + '°C = ' + (c * 9 / 5 + 32) + '°F'); }
 function fc() { var f = val(); alert(f + '°F = ' + ((f - 32) * 5 / 9).toFixed(2) + '°C'); }
 </script>
 ```"""),
-q("S26","4(c)",7,(2,785,68,1262,180), """
+q("S26","4(c)",7,(2,775,62,1262,169), """
 ```html
 <form id="f">
   Name: <input id="n" required><br>
@@ -379,7 +379,7 @@ function calc() {
 
 ("7. XML", [
 ("XML basics: XML vs HTML", 2, [
-q("S25","3(a)",4,L(2,505,532), """
+q("S25","3(a)",4,(2,65,503,620,536), """
 | XML | HTML |
 |---|---|
 | Stores and carries data | Displays data |
@@ -388,7 +388,7 @@ q("S25","3(a)",4,L(2,505,532), """
 | Every tag must close | Some can be left open |
 | Strict: errors stop parsing | Browser forgives errors |""")]),
 ("DTD and XML Schema", 6, [
-q("S25","1(c)",4,(1,765,650,1262,838), """
+q("S25","1(c)",4,(1,725,652,1262,848), """
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE LIBRARY SYSTEM "library.dtd">
@@ -401,7 +401,7 @@ q("S25","1(c)",4,(1,765,650,1262,838), """
 </LIBRARY>
 ```
 Save the given element and attribute rules in `library.dtd`. `ISBN` is required; `PUBLISHED` is optional."""),
-q("S26","1(c)",4,(1,775,665,1262,712), """
+q("S26","1(c)",4,(1,725,667,1262,716), """
 **employee.xsd**
 ```xml
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -431,7 +431,7 @@ q("S26","1(c)",4,(1,775,665,1262,712), """
   <Email>asha@example.com</Email>
 </Employee>
 ```"""),
-q("S26","3(a)",4,L(2,465,495), """
+q("S26","3(a)",4,(2,65,364,620,397), """
 | DTD | XML Schema (XSD) |
 |---|---|
 | Its own syntax | Written in XML |
@@ -439,7 +439,7 @@ q("S26","3(a)",4,L(2,465,495), """
 | No namespaces | Supports namespaces |
 | Limited counts (`?`, `*`, `+`) | Exact `minOccurs`, `maxOccurs` |
 | Simpler | More powerful |"""),
-q("S26","3(b)",4,L(2,498,545), """
+q("S26","3(b)",4,(2,65,398,620,448), """
 ```xml
 <?xml version="1.0"?>
 <!DOCTYPE student [

@@ -35,7 +35,7 @@ The unit of inductance is the **henry (H)**.
 - **LED:** the diode symbol with two arrows pointing **away**.
 - **BJT:** a base line with a collector lead and an emitter lead. The emitter arrow points **out** for NPN and **in** for PNP.""")]),
  ("Series resonance", 6, [
-  q("W24","1(c)",5,(1,150,840,750,910), r"""
+  q("W24","1(c)",5,(1,150,840,750,916), r"""
 In a series R-L-C circuit fed by AC, **resonance** happens when $X_L = X_C$, that is $2\pi f L = \dfrac{1}{2\pi f C}$.
 
 $$f_r=\frac{1}{2\pi\sqrt{LC}}$$
@@ -67,7 +67,7 @@ It behaves well when $Z_S \gg Z_L$. An ideal one has $Z_S=\infty$.
 
 **Draw** both equivalent circuits with a load connected.""")]),
  ("Source and load calculations", 5, [
-  q("S26","1(b)",5,[w(1,505,518), (2,70,425,412,735)], r"""
+  q("S26","1(b)",5,[(1,75,498,760,520),(2,70,425,412,735)], r"""
 The $15\ k\Omega$ and $470\ k\Omega$ resistors are in parallel:
 $$R_P=\frac{15\times470}{485}=14.54\ k\Omega$$
 They are in series with $5\ k\Omega$ across the $10$ V source:
@@ -352,7 +352,7 @@ $$=-100\left(\frac{0.5}{33}-\frac{0.5}{22}+\frac{0.9}{12}\right)$$
 
 **Summing amplifier (inverting):** inputs through $R_1,R_2,R_3$ to the $-$ terminal, $R_f$ as feedback, $+$ grounded. The $-$ terminal is a virtual ground, so
 $$V_o=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}+\frac{V_3}{R_3}\right)$$"""),
-  q("S26","5(b)",4,[(2,110,248,760,285), (2,412,425,780,735)], r"""
+  q("S26","5(b)",4,[(2,110,242,760,285),(2,412,425,780,735)], r"""
 Non-inverting adder. With $R_a=R_b$:
 $$V_1=\frac{V_a+V_b}{2}=3\ \text{V}$$
 $$V_o=\left(1+\frac{R_f}{R_1}\right)V_1=4\times3$$
@@ -372,7 +372,7 @@ $$\frac{V_{in}}{R_1}=-\frac{V_o}{R_f}\quad\Rightarrow\quad A_v=\frac{V_o}{V_{in}
 **Summing amplifier:** inputs through resistors to the $-$ terminal with feedback $R_f$.
 $$V_o=-R_f\left(\frac{V_1}{R_1}+\frac{V_2}{R_2}+\frac{V_3}{R_3}\right)$$
 If all resistors are equal, $V_o=-(V_1+V_2+V_3)$."""),
-  q("W25","6(b)",5,(2,130,650,760,718), r"""
+  q("W25","6(b)",5,(2,130,643,760,719), r"""
 **Circuit:** $V_{in}$ to $+$; $R_F$ from output to $-$; $R_1$ from $-$ to ground.
 $$A_v=1+\frac{R_F}{R_1}=13$$
 - $V_{in}=250$ mV: $V_o=3.25$ V
@@ -411,7 +411,7 @@ In **AM** the carrier amplitude follows the message: $v=V_c(1+m\sin\omega_mt)\si
 
 **Draw** all three waves."""),
   q("W24","4(c)2",1,(2,185,880,700,897), r"**Answer (draw):** AM input, then a diode, then a capacitor and resistor in parallel to ground. Output is taken across them; the RC follows the envelope."),
-  q("W25","6(a)",5,(2,85,535,760,575), r"""
+  q("W25","6(a)",5,(2,85,527,760,568), r"""
 **Modulation:** varying a property of a carrier with the message signal. **Types:** amplitude (AM), frequency (FM) and phase (PM).
 
 **AM:** amplitude follows the message; $v=V_c(1+m\sin\omega_mt)\sin\omega_ct$; bandwidth $2f_m$. **Draw** message, carrier and AM waves.""")]),

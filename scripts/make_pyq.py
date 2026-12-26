@@ -76,9 +76,9 @@ L,R=(60,625),(700,1275)
 def b(p,x,t,bt): return (p,x[0],t,x[1],bt)
 X=(45,620)
 box={
-'S25':{"1(a)":b(1,R,378,542),"1(b)":b(1,R,540,622),"1(c)":b(1,R,620,718),"1(d)":b(1,R,725,852),"1(d) OR":b(2,L,93,160),
-"2(a)":b(2,L,205,330),"2(b)":b(2,L,328,398),"2(c)(i)":b(2,L,393,472),"2(c)(ii)":b(2,L,472,518),"2(d)":b(2,L,520,635),"2(d) OR":b(2,L,642,742),
-"3(a)":b(2,R,142,202),"3(b)":b(2,R,228,288),"3(c)(i)":b(2,R,295,385),"3(c)(ii)":b(2,R,405,472),"3(d)":b(2,R,488,552),"3(d) OR":b(2,R,595,668),
+'S25':{"1(a)":b(1,R,378,542),"1(b)":b(1,R,540,622),"1(c)":b(1,R,620,731),"1(d)":b(1,R,725,852),"1(d) OR":b(2,L,93,168),
+"2(a)":b(2,L,205,330),"2(b)":b(2,L,328,398),"2(c)(i)":b(2,L,393,472),"2(c)(ii)":b(2,L,473,524),"2(d)":b(2,L,520,635),"2(d) OR":b(2,L,642,742),
+"3(a)":b(2,R,143,216),"3(b)":b(2,R,228,292),"3(c)(i)":b(2,R,295,385),"3(c)(ii)":b(2,R,408,482),"3(d)":b(2,R,490,573),"3(d) OR":b(2,R,600,682),
 "4(a)":b(2,R,678,765),"4(b)":b(2,R,772,865),"4(c)(i)":b(1,L,78,142),"4(c)(ii)":b(1,L,158,240),"4(d)":b(1,L,245,295),"4(d) OR":b(1,L,338,402)},
 'S26':{"1(a)":b(1,X,385,445),"1(b)":b(1,X,455,545),"1(c)":b(1,X,550,612),"1(c) OR":b(1,X,625,692),"2(a)":b(1,X,700,792),"2(b)":b(1,X,786,872),"2(c)":b(1,X,875,920),
 "3(a)":b(2,X,53,94),"3(b)":b(2,X,100,142),"3(c)":b(2,X,155,184),"3(c) OR":b(2,X,205,240),"4(a)":b(2,X,275,318),"4(b)":b(2,X,322,362),"4(c)":b(2,X,368,412),"4(c) OR":b(2,X,414,462),
@@ -156,13 +156,25 @@ def scan(code,p):
         scans[code,p]=[Image.open(f) for f in sorted(glob.glob(out+'-*.png'))]
     return scans[code,p]
 
+def clean(im):
+    """White out slivers of the neighbouring line left at the top or bottom edge."""
+    w,h=im.size
+    ink=[sum(im.crop((0,y,w,y+1)).histogram()[:160])>1 for y in range(h)]
+    for ys in (range(h),range(h-1,-1,-1)):
+        run=[]
+        for y in ys:
+            if not ink[y]: break
+            run.append(y)
+        if 0<len(run)<=9: im.paste(255,(0,min(run),w,max(run)+1))
+    return im
+
 def cut(code,p,boxes,path):
     """Crop the boxes and stack them into one image."""
     parts=[]
     for pg,*c in boxes:
         page=scan(code,p)[pg-1]
         k=page.width/(1308 if page.width>page.height else 827)
-        parts.append(page.crop([round(v*k) for v in c]).convert('L'))
+        parts.append(clean(page.crop([round(v*k) for v in c]).convert('L')))
     img=Image.new('L',(max(i.width for i in parts),sum(i.height for i in parts)),255)
     y=0
     for i in parts: img.paste(i,(0,y)); y+=i.height

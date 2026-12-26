@@ -147,7 +147,7 @@ CHAPTERS = [
   q("W24","1(a)",4,b(1,298,410), blanks("wakes","was playing","haven't seen","will visit") + "\n\n(\"is visiting\" is also correct English for a fixed plan in number 4.)"),
   q("W25","1(a)",4,b(1,322,430), blanks("goes","had been studying","is snowing","will be flying"))]),
  ("Modal verbs", 4, [
-  q("S26","1(b)",4,b(1,415,502), blanks("might","Could","should","May"))]),
+  q("S26","1(b)",4,(1,60,414,765,508), blanks("might","Could","should","May"))]),
  ("Articles", 3, [
   q("S25","1(b)",4,b(1,468,586), blanks("a","an","the","no article")),
   q("W24","1(b)",4,b(1,420,535), blanks("a","The","an","the")),
@@ -248,7 +248,7 @@ In conclusion, online shopping is a useful tool that saves time and offers choic
 **Title: How the Egyptian Pyramids Were Built**
 
 The pyramids, built mainly as royal tombs, show remarkable planning and skill. Sites on the Nile's west bank were chosen, aligned accurately to true north and levelled. Local limestone formed the core, finer stone the casing, and Aswan granite the chambers. Workers cut blocks with copper tools and moved them by boat, sledge and ramps. Some suggest hydraulic methods, but this is unproven."""),
-  q("S26","4(b) OR",8,b(2,692,1045), """
+  q("S26","4(b) OR",8,(2,60,685,765,1046), """
 **Title: Amazon Moves Quickly to Offer OpenAI Models**
 
 Within hours of OpenAI ending its exclusive cloud arrangement with Microsoft, Amazon Web Services previewed OpenAI's models on its Bedrock platform, citing long-standing customer demand. AWS stressed that customers already trust it with their data, and OpenAI called the opportunity enormous. The two will also build an AI agent platform, extending their $50 billion investment and cloud deal."""),
@@ -256,7 +256,7 @@ Within hours of OpenAI ending its exclusive cloud arrangement with Microsoft, Am
 **Title: The Value of Corporate Training**
 
 Corporate training helps employees stay competitive as workplaces change. It closes skill gaps by updating technical and project skills, raising efficiency. It also develops leadership, communication and teamwork, and builds a culture of learning. It is therefore a wise investment that benefits both people and organisations."""),
-  q("W25","4(b) OR",8,b(2,765,1045), """
+  q("W25","4(b) OR",8,(2,60,754,765,1048), """
 **Title: Delivery Worker Dies in Room Accident**
 
 A 21-year-old delivery worker from West Bengal, Manzoor Alam, died in Gurugram after falling into a heater while asleep and intoxicated. Police are treating it as an accident, though his uncle has doubts. A friend who stayed with him informed the uncle early next morning.""")])]),
@@ -313,7 +313,7 @@ Yours sincerely,
 S. D. Naik
 CEO, Delta Pvt. Ltd.
 ''')),
-  q("W24","2(b)",10,b(1,718,762), letter('''
+  q("W24","2(b)",10,(1,60,712,765,750), letter('''
 Skyscraper Solutions
 [Address]
 [Date]
@@ -366,6 +366,6 @@ Managing Director, Sonic Pvt. Ltd.
   q("W25","2(b) OR",10,b(1,808,852), job("Ravi Shah","Jr. Engineer","Star Pvt. Ltd.","Pune","B.Tech in Engineering.","a six-month internship at [company]."))]),
  ("Presentation slides", 4, [
   q("S25","2(a)",8,b(1,735,778), slides(("Title","Common Errors in Writing"),("Why it matters","errors confuse readers and reduce trust"),("Subject-verb agreement","*He go* becomes *He goes*"),("Tense","*I seen it* becomes *I saw it*"),("Articles","*an university* becomes *a university*"),("Prepositions","*discuss about* becomes *discuss*"),("Spelling and homophones","their, there, they're"),("Punctuation","avoid joining sentences with only a comma"),("Summary","read aloud, proofread, revise"))),
-  q("S26","2(a)",8,b(1,625,662), slides(("Title","Prefix and Suffix"),("Word parts","root, prefix (before), suffix (after)"),("Negative prefixes","un-, in-, dis-: unfair, inactive, dislike"),("Other prefixes","re-, pre-, mis-: rewrite, preview, misread"),("Noun suffixes","-ness, -tion, -ment: kindness, creation, payment"),("Adjective suffixes","-ful, -less, -al: useful, careless, national"),("Verb and adverb suffixes","-en, -ise, -ly: strengthen, organise, quickly"),("Summary","prefixes mostly change meaning; suffixes often change word class"))),
+  q("S26","2(a)",8,(1,60,616,765,660), slides(("Title","Prefix and Suffix"),("Word parts","root, prefix (before), suffix (after)"),("Negative prefixes","un-, in-, dis-: unfair, inactive, dislike"),("Other prefixes","re-, pre-, mis-: rewrite, preview, misread"),("Noun suffixes","-ness, -tion, -ment: kindness, creation, payment"),("Adjective suffixes","-ful, -less, -al: useful, careless, national"),("Verb and adverb suffixes","-en, -ise, -ly: strengthen, organise, quickly"),("Summary","prefixes mostly change meaning; suffixes often change word class"))),
   q("W24","2(a)",8,b(1,672,712), slides(("Title","Word Formation"),("Meaning","ways of making new words"),("Prefixation","un + happy = unhappy"),("Suffixation","teach + er = teacher"),("Compounding","note + book = notebook"),("Conversion","*email* (noun) to *email* (verb)"),("Clipping","advertisement to ad"),("Blending","breakfast + lunch = brunch"),("Acronyms","NASA, ISRO"),("Summary","knowing these builds vocabulary"))),
   q("W25","2(a)",8,b(1,688,725), slides(("Title","Word Formation"),("Meaning","ways of making new words"),("Affixation","unhappy, teacher"),("Compounding","classroom, software"),("Conversion","*text* as noun and verb"),("Clipping and blending","lab, smog"),("Abbreviations and acronyms","CPU, ISRO"),("Summary","one root can give many words")))])])]
