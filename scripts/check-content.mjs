@@ -321,8 +321,11 @@ function checkTopic(file, locale, isTranslation) {
   for (const match of body.matchAll(/^##\s+(.+?)\s*$/gm)) {
     headings.add(normalise(match[1].replace(/\s*\{#[^}]+\}\s*$/, '')));
   }
-  const expected =
-    data.layout === 'subtopic' && locale === 'en'
+  // EGD Practicals follow the lab manual: its theory, questions and solutions only.
+  const isManualPractical = file.includes('engineering-graphics-and-design-practicals');
+  const expected = isManualPractical
+    ? ['Theory', 'From the lab manual', 'Solutions']
+    : data.layout === 'subtopic' && locale === 'en'
       ? SUBTOPIC_SECTIONS
       : REQUIRED_SECTIONS[locale] || REQUIRED_SECTIONS.en;
   for (const section of expected) {
