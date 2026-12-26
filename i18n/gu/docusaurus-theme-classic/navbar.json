@@ -15,9 +15,9 @@
     "message": "રોડમેપ",
     "description": "Navbar item with label Roadmap"
   },
-  "item.label.Tests": {
-    "message": "ટેસ્ટ",
-    "description": "Navbar item with label Tests"
+  "item.label.PYQ": {
+    "message": "PYQ",
+    "description": "Navbar item with label PYQ"
   },
   "item.label.Exam papers": {
     "message": "પરીક્ષા પેપર",

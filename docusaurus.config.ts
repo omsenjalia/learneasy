@@ -42,6 +42,10 @@ const config: Config = {
           showLastUpdateTime: false,
           showLastUpdateAuthor: false,
         },
+        pages: {
+          remarkPlugins: [[remarkMath, {}], katexStrict],
+          rehypePlugins: [[rehypeKatex, {throwOnError: true, strict: 'warn'}]],
+        },
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
@@ -117,8 +121,8 @@ const config: Config = {
           position: 'right',
         },
         {
-          to: '/tests',
-          label: 'Tests',
+          to: '/pyq',
+          label: 'PYQ',
           position: 'right',
         },
         {

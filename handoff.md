@@ -1,9 +1,9 @@
 # LearnEasy — Handoff Notes
 
-## PYQ section: waiting for papers (26 December 2026)
+## PYQ page at /pyq (26 December 2026, pushed to main at the owner's request)
 
-- Owner wants `/tests` replaced by a PYQ section: theory subjects, questions ranked by repeats, grouped by chapter and topic.
-- Run `python scripts/download_papers.py` on a machine that can reach the college site, then commit `ref/exam-papers/`. Not yet run against the real site.
+- Maths-II questions grouped by chapter and topic from Summer 2025 and 2026 scans. Other subjects only link the PDFs in `static/papers/`.
+- Next: transcribe BE, EGD, Web Technology, English; find older-code papers. `/tests` left the menu but the page remains for certificates.
 
 ## EGD Practicals subject (26 December 2026, pushed to main at the owner's request)
 

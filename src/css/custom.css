@@ -571,3 +571,4 @@ h6 {
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 8px;
 }
+.katex-display{overflow-x:auto;overflow-y:hidden}
