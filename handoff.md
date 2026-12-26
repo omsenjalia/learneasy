@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## BE videos (26 December 2026, pushed to main at the owner's request)
+
+- Videos on 7 of 8 BE subtopic pages; none yet for series/parallel sources. Nobody has watched them.
+- Next: English and Seminar. hi/gu subtopic drafts still needed.
+
 ## EGD videos (26 December 2026, pushed to main at the owner's request)
 
 - Videos added to all 16 EGD subtopic pages. IDs came from search results; nobody has watched them yet.
