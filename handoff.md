@@ -1,5 +1,9 @@
 # LearnEasy — Handoff Notes
 
+## "Topics live" label removed (26 December 2026, branch `remove-topics-live`)
+
+- Home subject cards no longer show it; "Coming soon" stays for empty subjects.
+
 ## PYQ Previous/Next buttons (26 December 2026, merged to main at the owner's request)
 
 - `scripts/make_pyq.py` adds them to each chapter page, within one subject only.
