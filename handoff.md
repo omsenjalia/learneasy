@@ -1,6 +1,6 @@
 # LearnEasy — Handoff Notes
 
-## EGD solution drawings (26 December 2026, branch `egd-drawings`)
+## EGD solution drawings (26 December 2026, merged to main at the owner's request)
 
 - `scripts/pyq_data/egd_drawings.py` draws 8 curve answers (needs matplotlib). Subjects with 2 papers show a "rough guide" note.
 - Still no drawings: projections, orthographic and isometric questions.
