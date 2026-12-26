@@ -122,3 +122,10 @@ It behaves well when $Z_S \gg Z_L$. An ideal one has $Z_S=\infty$.
 **Draw** both equivalent circuits with a load connected.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Basic Electronics chapters">
+<PaginatorNavLink subLabel="Previous" title="1. Introduction to electronics" permalink="/pyq/basic-electronics/1-introduction-to-electronics" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="3. Semiconductor diodes" permalink="/pyq/basic-electronics/3-semiconductor-diodes" isNext={true} />
+</nav>

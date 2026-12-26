@@ -153,3 +153,9 @@ It contains the carrier $f_c$ and two sidebands $f_c\pm f_m$. Bandwidth $=2f_m$.
 **AM:** amplitude follows the message; $v=V_c(1+m\sin\omega_mt)\sin\omega_ct$; bandwidth $2f_m$. **Draw** message, carrier and AM waves.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Basic Electronics chapters">
+<PaginatorNavLink subLabel="Previous" title="6. Operational amplifiers" permalink="/pyq/basic-electronics/6-operational-amplifiers" isNext={false} />
+</nav>

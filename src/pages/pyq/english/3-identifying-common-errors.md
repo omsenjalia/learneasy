@@ -175,3 +175,10 @@ Number 1 is misprinted: the correct word **to** is not among the printed options
 **Answers:** 1. **might** 2. **Could** 3. **should** 4. **May**
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="English for Technical Communication chapters">
+<PaginatorNavLink subLabel="Previous" title="1. Vocabulary building" permalink="/pyq/english/1-vocabulary-building" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="5. Writing practices" permalink="/pyq/english/5-writing-practices" isNext={true} />
+</nav>

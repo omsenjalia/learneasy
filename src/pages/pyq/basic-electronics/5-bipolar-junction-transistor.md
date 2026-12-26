@@ -336,3 +336,10 @@ A transistor switches using the **cut-off** and **saturation** modes.
 - **ON:** both junctions forward biased, large $I_B$, $V_{CE}\approx0.2$ V and $I_C\approx V_{CC}/R_C$.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Basic Electronics chapters">
+<PaginatorNavLink subLabel="Previous" title="4. Regulated power supply" permalink="/pyq/basic-electronics/4-regulated-power-supply" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="6. Operational amplifiers" permalink="/pyq/basic-electronics/6-operational-amplifiers" isNext={true} />
+</nav>

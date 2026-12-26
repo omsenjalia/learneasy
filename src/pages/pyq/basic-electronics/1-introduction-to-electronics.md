@@ -151,3 +151,9 @@ At resonance: impedance is minimum ($Z=R$), current is maximum ($I=V/R$), and vo
 **Answer:** radio and TV broadcasting, mobile phones, satellite communication, radar, optical fibre links, Wi-Fi and Bluetooth, internet modems and routers.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Basic Electronics chapters">
+<PaginatorNavLink subLabel="Next" title="2. Current and voltage sources" permalink="/pyq/basic-electronics/2-current-and-voltage-sources" isNext={true} />
+</nav>

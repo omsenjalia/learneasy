@@ -144,3 +144,10 @@ $$I_S=\frac{V_{in}-V_Z}{R_S},\qquad I_Z=I_S-I_L,\qquad V_{out}=V_Z$$
 It works while $I_Z$ stays between $I_{Z(min)}$ and $I_{Z(max)}$. **Draw** the circuit.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Basic Electronics chapters">
+<PaginatorNavLink subLabel="Previous" title="3. Semiconductor diodes" permalink="/pyq/basic-electronics/3-semiconductor-diodes" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="5. Bipolar junction transistor" permalink="/pyq/basic-electronics/5-bipolar-junction-transistor" isNext={true} />
+</nav>

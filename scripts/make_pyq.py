@@ -203,7 +203,11 @@ for name,slug,code,chapters in subjects:
     os.makedirs(f'src/pages/pyq/{slug}'); os.makedirs(f'static/pyq/{slug}')
     index+=[f"## {name}","",f"Papers used: {used}.",""]
     seen=set()
-    for ch,topics in chapters:
+    pages=[]   # (title,url) of this subject's chapters, for the Previous/Next buttons
+    for ch,_ in chapters:
+        num,title=ch.split('. ',1)
+        pages.append((ch,f"/pyq/{slug}/{num}-"+re.sub('[^a-z0-9]+','-',title.lower()).strip('-')))
+    for i,(ch,topics) in enumerate(chapters):
         num,title=ch.split('. ',1)
         cslug=num+'-'+re.sub('[^a-z0-9]+','-',title.lower()).strip('-')
         rows=[]
@@ -229,6 +233,13 @@ for name,slug,code,chapters in subjects:
                 o+=[f"### {NAMES[p]}, Q{label} ({marks} {'mark' if marks==1 else 'marks'})","",
                     f"![{NAMES[p]} question {label}](pathname:///pyq/{slug}/{file})","",
                     "<details>","<summary>Show solution</summary>","",answer,"","</details>",""]
+        o+=["import PaginatorNavLink from '@theme/PaginatorNavLink';","",
+            f'<nav className="pagination-nav" aria-label="{name} chapters">']
+        for j,label,nxt in ((i-1,'Previous','false'),(i+1,'Next','true')):
+            if 0<=j<len(pages):
+                t,u=pages[j]
+                o.append(f'<PaginatorNavLink subLabel="{label}" title="{t}" permalink="{u}" isNext={{{nxt}}} />')
+        o+=["</nav>",""]
         open(f'src/pages/pyq/{slug}/{cslug}.md','w').write("\n".join(o))
         count=sum(len(qs) for _,_,qs in topics)
         index.append(f"- [{ch}](/pyq/{slug}/{cslug}): {len(topics)} {'topic' if len(topics)==1 else 'topics'}, {count} {'question' if count==1 else 'questions'}")

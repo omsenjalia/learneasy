@@ -123,3 +123,10 @@ Isometric projection length $\approx 0.816 \times$ true length.
 4. Draw arcs and circles as isometric ellipses using the **four-centre method**.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Engineering Graphics and Design chapters">
+<PaginatorNavLink subLabel="Previous" title="3. Projections of points, lines and planes" permalink="/pyq/engineering-graphics/3-projections-of-points-lines-and-planes" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="5. 3D geometric modelling" permalink="/pyq/engineering-graphics/5-3d-geometric-modelling" isNext={true} />
+</nav>

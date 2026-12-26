@@ -32,3 +32,9 @@ Only 2 papers so far, so treat the scores as a rough guide.
 - **Slider:** one straight-line movement, for example a drawer or a piston.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Engineering Graphics and Design chapters">
+<PaginatorNavLink subLabel="Previous" title="5. 3D geometric modelling" permalink="/pyq/engineering-graphics/5-3d-geometric-modelling" isNext={false} />
+</nav>

@@ -124,3 +124,10 @@ Only 2 papers so far, so treat the scores as a rough guide.
 - `<body>`: everything the visitor sees.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Web Technology chapters">
+<PaginatorNavLink subLabel="Previous" title="2. Web design" permalink="/pyq/web-technology/2-web-design" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="4. HTML5" permalink="/pyq/web-technology/4-html5" isNext={true} />
+</nav>

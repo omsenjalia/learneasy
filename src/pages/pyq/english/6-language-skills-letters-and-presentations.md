@@ -410,3 +410,9 @@ Draw each slide as a box with its title at the top.
 Draw each slide as a box with its title at the top.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="English for Technical Communication chapters">
+<PaginatorNavLink subLabel="Previous" title="5. Writing practices" permalink="/pyq/english/5-writing-practices" isNext={false} />
+</nav>

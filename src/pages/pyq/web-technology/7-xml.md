@@ -146,3 +146,9 @@ Save the given element and attribute rules in `library.dtd`. `ISBN` is required;
 | Strict: errors stop parsing | Browser forgives errors |
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Web Technology chapters">
+<PaginatorNavLink subLabel="Previous" title="6. JavaScript and DHTML" permalink="/pyq/web-technology/6-javascript-and-dhtml" isNext={false} />
+</nav>

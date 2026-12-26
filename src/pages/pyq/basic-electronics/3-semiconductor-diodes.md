@@ -223,3 +223,10 @@ A **PN junction diode** joins p-type and n-type material. A depletion layer and 
 **Draw** the V-I curve and the circuits.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Basic Electronics chapters">
+<PaginatorNavLink subLabel="Previous" title="2. Current and voltage sources" permalink="/pyq/basic-electronics/2-current-and-voltage-sources" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="4. Regulated power supply" permalink="/pyq/basic-electronics/4-regulated-power-supply" isNext={true} />
+</nav>

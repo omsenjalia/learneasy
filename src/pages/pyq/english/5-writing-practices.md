@@ -237,3 +237,10 @@ Within hours of OpenAI ending its exclusive cloud arrangement with Microsoft, Am
 4. Google aims to send the data centres into space; Meta aims to send the energy from space to Earth.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="English for Technical Communication chapters">
+<PaginatorNavLink subLabel="Previous" title="3. Identifying common errors" permalink="/pyq/english/3-identifying-common-errors" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="6. Language skills: letters and presentations" permalink="/pyq/english/6-language-skills-letters-and-presentations" isNext={true} />
+</nav>

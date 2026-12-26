@@ -45,3 +45,9 @@ Host: example.com
 ```
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Web Technology chapters">
+<PaginatorNavLink subLabel="Next" title="2. Web design" permalink="/pyq/web-technology/2-web-design" isNext={true} />
+</nav>

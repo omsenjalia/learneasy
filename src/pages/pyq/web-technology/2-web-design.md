@@ -80,3 +80,10 @@ Only 2 papers so far, so treat the scores as a rough guide.
 **Flow:** URL, request, HTML to DOM, CSS to CSSOM, render tree, layout, paint. **Draw** these as connected boxes.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Web Technology chapters">
+<PaginatorNavLink subLabel="Previous" title="1. Web server and HTTP" permalink="/pyq/web-technology/1-web-server-and-http" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="3. HTML" permalink="/pyq/web-technology/3-html" isNext={true} />
+</nav>

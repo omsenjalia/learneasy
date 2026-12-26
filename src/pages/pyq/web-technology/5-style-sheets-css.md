@@ -114,3 +114,10 @@ Every element is a box: **content** (text or image), **padding** (space inside t
 Background image repetition is controlled by **`background-repeat`**: `repeat` (default), `repeat-x`, `repeat-y`, `no-repeat`.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Web Technology chapters">
+<PaginatorNavLink subLabel="Previous" title="4. HTML5" permalink="/pyq/web-technology/4-html5" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="6. JavaScript and DHTML" permalink="/pyq/web-technology/6-javascript-and-dhtml" isNext={true} />
+</nav>

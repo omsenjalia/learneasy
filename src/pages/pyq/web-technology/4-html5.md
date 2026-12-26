@@ -76,3 +76,10 @@ Only 2 papers so far, so treat the scores as a rough guide.
 ```
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Web Technology chapters">
+<PaginatorNavLink subLabel="Previous" title="3. HTML" permalink="/pyq/web-technology/3-html" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="5. Style sheets (CSS)" permalink="/pyq/web-technology/5-style-sheets-css" isNext={true} />
+</nav>

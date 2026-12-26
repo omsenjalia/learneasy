@@ -237,3 +237,9 @@ $(z^2+1)(z-i)^2=(z+i)(z-i)^3$.
 **Answer:** first function: $z=i$ is a pole of order $3$, $z=-i$ a simple pole. $z\cos(1/z)$ has an essential singularity at $z=0$.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Mathematics-II chapters">
+<PaginatorNavLink subLabel="Previous" title="3. Complex differentiation" permalink="/pyq/maths-ii/3-complex-differentiation" isNext={false} />
+</nav>

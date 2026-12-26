@@ -291,3 +291,10 @@ function change() {
 ```
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Web Technology chapters">
+<PaginatorNavLink subLabel="Previous" title="5. Style sheets (CSS)" permalink="/pyq/web-technology/5-style-sheets-css" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="7. XML" permalink="/pyq/web-technology/7-xml" isNext={true} />
+</nav>

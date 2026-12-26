@@ -93,3 +93,10 @@ One sketch can be reused for several extrudes by picking different regions.
 **Answer:** **Rib** makes a thin wall from a single open line, sets the thickness and extends it to meet the faces. Extrude needs a fully closed profile and manual trimming.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Engineering Graphics and Design chapters">
+<PaginatorNavLink subLabel="Previous" title="4. Orthographic and isometric projections" permalink="/pyq/engineering-graphics/4-orthographic-and-isometric-projections" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="6. Assembly and animation" permalink="/pyq/engineering-graphics/6-assembly-and-animation" isNext={true} />
+</nav>

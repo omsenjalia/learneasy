@@ -212,3 +212,10 @@ $m=-1\pm i$, so $y=e^{-x}(c_1\cos x+c_2\sin x)$. The conditions give $c_1=1,\ c_
 $$y=e^{-x}\cos x$$
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Mathematics-II chapters">
+<PaginatorNavLink subLabel="Previous" title="1. Matrices" permalink="/pyq/maths-ii/1-matrices" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="3. Complex differentiation" permalink="/pyq/maths-ii/3-complex-differentiation" isNext={true} />
+</nav>

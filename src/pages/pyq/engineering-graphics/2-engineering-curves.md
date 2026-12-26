@@ -185,3 +185,10 @@ Vertices 100 apart gives $a=50$. Directrices 150 apart gives $2a/e=150$, so $e=\
 *Check sizes against the steps; the picture is not to scale.*
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Engineering Graphics and Design chapters">
+<PaginatorNavLink subLabel="Previous" title="1. Introduction" permalink="/pyq/engineering-graphics/1-introduction" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="3. Projections of points, lines and planes" permalink="/pyq/engineering-graphics/3-projections-of-points-lines-and-planes" isNext={true} />
+</nav>

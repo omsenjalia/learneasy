@@ -200,3 +200,10 @@ $z=\dfrac{w}{1+i}$, so $x=\dfrac{u+v}{2}$ and $y=\dfrac{v-u}{2}$.
 Draw the lines $u+v=2$ and $v=u$ and shade above the first and below the second.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Mathematics-II chapters">
+<PaginatorNavLink subLabel="Previous" title="2. Differential equations" permalink="/pyq/maths-ii/2-differential-equations" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="4. Complex integration" permalink="/pyq/maths-ii/4-complex-integration" isNext={true} />
+</nav>

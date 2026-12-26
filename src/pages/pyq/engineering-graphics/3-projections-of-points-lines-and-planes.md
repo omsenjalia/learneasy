@@ -139,3 +139,10 @@ Front view 50 below XY means 50 below the H.P. The top view is 30 above that, so
 **Answer:** 50 mm below H.P., 20 mm in front of V.P. (fourth quadrant).
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Engineering Graphics and Design chapters">
+<PaginatorNavLink subLabel="Previous" title="2. Engineering curves" permalink="/pyq/engineering-graphics/2-engineering-curves" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="4. Orthographic and isometric projections" permalink="/pyq/engineering-graphics/4-orthographic-and-isometric-projections" isNext={true} />
+</nav>

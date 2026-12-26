@@ -1,5 +1,9 @@
 # LearnEasy — Handoff Notes
 
+## PYQ Previous/Next buttons (26 December 2026, branch `pyq-next-buttons`)
+
+- `scripts/make_pyq.py` adds them to each chapter page, within one subject only.
+
 ## EGD solution drawings (26 December 2026, merged to main at the owner's request)
 
 - `scripts/pyq_data/egd_drawings.py` draws 8 curve answers (needs matplotlib). Subjects with 2 papers show a "rough guide" note.

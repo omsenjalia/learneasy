@@ -71,3 +71,9 @@ Radius $100\pi = 314.2$ mm will not fit, so use scale **1:5**, giving $R = 62.8$
 *Drawn to 1:5.*
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Engineering Graphics and Design chapters">
+<PaginatorNavLink subLabel="Next" title="2. Engineering curves" permalink="/pyq/engineering-graphics/2-engineering-curves" isNext={true} />
+</nav>

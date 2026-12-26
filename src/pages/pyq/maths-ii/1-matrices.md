@@ -220,3 +220,9 @@ Matrix (1): every pivot is the only non-zero entry in its column. It is in **bot
 Matrix (2): the last pivot column also has $1$ and $2$ above it. It is in **row echelon form only**.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Mathematics-II chapters">
+<PaginatorNavLink subLabel="Next" title="2. Differential equations" permalink="/pyq/maths-ii/2-differential-equations" isNext={true} />
+</nav>

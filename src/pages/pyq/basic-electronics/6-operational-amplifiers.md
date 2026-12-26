@@ -228,3 +228,10 @@ $$V_o=-RC\frac{dV_{in}}{dt}$$
 **Answer:** infinite gain, infinite input impedance, zero output impedance, infinite bandwidth, infinite CMRR, infinite slew rate, zero offset.
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="Basic Electronics chapters">
+<PaginatorNavLink subLabel="Previous" title="5. Bipolar junction transistor" permalink="/pyq/basic-electronics/5-bipolar-junction-transistor" isNext={false} />
+<PaginatorNavLink subLabel="Next" title="7. Electronic communication" permalink="/pyq/basic-electronics/7-electronic-communication" isNext={true} />
+</nav>

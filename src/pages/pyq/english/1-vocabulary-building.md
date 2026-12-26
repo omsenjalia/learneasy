@@ -299,3 +299,9 @@ Scores use these papers: Winter 2024, Summer 2025, Winter 2025, Summer 2026. Har
 **Answers:** PS: Postscript. BCC: Blind Carbon Copy. ISRO: Indian Space Research Organisation. WEF: World Economic Forum (w.e.f. means with effect from).
 
 </details>
+
+import PaginatorNavLink from '@theme/PaginatorNavLink';
+
+<nav className="pagination-nav" aria-label="English for Technical Communication chapters">
+<PaginatorNavLink subLabel="Next" title="3. Identifying common errors" permalink="/pyq/english/3-identifying-common-errors" isNext={true} />
+</nav>
