@@ -1,6 +1,6 @@
 # LearnEasy — Handoff Notes
 
-## PYQ Previous/Next buttons (26 December 2026, branch `pyq-next-buttons`)
+## PYQ Previous/Next buttons (26 December 2026, merged to main at the owner's request)
 
 - `scripts/make_pyq.py` adds them to each chapter page, within one subject only.
 
