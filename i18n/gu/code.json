@@ -5,10 +5,6 @@
   "home.subjects": {
     "message": "વિષયો"
   },
-  "home.count.other": {
-    "message": "{count} ટોપિક લાઇવ",
-    "description": "Number of live topics on a subject card"
-  },
   "home.comingSoon": {
     "message": "ટૂંક સમયમાં આવી રહ્યું છે"
   },

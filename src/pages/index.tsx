@@ -51,18 +51,11 @@ export default function Home(): React.JSX.Element {
                 <>
                   <div className={styles.cardTop}>
                     <span className={styles.code}>{subject.code}</span>
-                    <span className={count > 0 ? styles.badgeLive : styles.badgeSoon}>
-                      {count > 0 ? (
-                        <Translate
-                          id="home.count.other"
-                          values={{count}}
-                          description="Number of live topics on a subject card">
-                          {'{count} topics live'}
-                        </Translate>
-                      ) : (
+                    {count === 0 && (
+                      <span className={styles.badgeSoon}>
                         <Translate id="home.comingSoon">Coming soon</Translate>
-                      )}
-                    </span>
+                      </span>
+                    )}
                   </div>
                   <h3 className={styles.cardTitle}>{subject.name}</h3>
                   <p className={styles.cardBlurb}>{subject.blurb}</p>
