@@ -1,6 +1,6 @@
 # LearnEasy — Handoff Notes
 
-## 26 December class notes and exam papers (branch `notes-26-dec-and-papers`)
+## 26 December class notes and exam papers (merged to main at the owner's request)
 
 - Examples 15 and 16 (Gauss-Jordan with free variables) added to the Gauss elimination page (English only).
 - `/exam-practice` now links all 14 papers in `static/papers/`. Older sittings show "Not added yet".
