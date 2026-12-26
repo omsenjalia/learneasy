@@ -2,27 +2,29 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import Translate from '@docusaurus/Translate';
-import {examPapers} from '../data/exam-papers';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import {examPapers, paperSubjects} from '../data/exam-papers';
 import styles from './exam-practice.module.css';
 
 export default function ExamPracticePage(): React.JSX.Element {
+  const papersBase = useBaseUrl('/papers/');
   return (
     <Layout
       title="Exam paper practice"
-      description="BVM end-semester papers listed by year. Actual paper PDFs are still coming.">
+      description="BVM end-semester question papers, listed by year.">
       <main className={styles.page}>
         <h1 className={styles.title}>
           <Translate id="exams.title">Exam paper practice</Translate>
         </h1>
         <p className={styles.intro}>
-          <Translate id="exams.intro">
-            These are the end-semester papers listed in the BVM index. The question papers themselves have not been supplied yet.
+          <Translate id="exams.available">
+            Open any of the 14 question papers we have, from Winter 2024 to Summer 2026. Older papers are not added yet.
           </Translate>
         </p>
         <p className={styles.note}>
-          <Translate id="exams.note">
-            Nothing is invented here. When the real PDFs arrive, each row will open the actual paper.
-          </Translate>
+          <Link to="/pyq">
+            <Translate id="exams.pyqLink">See the questions chapter by chapter, with solutions</Translate>
+          </Link>
         </p>
 
         <section className={styles.card} aria-labelledby="papers-heading">
@@ -34,9 +36,24 @@ export default function ExamPracticePage(): React.JSX.Element {
               <li key={`${paper.academicYear}-${paper.exam}`} className={styles.item}>
                 <span className={styles.year}>{paper.academicYear}</span>
                 <span>{paper.exam}</span>
-                <span className={styles.soon}>
-                  <Translate id="exams.paperSoon">PDF coming soon</Translate>
-                </span>
+                {paper.codes ? (
+                  <ul className={styles.papers}>
+                    {paper.codes.map((code) => (
+                      <li key={code}>
+                        <a
+                          href={`${papersBase}${code}-${paper.exam.toLowerCase().replace(' ', '-')}.pdf`}
+                          target="_blank"
+                          rel="noopener">
+                          {paperSubjects[code]} ({code})
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span className={styles.soon}>
+                    <Translate id="exams.notAdded">Not added yet</Translate>
+                  </span>
+                )}
               </li>
             ))}
           </ul>
