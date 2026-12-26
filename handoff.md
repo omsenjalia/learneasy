@@ -1,6 +1,6 @@
 # LearnEasy — Handoff Notes
 
-## PYQ check (26 December 2026, branch `pyq-image-fixes`)
+## PYQ check (26 December 2026, merged to main at the owner's request)
 
 - Image fixes applied; all 247 question parts from the 14 papers are on the PYQ pages.
 - Owner said old-code papers can be ignored.
