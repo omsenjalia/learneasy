@@ -1,5 +1,11 @@
 # LearnEasy — Handoff Notes
 
+## PYQ chapter pages (26 December 2026)
+
+- `scripts/make_pyq.py` generates `src/pages/pyq/` and `static/pyq/` (needs pypdf, Pillow, sympy, poppler). Edit the script, not the pages.
+- Maths-II: question crops and scores for all chapters; solutions for chapters 1 and 2 only.
+- Next: solutions for chapters 3 and 4, then BE, EGD, Web Technology, English.
+
 ## PYQ page at /pyq (26 December 2026, pushed to main at the owner's request)
 
 - Maths-II questions grouped by chapter and topic from Summer 2025 and 2026 scans. Other subjects only link the PDFs in `static/papers/`.
