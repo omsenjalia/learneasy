@@ -173,6 +173,19 @@ function Viewer({src, alt, height}: {src?: string; alt: string; height: number})
                 const mesh = child as unknown as {isMesh?: boolean; material?: unknown};
                 if (mesh.isMesh) mesh.material = material;
               });
+              // Outline sharp edges so flat faces stay readable.
+              const meshes: THREE_NS.Mesh[] = [];
+              model.traverse((child) => {
+                if ((child as THREE_NS.Mesh).isMesh) meshes.push(child as THREE_NS.Mesh);
+              });
+              meshes.forEach((mesh) => {
+                mesh.add(
+                  new THREE.LineSegments(
+                    new THREE.EdgesGeometry(mesh.geometry, 25),
+                    new THREE.LineBasicMaterial({color: 0x000000}),
+                  ),
+                );
+              });
               scene.add(model);
               fit(model);
               setUsedExample(false);
