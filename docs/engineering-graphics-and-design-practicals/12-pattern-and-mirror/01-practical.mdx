@@ -5,135 +5,127 @@ unit: 12
 status: checked
 last_checked: "2026-12-22"
 sources:
-  - "102ES syllabus, Engineering Graphics and Design"
-  - "102ES laboratory manual (structure only; text and figures are not copied)"
-  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
-  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
+  - "102ES Laboratory Manual (BVM), Prof. Priyank B Machhi"
 ---
 
-## What you'll learn
+## Theory
 
-- **Aim:** Repeat a feature with pattern and copy it across a plane with mirror.
-- How to lay out the work cleanly and show the construction, not just the answer.
-- Which errors a teacher looks for when checking this sheet.
+From the 102ES Laboratory Manual.
 
-**Syllabus reference:** 102ES practical work.
+Pattern and Mirror
 
-## Why it matters
+### Objective
 
-Pattern and mirror save time and prevent small differences between copies that should be identical.
+1. To understand the concept of pattern and mirror features in Fusion 360.
 
-## Before you start
+### Theory
 
-- Practical 9: a base solid with one finished feature.
-- Unit 5 theory: pattern and mirror.
+Pattern: Used to duplicate selected sketch elements, features, bodies, or components in an organized arrangement. Types include Linear, Circular, Pattern on Path, and Rectangular (3D version).
 
-## The core idea
+Mirror: Reflects selected sketch elements, features, bodies, or components across a defined axis or plane to ensure symmetry.
 
-:::info[LearnEasy:]
-Draw one thing once, then copy it in rows or circles, or flip it like a reflection.
-:::
+Types of Patterns:
 
-A pattern repeats one feature in a row, a grid or a circle. A mirror creates the opposite half of a symmetric part. Both tools reuse work already done, so a change to the original feature updates every copy.
+1. Linear Pattern:
+1. Select the Object: Choose the sketch geometry, 3D feature, or body you want to duplicate.
+2. Activate Linear Pattern Tool:
 
-## Step by step
+For sketches: Sketch tab → Create → Pattern → Linear Pattern.
 
-### 1. Make one feature first
+For features or bodies: Solid tab → Create → Pattern → Rectangular Pattern.
 
-Create one 10 mm diameter hole and fully define its position. Every copy depends on this original feature.
+3. Set Direction: Choose a line, edge, or axis to define the direction of the pattern.
+4. Adjust Parameters:
 
-![Fully constrained sketch used as the source for a pattern](/img/engineering-graphics-and-design/05-3d-modelling/01-sketch-constraints.svg)
+Distance: Enter the spacing between instances.
 
-*Figure 1 — Define the source feature once; the pattern only repeats it.*
+Quantity: Specify the number of instances.
 
-### 2. Create a rectangular pattern
+5. Preview and Confirm: Review the result and click OK.
+2. Circular Pattern:
+1. Select the Object: Choose the feature, body, or component to pattern.
+2. Activate Circular Pattern Tool:
 
-Set four copies at a 24 mm pitch along the plate. Preview to check that the first copy is the original hole and the others follow it.
+For sketches: Sketch tab → Create → Pattern → Circular Pattern.
 
-![Four equally spaced holes on a plate with a mirror plane](/img/engineering-graphics-and-design/practicals/05-pattern-mirror.svg)
+For features or components: Solid tab → Create → Pattern → Circular Pattern.
 
-*Figure 2 — Equal pitch gives evenly spaced copies; the original hole is one of the four.*
+3. Set Axis of Rotation: Select a center point, edge, or axis for the pattern.
+4. Adjust Parameters:
 
-### 3. Mirror across a plane
+Angle: Specify the angle of rotation (e.g., 360° for a full circle).
 
-Select the pattern and a centre plane. The software creates the opposite set of features. Keep only one half symmetrical if the part is not symmetric overall.
+Quantity: Set the number of instances.
 
-![Mirror plane through the centre of a patterned plate](/img/engineering-graphics-and-design/practicals/05-pattern-mirror.svg)
+5. Preview and Confirm: Review the pattern and click OK.
+3. Pattern on Path:
+1. Select the Object: Highlight the sketch geometry, feature, or body to duplicate.
+2. Activate Pattern on Path Tool: Solid tab → Create → Pattern → Pattern on Path.
+3. Define the Path: Select a line, curve, or spline as the path.
+4. Adjust Parameters:
 
-*Figure 3 — A mirror copies geometry across a plane instead of repeating it at a pitch.*
+Spacing: Define equal spacing or total distance along the path.
 
-### 4. Check and name
+Orientation: Choose to maintain the original orientation or align to the path.
 
-Count the copies in the model, check there are no collisions and rename the features 'Hole pattern 4 × 24' and 'Mirror left'.
+5. Preview and Confirm: Click OK to finalize.
+4. Rectangular Pattern (3D Version):
 
-## Worked examples
+Extends linear pattern into 3D, allowing repetition along X, Y, and Z directions.
 
-### Example 1 — Pattern four 10 mm holes at 24 mm pitch
+Steps: Same as Linear Pattern but includes a third axis for depth.
 
-**Step 1.** Create one 10 mm hole and locate its centre from the plate edge.
+Steps to Use Mirror
 
-**Step 2.** Start the rectangular pattern and select that hole.
+1. Sketch Mirror:
+2. Create the Sketch: Draw the elements you want to reflect.
+3. Define the Mirror Line: Draw or select an axis of symmetry.
+4. Activate Mirror Tool: Sketch tab → Create → Mirror.
+5. Select Objects to Mirror: Highlight the elements for reflection.
+6. Preview and Confirm: Click OK.
+2. Feature Mirror:
+1. Select the Feature or Body: Highlight the 3D feature or body to mirror.
+2. Activate Mirror Tool: Solid tab → Create → Mirror.
+3. Choose the Mirror Plane: Select an existing plane or create one (e.g., a midplane).
+4. Set Options:
+5. Mirror feature, body, or face.
+6. Combine the mirrored result with the original if needed.
+7. Preview and Confirm: Click OK.
+3. Mirror Components:
 
-**Step 3.** Set the count to four and the pitch to 24 mm.
+Mirrors entire components in an assembly.
 
-**Step 4.** Preview the four holes and accept the feature.
+Steps:
 
-**Step 5.** Edit the original hole to 12 mm and watch all four copies update.
+1.Select the component.
 
-## See it
+2.Activate the Mirror tool.
 
-A plate with four evenly spaced holes, a named pattern feature and an optional mirrored half.
+3.Choose the mirror plane and confirm.
 
-## Common mistakes
+4. 3D Body Mirror:
 
-:::warning[Common mistake]
-Patterning before the original feature is correct.
-:::
+1.Mirrors complete 3D bodies across a plane.
 
-:::warning[Common mistake]
-Using spacing instead of pitch, or counting the original twice.
-:::
+2.Steps: Same as Feature Mirror but applies to entire bodies.
 
-:::warning[Common mistake]
-Mirroring a feature that should appear only on one side.
-:::
+Applications:
 
-## Exam alert
+Pattern:
 
-:::danger[Exam alert]
-Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
-:::
+ Linear: Arrays of holes or slots.
 
-## Quick recap
+ Circular: Bolt circles or radial features.
 
-- Pattern repeats at a pitch.
-- Mirror copies across a plane.
-- Copies update when the source feature changes.
+ Path: Ribs along a curved edge.
 
-## Practice questions
+ Rectangular: Grids of repeated elements.
 
-Likely viva questions for this practical.
+Mirror:
 
-<details>
-<summary>1. What is pitch in a pattern?</summary>
+ Symmetrical parts like brackets or frames.
 
-The centre-to-centre distance between neighbouring copies.
-
-</details>
-
-<details>
-<summary>2. Does a mirror create independent holes?</summary>
-
-No. The copies are linked to the source feature and update with it.
-
-</details>
-
-<details>
-<summary>3. When would you use a circular pattern?</summary>
-
-When copies must sit around an axis, as on a flange.
-
-</details>
+ Mirroring entire assemblies for left-right design
 
 ## From the lab manual
 

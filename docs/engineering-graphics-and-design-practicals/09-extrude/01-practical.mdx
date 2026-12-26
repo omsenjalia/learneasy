@@ -5,131 +5,107 @@ unit: 9
 status: checked
 last_checked: "2026-12-22"
 sources:
-  - "102ES syllabus, Engineering Graphics and Design"
-  - "102ES laboratory manual (structure only; text and figures are not copied)"
-  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
-  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
+  - "102ES Laboratory Manual (BVM), Prof. Priyank B Machhi"
 ---
 
-## What you'll learn
+## Theory
 
-- **Aim:** Turn a closed sketch into a solid with the extrude feature.
-- How to lay out the work cleanly and show the construction, not just the answer.
-- Which errors a teacher looks for when checking this sheet.
+From the 102ES Laboratory Manual.
 
-**Syllabus reference:** 102ES practical work.
+Part Modelling Using Extrude Feature
 
-## Why it matters
+### Objective
 
-Extrude is the first feature in most models. If it is wrong, every later feature is built on the wrong base.
+I. To understand the role of the Extrude feature in creating 3D models
 
-## Before you start
+### Theory
 
-- Practical 8: a finished, fully constrained sketch.
-- Unit 5 theory: extrude and base features.
+Part Modeling in CAD software like Fusion 360 or SolidWorks refers to the creation of 3D parts from 2D sketches by applying various operations such as extrusions, revolutions, lofts, and more. It is the foundation of mechanical design, allowing users to create complex shapes and functional components.
 
-## The core idea
+Here's an overview of key elements and features in part modeling:
 
-:::info[LearnEasy:]
-Extrude means pulling a flat shape upwards to give it thickness, like stacking many copies of one cut-out.
-:::
+1. Base Features
 
-Extrude moves every point of a closed profile the same distance along the sketch plane's normal. The result is a prism with flat parallel faces. The base sketch stays in the model tree, so editing it updates the solid.
+Extrude: Converts a 2D sketch into a 3D solid by extending it in a linear direction.
 
-## Step by step
+Revolve: Creates a 3D part by rotating a 2D sketch around an axis.
 
-### 1. Prepare the profile
+Sweep: Creates a solid by moving a 2D profile along a defined path.
 
-Open the finished sketch and confirm it is closed and fully constrained. A gap will stop the feature.
+Loft: Generates a 3D shape by blending multiple sketches along a path or guide rails.
 
-![Closed constrained sketch before extrusion](/img/engineering-graphics-and-design/05-3d-modelling/01-sketch-constraints.svg)
+2. Modifying Features
 
-*Figure 1 — Check the contour before asking the software to make a solid.*
+Fillet: Rounds edges or corners of a 3D model.
 
-### 2. Set the extrusion distance
+Chamfer: Creates a beveled edge between two surfaces.
 
-Start extrude, set the distance to 20 mm and choose the direction. Preview the solid before accepting it.
+Shell: Removes material from a solid part to create a thin-walled object.
 
-![Rectangular profile extruded into a 20 mm deep solid](/img/engineering-graphics-and-design/05-3d-modelling/02-extrude.svg)
+Draft: Applies a taper to faces of a part for mold or manufacturing needs.
 
-*Figure 2 — Every point moves the same 20 mm, so the side faces are parallel.*
+3. Hole Features
 
-### 3. Check the result
+Simple Hole: Creates a cylindrical cut through a part.
 
-Orbit the model and compare it with the intended front, top and side views. A wrong direction can usually be fixed by editing the feature, not by redrawing.
+Counterbore/ Countersink Hole: Adds features for accommodating bolts, screws, or fasteners.
 
-### 4. Record the feature
+Thread: Creates internal or external threads on cylindrical surfaces.
 
-Rename the feature, for example 'Base plate 20 mm', so the timeline is readable.
+4. Pattern
 
-## Worked examples
+Linear Pattern: Repeats features in a straight line.
 
-### Example 1 — Extrude a 60 by 40 mm rectangle by 20 mm
+Circular Pattern: Duplicates features around an axis.
 
-**Step 1.** Open the sketch and confirm the four corners are coincident.
+Mirror: Creates a mirrored copy of features across a defined plane.
 
-**Step 2.** Start the extrude command and select the closed profile.
+5. Advanced Features
 
-**Step 3.** Type 20 mm as the extrusion distance.
+Rib: Adds support or strengthening features by creating thin extrusions between surfaces.
 
-**Step 4.** Preview and accept the solid.
+Draft Analysis: Ensures the part is manufactural by checking draft angles.
 
-**Step 5.** Check the three orthographic views match a 60 by 40 by 20 mm block.
+Split: Divides a part into separate bodies or sections.
 
-## See it
+Combine: Joins, subtracts, or intersects multiple solid bodies.
 
-A solid block with a named extrude feature in the timeline and the correct three views.
+Extrude is one of the fundamental features in CAD software, used to create 3D objects from 2D sketches. It involves extending a 2D profile or closed sketch in a specified direction to add or remove material, thereby creating or modifying a 3D model.
 
-## Common mistakes
+How to Use Extrude in Fusion 360:
 
-:::warning[Common mistake]
-Extruding an open sketch and wondering why nothing appears.
-:::
+1. Create a Sketch
+- Open Fusion 360 and start a new design.
+- Select a plane (e.g., Top, Front, or Right Plane) to create a 2D sketch.
+- Use sketch tools like Line, Rectangle, Circle, or Polygon to draw a closed shape.
+- Example: Draw a rectangle to create a box.
+2. Finish the Sketch
+- Click Finish Sketch in the toolbar to exit sketch mode.
+3. Access the Extrude Tool
+- Go to the Solid Tab in the toolbar.
+- Click Create > Extrude, or press the shortcut E.
+4. Define the Extrusion Parameters
+- Profile Selection: Click on the sketch profile you want to extrude.Ensure the profile is closed; open profiles won't create solid bodies.
+- Direction: Specify the direction of extrusion:
+- One Side: Extrudes in one direction.
+- Two Sides: Extrudes equally or independently in both directions.
+- Symmetric: Extrudes equally on both sides of the sketch plane.
+- Distance: Set the distance or depth of extrusion in the specified direction.
+- Operation: Choose how the extrusion interacts with existing geometry:
+- New Body: Creates a new solid body.
+- Join: Adds material to an existing body.
+- Cut: Removes material from an existing body.
+- Intersect: Keeps only the overlapping portion between the extrusion and an existing body.
+5. Preview and Confirm
+- Check the preview of the extruded shape.
+- Click OK to complete the extrusion.
 
-:::warning[Common mistake]
-Typing a distance in inches when the design unit is millimetres.
-:::
+Applications of Extrude
 
-:::warning[Common mistake]
-Deleting the sketch after extrusion instead of editing it.
-:::
-
-## Exam alert
-
-:::danger[Exam alert]
-Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
-:::
-
-## Quick recap
-
-- Extrude needs a closed profile.
-- All points move the same distance.
-- The feature stays editable in the timeline.
-
-## Practice questions
-
-Likely viva questions for this practical.
-
-<details>
-<summary>1. What does extrude do?</summary>
-
-It gives a closed 2D profile a straight, uniform thickness.
-
-</details>
-
-<details>
-<summary>2. What happens if the profile has a gap?</summary>
-
-No solid is created because there is no enclosed area.
-
-</details>
-
-<details>
-<summary>3. How do you change the thickness later?</summary>
-
-Edit the extrude distance or edit the base sketch; the model updates.
-
-</details>
+- Creating basic 3D shapes like cubes, cylinders, and prisms.
+- Adding features like ribs, bosses, or flanges to a part.
+- Removing material for holes, slots, or cavities.
+- Modifying an existing design by joining or subtracting material.
 
 ## From the lab manual
 

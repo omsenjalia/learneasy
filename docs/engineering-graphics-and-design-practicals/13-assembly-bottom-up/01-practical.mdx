@@ -5,139 +5,114 @@ unit: 13
 status: checked
 last_checked: "2026-12-22"
 sources:
-  - "102ES syllabus, Engineering Graphics and Design"
-  - "102ES laboratory manual (structure only; text and figures are not copied)"
-  - "N.D. Bhatt, Engineering Drawing (construction rules checked)"
-  - "Figures generated from millimetre dimensions by scripts/generate-egd-figures.py"
+  - "102ES Laboratory Manual (BVM), Prof. Priyank B Machhi"
 ---
 
-## What you'll learn
+## Theory
 
-- **Aim:** Assemble separate parts with joints and make a short exploded-view animation.
-- How to lay out the work cleanly and show the construction, not just the answer.
-- Which errors a teacher looks for when checking this sheet.
+From the 102ES Laboratory Manual.
 
-**Syllabus reference:** 102ES practical work.
+Assembly Modeling: Bottom-Up Approach
 
-## Why it matters
+### Objective
 
-A short animation explains assembly order faster than a long written instruction.
+1. To understand the concept of bottom – up approach in assembly modeling
+2. To create assembly file from part modeling.
 
-## Before you start
+### Theory
 
-- Practical 11: finished bracket, pin and washer models.
-- Unit 6 theory: bottom-up assembly, joints and keyframes.
+Assembly File in Fusion 360
 
-## The core idea
+An Assembly File in Fusion 360 (. f3d) contains a collection of parts or components that are brought together to form a complete assembly. Each part/component in the assembly is created as a separate file (. f3d or. f3d components) and later placed into the assembly environment. Once components are added, they can be positioned and constrained in various ways using assembly constraints.
 
-:::info[LearnEasy:]
-Make each part on its own first, then fit them together like a puzzle.
-:::
+In Fusion 360, the Assembly is organized using the Component files. These components represent different parts of your design and can be created and manipulated independently, but ultimately they work together to form the final product. The assembly file itself stores all relationships between components and their positions.
 
-In a bottom-up assembly, each part is modelled first and then inserted into an assembly file. Joints remove the movements that should not happen while leaving the real movement free. An animation records key positions so the assembly action can be shown to others.
+Differences between Top-Down and Bottom-Up Assembly Approaches
 
-## Step by step
+1. Top-Down Assembly Approach:
 
-### 1. Insert and ground the first part
+In the top-down approach, the assembly is created by first defining the overall layout of the assembly and then designing the parts in place. This method uses an assembly environment as the base and creates parts by referencing assembly geometry or constraints.
 
-Insert the bracket first and make it the ground part. Check that all parts use millimetres.
+Components are created with references to existing geometry from other parts or the assembly.
 
-![Bracket, pin and washer shown in assembly order](/img/engineering-graphics-and-design/06-assembly/01-exploded-assembly.svg)
+This method is commonly used when the overall design of the assembly needs to be determined before designing individual parts.
 
-*Figure 1 — The bracket is the ground; the pin and washer are added around its hole.*
+Advantages:
 
-### 2. Join the pin to the bracket
+Better control over component relationships and fit.
 
-Select the pin's cylindrical face and the hole's face. Apply a revolute joint about the shared axis so the pin can turn but cannot slide sideways.
+Changes to the assembly will immediately reflect in the parts.
 
-![Coincident face and concentric axis mates](/img/engineering-graphics-and-design/06-assembly/02-mates.svg)
+Efficient for designs where components are tightly interdependent.
 
-*Figure 2 — A concentric axis keeps the pin centred in the hole.*
+Disadvantages:
 
-### 3. Add the washer
+High dependency on the assembly structure, which can be hard to manage for large assemblies.
 
-Mate the washer's flat face to the bracket face and make its axis concentric with the pin. Test by dragging: only the intended movement should remain.
+Difficult to make individual changes to parts without impacting the assembly.
 
-![Coincident and concentric mates used to place a washer](/img/engineering-graphics-and-design/06-assembly/02-mates.svg)
+Potential for performance issues if the assembly is too large or complex.
 
-*Figure 3 — One mate removes one unwanted movement.*
+2. Bottom-Up Assembly Approach:
 
-### 4. Animate the exploded view
+In the bottom-up approach, parts are created independently first, saved as individual files, and then brought together in the assembly file. The assembly process involves placing components and applying constraints to position them relative to each other. This method is often used for larger or modular designs where each part can be created independently.
 
-Set a start keyframe with all parts together, then move the pin 40 mm along the axis and the bracket 20 mm the other way for the end keyframe. Play the motion and check that nothing passes through another part.
+Components are designed as standalone files, and once all parts are created, they are brought into the assembly environment. The parts are positioned using assembly constraints to ensure they interact correctly in the final product.
 
-![Four keyframes of an exploded assembly over three seconds](/img/engineering-graphics-and-design/06-assembly/03-animation-keyframes.svg)
+Advantages:
 
-*Figure 4 — Keyframes store the start and end positions; the software fills in between them.*
+Parts are created independently, which allows for easier management of individual files.
 
-## Worked examples
+Easier to modify individual parts without impacting the entire assembly.
 
-### Example 1 — Assemble a bracket and a 10 mm pin with a revolute joint
+Better suited for large or complex assemblies where parts are made by different teams.
 
-**Step 1.** Insert the bracket and fix it as ground.
+Disadvantages:
 
-**Step 2.** Insert the pin and select the two cylindrical faces.
+May require more effort to align and fit parts correctly once they are brought into the assembly.
 
-**Step 3.** Apply a revolute joint about the hole axis.
+Not as efficient when the design requires tight relationships between parts.
 
-**Step 4.** Drag the pin to confirm it rotates in place and stays inside the hole.
+Changes to one part may necessitate adjustments to the assembly or other components.
 
-**Step 5.** Set two keyframes that slide the pin 40 mm out and return it.
+Assembly Constraints in Fusion 360
 
-## See it
+In Fusion 360, Assembly Constraints are used to position and restrict the movement of components relative to one another. These constraints control the behavior and positioning of components, ensuring that they fit together and move as intended within the assembly. Below are some of the primary constraints in Fusion 360 that are similar to the ones in PTC Creo:
 
-An assembly file with three named parts, correct joints, no collisions and a short exploded-view animation.
+Rigid: The Rigid joint icon joint type locks components together and removes all degrees of freedom.
 
-## Common mistakes
+Revolute (Rotational): Allows a component to rotate about a defined axis. This constraint is used when components are meant to rotate in relation to one another. Example: A door hinge allows the door to rotate around its axis.
 
-:::warning[Common mistake]
-Giving two joints that both fix the same movement.
-:::
+Slider: Allows a component to slide along a linear path, restricting its movement to one degree of freedom. Example: A piston moving inside a cylinder.
 
-:::warning[Common mistake]
-Choosing the moving part as ground so the whole assembly shifts.
-:::
+Ball (Spherical): A spherical joint that restricts movement to a single point but allows rotation in all directions around that point. Example: A ball joint in a robotic arm.
 
-:::warning[Common mistake]
-Animating every part at once so the action is hard to follow.
-:::
+Cylindrical: Combines both rotational and translational motion along a single axis. Example: A pin in a hinge that allows rotation around the pin while also allowing the components to move along the axis.
 
-## Exam alert
+Pin-Slot: The Pin-Slot joint icon joint type lets a component rotate around one axis and move along a different axis.
 
-:::danger[Exam alert]
-Show light construction lines, label every view, and write the unit on every dimension. A correct final shape with no construction work loses marks in the practical sheet.
-:::
+Planar: The Planar joint type lets a component move along two axes and rotate around a single axis.
 
-## Quick recap
+As-Built Joint: Used for components that are already placed in the assembly but were not initially constrained. It allows the user to define constraints based on the existing position of components.
 
-- First inserted part becomes the ground.
-- One joint per real freedom.
-- Keyframes record start and end positions.
+Rigid Group: Ensures that the components in the group move as one solid unit without any relative motion between them.
 
-## Practice questions
+Tangency: Ensures two components are tangent to each other (e.g., a rotating wheel and a surface).
 
-Likely viva questions for this practical.
+Contact Sets: Defines when two bodies will make contact in a simulation scenario, which can be useful in assemblies where parts need to be designed for motion analysis or interference checking.
 
-<details>
-<summary>1. What is a bottom-up assembly?</summary>
+Creating an Assembly in Fusion 360 (Bottom-Up Approach)
 
-Each part is modelled separately first, then inserted and joined.
+1. Create Individual Components:
 
-</details>
+Start by creating each part in its own file.
 
-<details>
-<summary>2. Which joint lets a pin turn in a hole?</summary>
+Each part is saved as a Component in Fusion 360.
 
-A revolute joint about the shared axis.
-
-</details>
-
-<details>
-<summary>3. Why start an animation with an exploded view?</summary>
-
-Straight movement along one axis shows the part order clearly.
-
-</details>
+2. Create an Assembly File: Once all components are designed, create a new Assembly File (.f3d) in Fusion 360.
+3. Insert Components into the Assembly: Use the Insert command to place the components into the assembly file.
+4. Apply Constraints: Once components are placed, you can use the Mate, Flush, Revolute, or other constraints to define the relationships and positioning between the components. Check and Adjust:
+5. Once all constraints are applied, check for interference and motion issues. Adjust the constraints as necessary to ensure proper assembly behavior.
 
 ## From the lab manual
 
