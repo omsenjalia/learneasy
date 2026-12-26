@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## EGD videos (26 December 2026, pushed to main at the owner's request)
+
+- Videos added to all 16 EGD subtopic pages. IDs came from search results; nobody has watched them yet.
+- Next: BE videos, then English and Seminar. hi/gu subtopic drafts still needed.
+
 ## Web Technology in Maths-II format (25 December 2026, pushed to main at the owner's request)
 
 - HTML unit split into 4 subtopic pages (English); the full chapter stays below them, so hi/gu still have it.
