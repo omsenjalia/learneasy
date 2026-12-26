@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## 26 December class notes and exam papers (branch `notes-26-dec-and-papers`)
+
+- Examples 15 and 16 (Gauss-Jordan with free variables) added to the Gauss elimination page (English only).
+- `/exam-practice` now links all 14 papers in `static/papers/`. Older sittings show "Not added yet".
+
 ## "Topics live" label removed (26 December 2026, branch `remove-topics-live`)
 
 - Home subject cards no longer show it; "Coming soon" stays for empty subjects.

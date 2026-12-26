@@ -60,13 +60,25 @@
   color: var(--ifm-color-emphasis-700);
 }
 
+.papers {
+  grid-column: 1 / -1;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.papers a {
+  display: inline-block;
+  padding: 0.4rem 0;
+}
+
 .footerLink {
   margin-top: 1.5rem;
 }
 
 @media (min-width: 600px) {
   .item {
-    grid-template-columns: 5rem 1fr auto;
-    align-items: center;
+    grid-template-columns: 5rem 7rem 1fr;
+    align-items: start;
   }
 }
