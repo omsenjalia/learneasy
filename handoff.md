@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## PYQ section: waiting for papers (26 December 2026)
+
+- Owner wants `/tests` replaced by a PYQ section: theory subjects, questions ranked by repeats, grouped by chapter and topic.
+- Run `python scripts/download_papers.py` on a machine that can reach the college site, then commit `ref/exam-papers/`. Not yet run against the real site.
+
 ## EGD Practicals subject (26 December 2026, pushed to main at the owner's request)
 
 - 13 practicals moved to their own subject, one chapter each, with lab manual questions and page images added (credit: Prof. P. B. Machhi).
