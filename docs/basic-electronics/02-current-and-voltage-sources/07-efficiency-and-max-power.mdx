@@ -1,0 +1,43 @@
+---
+title: "Efficiency and maximum power transfer"
+sidebar_position: 7
+subject_code: 113ES
+unit: 2
+layout: subtopic
+status: checked
+last_checked: "2026-12-29"
+sources:
+  - "Class notes, Basic Electronics, 29 December 2026"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Some water reaches the garden and some leaks from the pipe.
+:::
+
+Efficiency is the share of total power that reaches the load. Max power transfer theorem: the load gets the most power when $R_L=R_S$.
+
+## How to do it
+
+:::info[LearnEasy:]
+Compare load power with all the power used.
+:::
+
+$$\eta=\frac{P_L}{P_{total}}=\frac{I^2R_L}{I^2(R_L+R_S)}=\frac{1}{1+R_S/R_L}$$
+
+Load power is $P_L=V_LI=V_L^2/R_L=I^2R_L$.
+
+**Step 1.** 20 Ω load: $\eta=20/620=3.2\%$. Much power is wasted. $P_L\approx20.8$ mW.
+
+**Step 2.** 1.2 kΩ load: $\eta=1200/1800=66.7\%$. Less is wasted. $P_L\approx148$ mW.
+
+**Step 3.** At $R_L=R_S=600\ \Omega$: $P_{max}=V_S^2/(4R_S)=166.7$ mW, with $\eta=50\%$.
+
+**Limits.** As $R_S/R_L\to\infty$, $\eta\to0$. As $R_S/R_L\to0$, $\eta\to100\%$.
+
+**Diode note.** A conducting silicon diode, with $V_D$ near 0.6 V, is treated in the simple model like a closed switch (short circuit).
+
+## Remember
+
+Maximum power is not maximum efficiency.
