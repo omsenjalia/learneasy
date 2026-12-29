@@ -1,0 +1,49 @@
+---
+title: "Load voltage: 20 Ω and 1.2 kΩ loads"
+sidebar_position: 6
+subject_code: 113ES
+unit: 2
+layout: subtopic
+status: checked
+last_checked: "2026-12-29"
+sources:
+  - "Class notes, Basic Electronics, 29 December 2026"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+The source resistance and the load share the voltage. The bigger one takes more.
+:::
+
+A 20 V source has $R_S=600\ \Omega$. Find $V_{AB}$ for $R_{L1}=20\ \Omega$ and $R_{L2}=1.2\ \text{k}\Omega$. Which circuit is better?
+
+Each circuit is one loop: the source, $R_S$, then $R_L$ between terminals A and B.
+
+## How to do it
+
+:::info[LearnEasy:]
+Load on top, total at the bottom.
+:::
+
+Use the voltage divider rule (V.D.R.):
+
+$$V_{AB}=V_S\times\frac{R_L}{R_S+R_L}$$
+
+**Step 1.** $R_L=20\ \Omega$:
+
+$$V_{AB}=20\times\frac{20}{620}=0.645\ \text{V}$$
+
+**Step 2.** $R_L=1200\ \Omega$:
+
+$$V_{AB}=20\times\frac{1200}{1800}=13.33\ \text{V}$$
+
+**Step 3.** The second circuit is better because its output voltage is higher.
+
+### Watch it
+
+<YouTube id="Qn5T3qgx0AA" title="Voltage divider and current divider" />
+
+## Remember
+
+In electronic circuits a higher load resistance is desirable. Source resistance should be zero ideally, and low in practice.

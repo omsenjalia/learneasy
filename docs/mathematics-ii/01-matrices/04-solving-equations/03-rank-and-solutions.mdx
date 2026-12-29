@@ -1,0 +1,55 @@
+---
+title: "Rank and the number of solutions"
+sidebar_position: 3
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-29"
+sources:
+  - "Class notes, Mathematics-II, 29 December 2026"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Clues can point to one answer, clash, or leave many answers open.
+:::
+
+Ranks tell how many solutions a system has, before solving it.
+
+## How to do it
+
+:::info[LearnEasy:]
+Compare the two counts first.
+:::
+
+Compare $r(A)$, $r(A:B)$ and the number of variables.
+
+### Unique solution
+
+$$
+\left[\begin{array}{ccc|c}1&0&0&a\\0&1&0&b\\0&0&1&c\end{array}\right]
+$$
+
+$r(A)=3=r(A:B)$, and there are 3 variables.
+
+### No solution (here $c\neq0$)
+
+$$
+\left[\begin{array}{ccc|c}1&0&0&a\\0&1&0&b\\0&0&0&c\end{array}\right]
+$$
+
+$r(A)=2\neq r(A:B)=3$.
+
+### Infinitely many solutions
+
+$$
+\left[\begin{array}{ccc|c}1&0&0&a\\0&1&0&b\\0&0&0&0\end{array}\right]
+$$
+
+$r(A)=2=r(A:B)<3$ variables.
+
+## Remember
+
+Different ranks: no solution. Same ranks: one solution if equal to the number of variables, otherwise infinitely many.

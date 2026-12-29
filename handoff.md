@@ -1,5 +1,11 @@
 # LearnEasy — Handoff Notes
 
+## 29 December class notes
+
+- Added BE load voltage and max power pages, maths inverse/rank pages (Examples 17-22), English synonyms and antonyms. English only; hi/gu not generated. No maths videos yet.
+- EGD: orthographic projection already covered in Unit 4; unchanged.
+- To confirm: Example 21 last entry (7 or -7); Example 22 row 5 third entry (18 or 17).
+
 ## Deployment is automatic (owner confirmed, 26 December 2026)
 
 - A push to `main` deploys the site. Older notes below about manual `npm run deploy` are out of date.
