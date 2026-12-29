@@ -2,7 +2,7 @@
 
 ## 29 December class notes
 
-- Added BE load voltage and max power pages, maths inverse/rank pages (Examples 17-22), English synonyms and antonyms. English only; hi/gu not generated. No maths videos yet.
+- Added BE load voltage and max power pages, maths inverse/rank pages (Examples 17-22), English synonyms and antonyms. English only; hi/gu not generated. Videos added to the new pages (picked from search results, not watched).
 - EGD: orthographic projection already covered in Unit 4; unchanged.
 - To confirm: Example 21 last entry (7 or -7); Example 22 row 5 third entry (18 or 17).
 
