@@ -52,8 +52,8 @@ export const subjects: Subject[] = [
     units: [
       {
         number: 1,
-        name: 'Matrices: module notes and tutorial sheets',
-        slug: 'matrices-tutorial',
+        name: 'Tutorial sheets',
+        slug: 'tutorials',
       },
     ],
   },

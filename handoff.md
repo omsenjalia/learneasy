@@ -1,5 +1,10 @@
 # LearnEasy — Handoff Notes
 
+## Tutorials 0-3 (31 December 2026, pushed to main at the owner's request)
+
+- Pages renamed Tutorial 0-3, with solutions (AI-written), videos (from search results, not watched) and original PDF links. Tutorials 1-3 are English only.
+- To confirm with the teacher: the sheets print det(A - I) = 0 without lambda (Tutorial 1 Q10(d), Tutorial 2 Q10(a)).
+
 ## 31 December class notes (merged to main at the owner's request)
 
 - Added maths Examples 23-24 (values of a, and of lambda and mu) and an eigenvalue/eigenvector definition page. English only. The definition page's "Try it" question is AI-written; its video was picked from search results, not watched.

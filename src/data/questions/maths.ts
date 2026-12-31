@@ -1,7 +1,7 @@
 import type {PracticeQuestion} from './types';
 
 const matrix = 'Matrices: definitions, types and row operations';
-const tutorial = 'Matrix operations, transpose, determinant and inverse';
+const tutorial = 'Tutorial 0';
 
 export const mathsQuestions: PracticeQuestion[] = [
   {
