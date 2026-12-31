@@ -1,5 +1,11 @@
 # LearnEasy — Handoff Notes
 
+## 31 December eigenvalue notes (merged to main at the owner's request)
+
+- Added Examples 25-28 and pages for finding eigenvalues, multiplicity and diagonalisable matrices. English only.
+- AI-written: the multiplicity and diagonalisation "Try it" questions, the homework answer, and the multiplicity counts for Examples 26 and 28. Videos were picked from search results, not watched.
+- To confirm: the homework is read as "eigenvalues and eigenvectors of A and A^3". A^2027 is left for the next class.
+
 ## Tutorials 0-3 (31 December 2026, pushed to main at the owner's request)
 
 - Pages renamed Tutorial 0-3, with solutions (AI-written), videos (from search results, not watched) and original PDF links. Tutorials 1-3 are English only.

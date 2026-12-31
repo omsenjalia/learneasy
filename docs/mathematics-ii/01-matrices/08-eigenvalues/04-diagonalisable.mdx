@@ -1,0 +1,58 @@
+---
+title: "Diagonalisable matrix"
+sidebar_position: 4
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-31"
+sources:
+  - "Class notes, Mathematics-II, received 31 December 2026"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Some messy tables become tidy if you look at them the right way: numbers only on the slanting line, zeros everywhere else.
+:::
+
+A square matrix $A$ is **diagonalisable** if there is an invertible matrix $P$ such that
+
+$$
+P^{-1}AP=D
+$$
+
+where $D$ is a diagonal matrix.
+
+## How to do it
+
+:::info[LearnEasy:]
+Find a P that turns A into a tidy D.
+:::
+
+Given a matrix $P$, check that it has an inverse. Then work out $P^{-1}AP$. If the result is diagonal, $A$ is diagonalisable. It is the same as checking $AP=PD$.
+
+### Watch it
+
+<YouTube id="4xh6q1_u1i4" title="Diagonalizable matrix" />
+
+## Try it
+
+Use the eigenvectors of Example 26 as the columns of $P$. What is $P^{-1}AP$?
+
+$$
+P=\begin{bmatrix}-2&-1&0\\1&0&1\\1&1&0\end{bmatrix}
+$$
+
+<details>
+<summary>Show answer</summary>
+
+$$
+P^{-1}AP=\begin{bmatrix}1&0&0\\0&2&0\\0&0&2\end{bmatrix}
+$$
+
+</details>
+
+## Remember
+
+$A$ is diagonalisable if $P^{-1}AP=D$ for some invertible $P$.

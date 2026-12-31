@@ -1,0 +1,54 @@
+---
+title: "Algebraic and geometric multiplicity"
+sidebar_position: 3
+subject_code: 105BS
+unit: 1
+layout: subtopic
+status: checked
+last_checked: "2026-12-31"
+sources:
+  - "Class notes, Mathematics-II, received 31 December 2026"
+---
+
+## In plain words
+
+:::info[LearnEasy:]
+Count how many times a number shows up. Then count how many different arrow directions it really gives.
+:::
+
+**Algebraic multiplicity:** if the factor for $\lambda=\lambda_0$ occurs $k$ times in the characteristic equation, the algebraic multiplicity of $\lambda_0$ is $k$.
+
+**Geometric multiplicity:** the dimension of the eigenspace of $\lambda_0$. In easy words, the number of independent eigenvectors for $\lambda_0$.
+
+## How to do it
+
+:::info[LearnEasy:]
+Count the repeats, then count the free variables.
+:::
+
+Count how often the root repeats. Then solve $(A-\lambda_0I)x=0$ and count the free variables.
+
+In Example 26, $\lambda=2$ has algebraic multiplicity 2 and geometric multiplicity 2. In Example 28, $\lambda=1$ has algebraic multiplicity 3 and geometric multiplicity 1.
+
+### Watch it
+
+<YouTube id="ODL32sz3CmU" title="Algebraic and geometric multiplicity of an eigenvalue" />
+
+## Try it
+
+Find both multiplicities of $\lambda=2$.
+
+$$
+A=\begin{bmatrix}2&1\\0&2\end{bmatrix}
+$$
+
+<details>
+<summary>Show answer</summary>
+
+Algebraic multiplicity is 2. Solving $(A-2I)x=0$ gives only $y=0$, with $x$ free. So geometric multiplicity is 1.
+
+</details>
+
+## Remember
+
+Algebraic: how many times the root repeats. Geometric: how many independent eigenvectors it has.

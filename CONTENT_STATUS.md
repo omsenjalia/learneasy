@@ -57,6 +57,7 @@ Last updated: 2026-12-25 (Web Technology HTML topic live in English, Hindi and G
 | --- | --- | --- |
 | 1 | Matrices: definitions, types, row operations and solving linear systems | checked (extended 25 Dec with the 24 Dec lecture-notes update: augmented matrices, Gauss elimination, Gauss-Jordan, Examples 11-14; 26 Dec notes: Examples 15-16) |
 | 1 | Matrices: operations, transpose, determinant and inverse — now in the separate **Mathematics-II Tutorials** subject | checked |
+| 1 | Matrices: eigenvalues, eigenvectors, multiplicity, diagonalisable definition | checked (31 Dec notes: Examples 25-28) |
 | 1 | Matrices: rank, eigenvalues, diagonalisation, Cayley-Hamilton | drafted (placeholder) |
 | 2 | Ordinary differential equations of higher order | drafted (placeholder) |
 | 3 | Complex variable: differentiation | drafted (placeholder) |
