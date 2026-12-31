@@ -232,7 +232,8 @@ function checkMathsExamples(body, data, file) {
   let currentMajor = null;
   let expectedMajor = 1;
   let expectedPart = null;
-  questions.forEach((item) => {
+  // Tutorial pages keep the sheet's own numbers, which can skip (Q5, then Q10).
+  (data.layout === 'tutorial' ? [] : questions).forEach((item) => {
     if (currentMajor === null || item.number !== currentMajor) {
       if (item.number !== expectedMajor) {
         errors.push(
@@ -325,7 +326,9 @@ function checkTopic(file, locale, isTranslation) {
   const isManualPractical = file.includes('engineering-graphics-and-design-practicals');
   const expected = isManualPractical
     ? ['Theory', 'From the lab manual', 'Solutions']
-    : data.layout === 'subtopic' && locale === 'en'
+    : data.layout === 'tutorial'
+      ? ['Questions and solutions', 'Remember']
+      : data.layout === 'subtopic' && locale === 'en'
       ? SUBTOPIC_SECTIONS
       : REQUIRED_SECTIONS[locale] || REQUIRED_SECTIONS.en;
   for (const section of expected) {
@@ -334,7 +337,7 @@ function checkTopic(file, locale, isTranslation) {
     }
   }
 
-  if (data.layout === 'subtopic' && !body.includes(':::info[LearnEasy:]')) {
+  if (['subtopic', 'tutorial'].includes(data.layout) && !body.includes(':::info[LearnEasy:]')) {
     errors.push(`${rel(file)}: missing the blue ":::info[LearnEasy:]" box`);
   }
 

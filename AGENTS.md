@@ -33,6 +33,11 @@ explains the idea as if to a five-year-old, using an everyday comparison:
 
 Use `info` (blue) for this box only.
 
+## Tutorials
+- One page per sheet in `docs/mathematics-ii-tutorials/01-tutorials/`, titled `Tutorial N`, with `layout: tutorial`.
+- Keep the sheet's question numbers. Solve every question step by step and add related videos.
+- Copy the PDF to `static/tutorials/tutorial-N.pdf` and end the page with a "View original doc" link.
+
 ## Writing
 - Short sentences and everyday words. Explain a new term the first time you use it.
 - Do not invent syllabus content. Use the owner's notes in `ref/`.

@@ -1,0 +1,156 @@
+---
+title: "Tutorial 2"
+layout: tutorial
+subject_code: 105BS
+unit: 1
+status: checked
+last_checked: "2026-12-31"
+sources:
+  - "Tutorial-2 Eigenvalues & Vectors.pdf (ref/maths/tutorial/), Department of Mathematics, BVM"
+---
+
+Tutorial 2 covers eigenvalues, eigenvectors, diagonalization and the Cayley-Hamilton theorem.
+
+:::info[LearnEasy:]
+An eigenvector is like an arrow that a machine can stretch or flip but never turn. The eigenvalue says how much it stretched.
+:::
+
+## Questions and solutions
+
+Try each question yourself first, then compare. These solutions are AI-written, so ask your teacher if anything differs from class.
+
+### Q1 — Eigenvalues and eigenvectors
+
+Solve $\det(A-\lambda I)=0$, then solve $(A-\lambda I)X=0$ for each λ. Any non-zero multiple of an eigenvector is also correct.
+
+**Watch it**
+
+<YouTube id="PFDu9oVAE-g" title="Eigenvectors and eigenvalues" />
+
+**Step 1.** **(1)**
+$$
+A=\begin{bmatrix}-2&2&-3\\2&1&-6\\-1&-2&0\end{bmatrix}
+$$
+Characteristic equation:
+$$
+\lambda^3+\lambda^2-21\lambda-45=0\Rightarrow(\lambda-5)(\lambda+3)^2=0
+$$
+
+
+**Step 2.** For $\lambda=5$: $X_1=(1,2,-1)^T$.
+
+**Step 3.** For $\lambda=-3$, all rows reduce to $x+2y-3z=0$. Two free variables give $X_2=(-2,1,0)^T$ and $X_3=(3,0,1)^T$.
+
+**Step 4.** **(2)**
+$$
+A=\begin{bmatrix}-9&4&4\\-8&3&4\\-16&8&7\end{bmatrix}
+$$
+
+$$
+(\lambda-3)(\lambda+1)^2=0
+$$
+
+
+**Step 5.** For $\lambda=3$: $X_1=(1,1,2)^T$.
+
+**Step 6.** For $\lambda=-1$, all rows reduce to $-2x+y+z=0$, so $X_2=(1,2,0)^T$ and $X_3=(1,0,2)^T$.
+
+**Step 7.** **(3)**
+$$
+A=\begin{bmatrix}2&1&0\\0&2&1\\0&0&2\end{bmatrix}
+$$
+This is triangular, so $\lambda=2,2,2$.
+
+**Step 8.** $(A-2I)X=0$ gives $y=0$ and $z=0$. There is only one independent eigenvector, $(1,0,0)^T$.
+
+### Q2 — Are the matrices diagonalizable?
+
+**Watch it**
+
+<YouTube id="Thqvyw9cKUM" title="Diagonalization of a 3x3 matrix" />
+
+**Step 1.** A $3\times3$ matrix is diagonalizable only if it has 3 independent eigenvectors. The modal matrix $P$ has them as columns, and $D=P^{-1}AP$.
+
+**Step 2.** **(1) Yes.**
+$$
+P=\begin{bmatrix}1&-2&3\\2&1&0\\-1&0&1\end{bmatrix},\quad D=\begin{bmatrix}5&0&0\\0&-3&0\\0&0&-3\end{bmatrix}
+$$
+
+
+**Step 3.** **(2) Yes.**
+$$
+P=\begin{bmatrix}1&1&1\\1&2&0\\2&0&2\end{bmatrix},\quad D=\begin{bmatrix}3&0&0\\0&-1&0\\0&0&-1\end{bmatrix}
+$$
+
+
+**Step 4.** **(3) No.** It has only one independent eigenvector.
+
+### Q3 — Cayley-Hamilton theorem
+
+**Watch it**
+
+<YouTube id="WOAWkvspET8" title="Cayley-Hamilton theorem: this exact 3x3 problem" />
+
+**Step 1.** Take
+$$
+A=\begin{bmatrix}2&1&1\\0&1&0\\1&1&2\end{bmatrix}
+$$
+Its characteristic equation is
+$$
+\lambda^3-5\lambda^2+7\lambda-3=0
+$$
+
+
+**Step 2.** Find the powers:
+$$
+A^2=\begin{bmatrix}5&4&4\\0&1&0\\4&4&5\end{bmatrix},\quad A^3=\begin{bmatrix}14&13&13\\0&1&0\\13&13&14\end{bmatrix}
+$$
+
+
+**Step 3.** Verify: $A^3-5A^2+7A-3I=0$. Every entry works out to zero, so the theorem holds.
+
+**Step 4.** Divide the long polynomial by the characteristic one:
+$$
+\begin{aligned}&A^8-5A^7+7A^6-3A^5+A^4-5A^3+8A^2-2A+I\\&=(A^3-5A^2+7A-3I)(A^5+A)+(A^2+A+I)\end{aligned}
+$$
+
+
+**Step 5.** The first part is zero, so the answer is $A^2+A+I$:
+$$
+\begin{bmatrix}8&5&5\\0&3&0\\5&5&8\end{bmatrix}
+$$
+
+
+### Q4 — Multiple choice
+
+**Step 1.** 1: **(b)** $\det(A-\lambda I)=0$.
+
+**Step 2.** 2: **(a)** its characteristic equation.
+
+### Q5 — Multiple choice
+
+**Step 1.** 1: **(b)** the same eigenvalues.
+
+**Step 2.** 2: **(b)** it is diagonalizable.
+
+The sheet numbers the next question Q10, so we keep that number.
+
+### Q10 — True or False
+
+**Step 1.** **(I)(a)** The sheet prints $\det(A-I)=0$ with λ missing. This looks like a typing slip for $\det(A-\lambda I)=0$, which is **True**. Exactly as printed it would be False.
+
+**Step 2.** **(I)(b)** **True**.
+
+**Step 3.** **(II)(a)** **True**: similar matrices share both.
+
+**Step 4.** **(II)(b)** **False**: Q1(3) above is a counterexample.
+
+## Remember
+
+- Eigenvalues come from $\det(A-\lambda I)=0$.
+- Diagonalizable needs $n$ independent eigenvectors.
+- A matrix satisfies its own characteristic equation.
+
+---
+
+[📄 View original doc](pathname:///tutorials/tutorial-2.pdf)
