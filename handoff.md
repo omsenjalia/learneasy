@@ -1,5 +1,9 @@
 # LearnEasy — Handoff Notes
 
+## 31 December class notes (merged to main at the owner's request)
+
+- Added maths Examples 23-24 (values of a, and of lambda and mu) and an eigenvalue/eigenvector definition page. English only. The definition page's "Try it" question is AI-written; its video was picked from search results, not watched.
+
 ## 29 December class notes
 
 - Added BE load voltage and max power pages, maths inverse/rank pages (Examples 17-22), English synonyms and antonyms. English only; hi/gu not generated. Videos added to the new pages (picked from search results, not watched).
