@@ -5,9 +5,10 @@ subject_code: 105BS
 unit: 1
 layout: subtopic
 status: checked
-last_checked: "2026-12-29"
+last_checked: "2026-12-31"
 sources:
   - "Class notes, Mathematics-II, 29 December 2026"
+  - "Class notes, Mathematics-II, received 31 December 2026"
 ---
 
 ## In plain words
@@ -53,6 +54,78 @@ $$
 $$
 
 $r(A)=2=r(A:B)<3$ variables.
+
+## Solved examples
+
+### Example 23 — Find $a$
+
+Find the values of $a$ for which the system has (i) a unique solution, (ii) infinitely many solutions, (iii) no solution.
+
+$$
+\begin{aligned}x+2y-3z&=4\\3x-y+5z&=2\\4x+y+(a^2-14)z&=a+2\end{aligned}
+$$
+
+**Step 1.** Write the augmented matrix.
+
+$$
+[A:B]=\left[\begin{array}{ccc|c}1&2&-3&4\\3&-1&5&2\\4&1&a^2-14&a+2\end{array}\right]
+$$
+
+**Step 2.** Apply $R_2-3R_1$ and $R_3-4R_1$.
+
+$$
+\sim\left[\begin{array}{ccc|c}1&2&-3&4\\0&-7&14&-10\\0&-7&a^2-2&a-14\end{array}\right]
+$$
+
+**Step 3.** Apply $-\frac{1}{7}R_2$.
+
+$$
+\sim\left[\begin{array}{ccc|c}1&2&-3&4\\0&1&-2&10/7\\0&-7&a^2-2&a-14\end{array}\right]
+$$
+
+**Step 4.** Apply $R_3+7R_2$.
+
+$$
+\sim\left[\begin{array}{ccc|c}1&2&-3&4\\0&1&-2&10/7\\0&0&a^2-16&a-4\end{array}\right]
+$$
+
+**Step 5.** Unique solution: $a^2-16\neq0$, so $a\neq4$ and $a\neq-4$. Here $r(A)=r(A:B)=3$, the number of variables.
+
+**Step 6.** Infinitely many solutions: $a^2-16=0$ and $a-4=0$, so $a=4$. Here $r(A)=r(A:B)=2<3$.
+
+**Step 7.** No solution: $a^2-16=0$ and $a-4\neq0$, so $a=-4$. Here $r(A)=2$ but $r(A:B)=3$.
+
+### Example 24 — Find $\lambda$ and $\mu$
+
+Investigate for which values of $\lambda$ and $\mu$ the system has a unique solution, infinitely many solutions, or no solution.
+
+$$
+\begin{aligned}x+2y+z&=8\\2x+2y+2z&=13\\3x+4y+\lambda z&=\mu\end{aligned}
+$$
+
+**Step 1.** Write the augmented matrix.
+
+$$
+[A:B]=\left[\begin{array}{ccc|c}1&2&1&8\\2&2&2&13\\3&4&\lambda&\mu\end{array}\right]
+$$
+
+**Step 2.** Apply $R_2-2R_1$ and $R_3-3R_1$.
+
+$$
+\sim\left[\begin{array}{ccc|c}1&2&1&8\\0&-2&0&-3\\0&-2&\lambda-3&\mu-24\end{array}\right]
+$$
+
+**Step 3.** Apply $R_3-R_2$.
+
+$$
+\sim\left[\begin{array}{ccc|c}1&2&1&8\\0&-2&0&-3\\0&0&\lambda-3&\mu-21\end{array}\right]
+$$
+
+**Step 4.** Unique solution: $\lambda\neq3$ ($\mu$ can be any value).
+
+**Step 5.** Infinitely many solutions: $\lambda=3$ and $\mu=21$.
+
+**Step 6.** No solution: $\lambda=3$ and $\mu\neq21$.
 
 ## Remember
 
